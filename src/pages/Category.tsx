@@ -43,7 +43,12 @@ const Category = () => {
 
       <div className="relative h-56 md:h-72 overflow-hidden">
         <img src={category.image} alt={category.name} className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-background/85" />
+        {/* Gradient scrim (Phase 4A — audit M-2): the old flat bg-background/85
+            washed the photo out to a ghost. The scrim is solid ivory behind
+            the left-aligned text and fades to the photo on the right, so the
+            photography visibly contributes while the text stays readable.
+            Stronger wash on mobile, where the text spans the full width. */}
+        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-background/40 md:via-background/60 md:to-background/10" />
         <div className="absolute inset-0 flex items-center">
           <div className="container">
             <nav className="breadcrumb mb-3" aria-label="Breadcrumb">
@@ -65,13 +70,20 @@ const Category = () => {
           {categoryProducts.length} piece{categoryProducts.length === 1 ? "" : "s"}
         </p>
         {categoryProducts.length > 0 ? (
-          // Grid columns follow the item count (Phase 1 audit M-3): 9 items
-          // fill a 3-column grid exactly instead of leaving a single-card
-          // last row in a 4-column grid.
-          <ProductGrid
-            products={categoryProducts}
-            columns={categoryProducts.length >= 9 ? 3 : categoryProducts.length >= 4 ? 4 : 2}
-          />
+          <>
+            {/* Column count is owned by ProductGrid now (Phase 4A): it follows
+                the item count at every breakpoint, and a single product gets
+                the centered editorial treatment instead of a grid cell. */}
+            <ProductGrid products={categoryProducts} />
+            {categoryProducts.length === 1 && (
+              <div className="mt-10 text-center">
+                <Link to="/shop" className="link">
+                  Browse All Night Suits
+                  <ChevronRight className="ml-1 inline w-4 h-4" />
+                </Link>
+              </div>
+            )}
+          </>
         ) : (
           <div className="text-center py-16 md:py-24 bg-card border border-border rounded-md shadow-card">
             <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-forest-mist flex items-center justify-center">
