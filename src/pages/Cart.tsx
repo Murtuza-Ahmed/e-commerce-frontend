@@ -1,10 +1,11 @@
 import { Link } from "react-router-dom";
 import { useCartStore } from "@/store/cart";
-import { Minus, Plus, X, ArrowRight, ShoppingBag } from "lucide-react";
+import { Minus, Plus, X, ArrowRight, ShoppingBag, Truck } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SEO } from "@/components/SEO";
 import { formatPrice } from "@/lib/format";
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_COST } from "@/constants";
+import { Recommendations } from "@/components/product/Recommendations";
 
 const Cart = () => {
   const { items, removeItem, updateQuantity, totalPrice } = useCartStore();
@@ -27,6 +28,8 @@ const Cart = () => {
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
+        {/* Recommendations (Phase 4B, audit L-7): existing products only. */}
+        <Recommendations />
       </div>
     );
   }
@@ -101,8 +104,16 @@ const Cart = () => {
               <div className="h-1.5 bg-muted rounded-full overflow-hidden" role="progressbar" aria-valuenow={freeShippingProgress} aria-valuemin={0} aria-valuemax={100} aria-label="Progress towards free shipping">
                 <div className="h-full bg-primary rounded-full transition-all" style={{ width: `${freeShippingProgress}%` }} />
               </div>
-              {shipping > 0 && (
+              {shipping > 0 ? (
                 <p className="text-xs font-body text-primary mt-2">Add {formatPrice(FREE_SHIPPING_THRESHOLD - subtotal)} more for free shipping</p>
+              ) : (
+                // Unlocked state (Phase 4B, audit L-4): the bar used to sit
+                // at 100% with no text next to it. Same threshold logic
+                // (subtotal >= 2999 → shipping 0) — display only, no
+                // shipping-math or delivery-policy change.
+                <p className="text-xs font-body font-medium text-primary mt-2 flex items-center gap-1.5">
+                  <Truck className="w-3.5 h-3.5" /> You&apos;ve unlocked free delivery
+                </p>
               )}
             </div>
             <div className="space-y-3 text-sm font-body">

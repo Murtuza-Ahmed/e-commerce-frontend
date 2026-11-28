@@ -8,6 +8,7 @@ import { SEO } from "@/components/SEO";
 import { formatPrice } from "@/lib/format";
 import { useRequireAuth } from "@/hooks/use-require-auth";
 import { countAwareGrid } from "@/components/product/grid-columns";
+import { Recommendations } from "@/components/product/Recommendations";
 
 const Wishlist = () => {
   const { items, removeItem } = useWishlistStore();
@@ -48,6 +49,8 @@ const Wishlist = () => {
             Browse Collection
           </Link>
         </div>
+        {/* Recommendations (Phase 4B, audit L-7): existing products only. */}
+        <Recommendations />
       </div>
     );
   }
@@ -66,7 +69,15 @@ const Wishlist = () => {
 
       <div className={`grid ${gridClass} gap-x-4 gap-y-8 md:gap-x-6 md:gap-y-10 ${items.length === 1 ? "mx-auto max-w-sm" : ""}`}>
         <AnimatePresence>
-          {items.map((item, i) => (
+          {items.map((item, i) => {
+            // Truthful label (Phase 4B, audit M-3): handleAddToCart navigates
+            // to the product page when a size/color must be chosen first, so
+            // the button must say that — "Add to Cart" would overpromise.
+            // Every current product has sized variants, so this is
+            // "Choose Size" in practice; a size-less product keeps the
+            // direct "Add to Cart" label.
+            const needsSelection = item.product.variants.some((v) => v.size || v.color);
+            return (
             <motion.div
               key={item.product.id}
               layout
@@ -84,13 +95,16 @@ const Wishlist = () => {
                 >
                   <X className="w-4 h-4" />
                 </button>
-                <div className="absolute inset-x-0 bottom-0 p-3 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity">
+                {/* Always visible (Phase 4B, audit M-3): the old
+                    md:opacity-0 md:group-hover:opacity-100 hid the only
+                    action on touch tablets, where there is no hover. */}
+                <div className="absolute inset-x-0 bottom-0 p-3">
                   <button
                     onClick={() => handleAddToCart(item)}
                     className="w-full min-h-11 flex items-center justify-center gap-2 bg-background/90 backdrop-blur-sm py-3 rounded-sm text-xs font-body font-semibold tracking-wider uppercase"
                   >
                     <ShoppingBag className="w-3.5 h-3.5" />
-                    Add to Cart
+                    {needsSelection ? "Choose Size" : "Add to Cart"}
                   </button>
                 </div>
               </div>
@@ -102,7 +116,8 @@ const Wishlist = () => {
                 <p className="text-price">{formatPrice(item.product.basePrice)}</p>
               </div>
             </motion.div>
-          ))}
+            );
+          })}
         </AnimatePresence>
       </div>
     </div>

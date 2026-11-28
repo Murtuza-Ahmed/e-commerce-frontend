@@ -73,7 +73,7 @@ export function ProductCard({ product, index = 0, className }: ProductCardProps)
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: index * 0.05 }}
-        className={`group ${className ?? ""}`}
+        className={`group flex h-full flex-col ${className ?? ""}`}
       >
         <Link to={`/product/${product.slug}`} className="block">
           <div className="product-frame">
@@ -118,7 +118,12 @@ export function ProductCard({ product, index = 0, className }: ProductCardProps)
             </button>
           </div>
         </Link>
-        <div className="mt-3 space-y-1">
+        {/* Info block is a flex column that fills the card (flex-1); the
+            quick-add button below is mt-auto, so every card's button sits
+            at the same bottom line even when the price row wraps to two
+            lines (Phase 4B, audit L-1 — the Happy card). gap-1 replaces
+            space-y-1 so the mt-auto is not fought by space margins. */}
+        <div className="mt-3 flex flex-1 flex-col gap-1">
           <p className="text-xs text-muted-foreground font-body tracking-wide uppercase">{product.brand}</p>
           <Link to={`/product/${product.slug}`}>
             <h3 className="product-title">
@@ -139,8 +144,9 @@ export function ProductCard({ product, index = 0, className }: ProductCardProps)
               </span>
             )}
           </div>
-          {/* Quick add — tap to pick a size, no need to open Quick View first */}
-          <div className="pt-2">
+          {/* Quick add — tap to pick a size, no need to open Quick View first.
+              mt-auto pins the button to the card's bottom edge (see above). */}
+          <div className="mt-auto pt-2">
             {showSizes ? (
               <div className="flex flex-wrap gap-1.5" role="group" aria-label="Choose a size to add to cart">
                 {sizes.map((size) => (
