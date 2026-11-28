@@ -106,10 +106,14 @@ export function ProductCard({ product, index = 0, className }: ProductCardProps)
                 className={`w-4 h-4 transition-colors ${wishlisted ? "fill-primary text-primary" : "text-foreground"}`}
               />
             </button>
-            {/* Quick view */}
+            {/* Quick view — visible below md, hover-revealed on mouse devices
+                at md+, and always visible on touch devices (Phase 4B delta,
+                audit M-3): the [@media(hover:none)] rule keys on the input
+                capability, not the width, so tablets at 768px+ can reach it
+                without hover. The modal itself is unchanged. */}
             <button
               onClick={handleQuickView}
-              className="absolute inset-x-0 bottom-0 p-3 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity"
+              className="absolute inset-x-0 bottom-0 p-3 opacity-100 md:opacity-0 md:group-hover:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity"
               aria-label={`Quick view ${product.name}`}
             >
               <span className="block bg-background/90 backdrop-blur-sm text-center py-2.5 rounded-sm text-xs font-body font-semibold tracking-wider uppercase">
