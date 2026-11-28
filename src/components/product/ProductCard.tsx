@@ -13,9 +13,13 @@ import { QuickView } from "./QuickView";
 interface ProductCardProps {
   product: Product;
   index?: number;
+  // Extra classes on the card root (the grid item) — ProductGrid uses this
+  // for the lone-last-card full-row span (Phase 4A). Optional; no other
+  // caller passes it.
+  className?: string;
 }
 
-export function ProductCard({ product, index = 0 }: ProductCardProps) {
+export function ProductCard({ product, index = 0, className }: ProductCardProps) {
   const { isInWishlist, toggleItem } = useWishlistStore();
   const addItem = useCartStore((s) => s.addItem);
   const { requireAuth } = useRequireAuth();
@@ -69,7 +73,7 @@ export function ProductCard({ product, index = 0 }: ProductCardProps) {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, delay: index * 0.05 }}
-        className="group"
+        className={`group ${className ?? ""}`}
       >
         <Link to={`/product/${product.slug}`} className="block">
           <div className="product-frame">

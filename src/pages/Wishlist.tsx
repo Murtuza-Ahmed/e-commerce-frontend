@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { SEO } from "@/components/SEO";
 import { formatPrice } from "@/lib/format";
 import { useRequireAuth } from "@/hooks/use-require-auth";
+import { countAwareGrid } from "@/components/product/grid-columns";
 
 const Wishlist = () => {
   const { items, removeItem } = useWishlistStore();
@@ -51,6 +52,11 @@ const Wishlist = () => {
     );
   }
 
+  // Grid columns follow the item count (Phase 4A — same shared rule as
+  // ProductGrid): 2 saved items render 2-up at every width, never 2 cards
+  // in a 4-column grid; a single saved item is centered and width-capped.
+  const { gridClass, lastItemSpanClass } = countAwareGrid(items.length, 4);
+
   return (
     <div className="container py-8 md:py-12">
       <SEO title="Wishlist" description="Your saved items at Al-ucaaz." />
@@ -58,10 +64,15 @@ const Wishlist = () => {
       <h1 className="text-display-2 mb-2">Wishlist</h1>
       <p className="text-small text-muted-foreground mb-8">{items.length} saved item{items.length !== 1 ? "s" : ""}</p>
 
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-4 gap-y-8 md:gap-x-6 md:gap-y-10">
+      <div className={`grid ${gridClass} gap-x-4 gap-y-8 md:gap-x-6 md:gap-y-10 ${items.length === 1 ? "mx-auto max-w-sm" : ""}`}>
         <AnimatePresence>
-          {items.map((item) => (
-            <motion.div key={item.product.id} layout exit={{ opacity: 0, scale: 0.9 }} className="group">
+          {items.map((item, i) => (
+            <motion.div
+              key={item.product.id}
+              layout
+              exit={{ opacity: 0, scale: 0.9 }}
+              className={`group ${i === items.length - 1 ? lastItemSpanClass : ""}`}
+            >
               <div className="product-frame">
                 <Link to={`/product/${item.product.slug}`}>
                   <img src={item.product.images[0]} alt={item.product.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
