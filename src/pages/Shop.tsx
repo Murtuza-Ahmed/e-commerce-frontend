@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { products, categories } from "@/data/products";
 import { ProductGrid } from "@/components/product/ProductGrid";
-import { SlidersHorizontal, Grid3X3, Grid2X2, ChevronDown, ChevronRight, SearchX } from "lucide-react";
+import { SlidersHorizontal, Columns3, Columns4, ChevronDown, ChevronRight, SearchX } from "lucide-react";
 import { SEO } from "@/components/SEO";
 
 type SortOption = "newest" | "price-asc" | "price-desc" | "rating";
@@ -54,9 +54,15 @@ const Shop = () => {
       {/* Toolbar */}
       <div className="flex items-center justify-between gap-4 mb-8 pb-4 border-b border-border">
         <div className="flex items-center gap-3">
+          {/* Filters button — mobile only (Phase 4B, audit M-4). The panel it
+              toggles is md:hidden, so at >=768px the button was a dead
+              control. Desktop already shows the same category chips inline
+              (below), so hiding the button there removes the dead control
+              without losing any filtering capability. No new filter
+              dimensions were invented. */}
           <button
             onClick={() => setShowFilters(!showFilters)}
-            className="min-h-10 flex items-center gap-2 text-sm font-body font-medium px-4 py-2 border border-border rounded-sm bg-card hover:bg-muted transition-colors"
+            className="md:hidden min-h-10 flex items-center gap-2 text-sm font-body font-medium px-4 py-2 border border-border rounded-sm bg-card hover:bg-muted transition-colors"
             aria-expanded={showFilters}
           >
             <SlidersHorizontal className="w-4 h-4" />
@@ -106,7 +112,7 @@ const Shop = () => {
               aria-label="3 columns"
               aria-pressed={columns === 3}
             >
-              <Grid2X2 className="w-4 h-4" />
+              <Columns3 className="w-4 h-4" />
             </button>
             <button
               onClick={() => setColumns(4)}
@@ -114,7 +120,7 @@ const Shop = () => {
               aria-label="4 columns"
               aria-pressed={columns === 4}
             >
-              <Grid3X3 className="w-4 h-4" />
+              <Columns4 className="w-4 h-4" />
             </button>
           </div>
         </div>

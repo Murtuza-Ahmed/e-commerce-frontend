@@ -47,8 +47,13 @@ const Search = () => {
       <div className="max-w-2xl mx-auto mb-12">
         <div className="relative shadow-card rounded-sm">
           <SearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
+          {/* type="text", not "search" (Phase 4B, audit L-2): Chromium renders
+              its own native cancel button for type="search", which sat next
+              to the app's own X below — two adjacent clear buttons. The
+              app's X (aria-label "Clear search") is the single clear
+              control now. */}
           <input
-            type="search"
+            type="text"
             value={query}
             onChange={(e) => handleChange(e.target.value)}
             placeholder="Search products..."
