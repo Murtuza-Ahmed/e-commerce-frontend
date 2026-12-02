@@ -11,9 +11,9 @@ import { StaticRouter } from "react-router-dom/server";
 import { Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { TooltipProvider } from "@/components/ui";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
-import { Layout } from "@/components/layout/Layout";
+import { Layout } from "@/components/layout";
 
 import Index from "./pages/Index";
 import Shop from "./pages/Shop";

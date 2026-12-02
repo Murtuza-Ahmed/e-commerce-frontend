@@ -1,12 +1,12 @@
 import { Link, NavLink } from "react-router-dom";
 import { ShoppingBag, Heart, Search, Menu, X, User } from "lucide-react";
-import { useCartStore } from "@/store/cart";
-import { useWishlistStore } from "@/store/wishlist";
-import { useAuthStore } from "@/store/auth";
+import { useCartStore } from "@/store";
+import { useWishlistStore } from "@/store";
+import { useAuthStore } from "@/store";
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CartDrawer } from "./CartDrawer";
-import { formatPrice } from "@/lib/format";
+import { formatPrice } from "@/lib";
 import { FREE_SHIPPING_THRESHOLD } from "@/constants";
 
 const navLinks = [

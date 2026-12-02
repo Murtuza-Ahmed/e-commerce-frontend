@@ -7,9 +7,9 @@
  */
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { configureApiClient } from "@/lib/api-client";
-import * as authApi from "@/api/auth";
-import { getMe } from "@/api/users";
+import { configureApiClient } from "@/lib";
+import { authApi } from "@/api";
+import { getMe } from "@/api";
 import type { AuthResponse, User } from "@/types";
 
 interface AuthState {

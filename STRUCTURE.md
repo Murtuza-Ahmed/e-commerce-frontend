@@ -1,0 +1,130 @@
+# Al-ucaaz Frontend — Structure Conventions
+
+Ye document frontend code ki placement aur naming conventions ka source of
+truth hai. Structure adoption phases (S1–S4, 2026-12-02) ke sath ye
+conventions lagu hoti hain; jo cheez abhi code me nahi hai wo **S2+** se
+mark hai — use current reality samajh kar na parhen.
+
+## Current layout (S1 ke baad)
+
+```
+src/
+  pages/            Route screens (Index = homepage, FROZEN)
+    admin/          Admin screens + AdminLayout + admin-menu.ts (menu config)
+  components/
+    product/        ProductCard, ProductGrid, QuickView, Recommendations
+    layout/         Layout, Header, Footer, CartDrawer
+    ui/             Shared primitives (FormField, skeletons, sonner, tooltip)
+    auth/           Route guards (ProtectedRoute, StaffRoute, SuperAdminRoute)
+    night-suit/     SizeGuide
+    SEO.tsx, ErrorBoundary.tsx   (components root)
+  routes/           Route configuration arrays (storefront / admin / notFound)
+  api/              Per-domain API services (auth, users, rbac, audit, uploads)
+  store/            Zustand stores (auth, cart, wishlist)
+  lib/              api-client, env, format, utils, validators
+  hooks/            Shared hooks (use-require-auth)
+  data/             Dummy catalog data (P1 Catalog API tak)
+  constants/        Site constants (barrel: index.ts)
+  types/            Shared types (barrel: index.ts)
+  test/             Vitest tests
+  main.tsx          Client entry
+  prerender-entry.tsx  SSR prerender entry (build-time only)
+```
+
+## Placement rules
+
+- **Nayi screen** → `src/pages/` (admin screen → `src/pages/admin/`), aur
+  route `src/routes/index.ts` ki munasib array me add karen.
+- **Naya component** → sab se qareebi existing folder: product se mutaliq
+  → `components/product/`, shared primitive → `components/ui/`, layout →
+  `components/layout/`. Feature-specific component jo sirf ek page use
+  kare, filhal page ke sath rakhen. **S2+:** code `src/features/{catalog,
+  product,cart,checkout,account,admin}/` me feature folders me move hoga;
+  tab feature ka component usi feature folder me jayega.
+- **Nayi API call** → `src/api/` ki domain file (nayi domain ho to nayi
+  file), hamesha `src/lib/api-client.ts` ke `api`/`uploadFile` se. Direct
+  `fetch` components/pages me nahi.
+- **Naya global state** → `src/store/` me Zustand store. Server state
+  (API data) store me nahi — **S3+:** React Query hooks feature ke
+  `hooks/` me.
+- **Shared helper/validation** → `src/lib/` (format, validators, utils).
+- **Env var** → sirf `src/lib/env.ts` se parhen; type `src/vite-env.d.ts`
+  ke `ImportMetaEnv` me add karen. `import.meta.env` kahin aur direct
+  nahi. Yaad rahe: Vite env build-time bake hoti hai.
+
+## Naming
+
+- Component files: `PascalCase.tsx` (masalan `ProductCard.tsx`).
+- Non-component modules: `kebab-case.ts` (masalan `api-client.ts`,
+  `admin-menu.ts`, `grid-columns.ts`). Purani files jo is se hatt kar hain
+  (masalan `FormField.tsx` component hai — theek hai) unhe sirf naam ke
+  liye rename na karen; nayi files convention par rakhen.
+- Folders: `kebab-case` (masalan `night-suit/`). **S2+:** feature folders
+  bhi kebab-case (`features/catalog/`).
+- Hooks: `use-*.ts` file, `useX` function.
+- Types/interfaces: `PascalCase`; shared types `src/types/` me.
+
+## Import rules (barrels)
+
+- Har shared folder ki public surface uska `index.ts` barrel hai:
+  `components/product`, `components/layout`, `components/ui`,
+  `components/auth`, `components/night-suit`, `api`, `store`, `lib`
+  (plus pehle se mojood `constants`, `types`).
+- **Bahar se** import barrel se karen: `@/components/product`,
+  `@/store`, `@/lib`, `@/api` — deep path (`@/lib/format`) nahi.
+- **Folder ke andar** apni hi folder ki file direct relative import se
+  (`./QuickView`) — apne barrel se kabhi nahi (circular import ka risk).
+- **Lazy routes screens ko direct import karen** (`lazy(() =>
+  import("../pages/Shop"))`), page barrels se nahi — warna sibling
+  screens ek hi chunk me kheench jati hain.
+- Ek hi alias hai: `@/*` → `src/*`. Naye aliases na banayen.
+
+## Routes & guards
+
+- Route definitions `src/routes/index.ts` me hain (lazy screens `src/routes/screens.ts` me):
+  `storefrontRoutes` (Layout wrapper ke andar), `adminRoutes`
+  (`/admin` parent ke andar), `notFoundRoute` (catch-all).
+- Guards `src/components/auth/Guards.tsx` me hain aur route config me
+  element ke gird lagte hain: login-zaroori → `ProtectedRoute`,
+  admin area → `StaffRoute` (parent par), sirf super_admin →
+  `SuperAdminRoute`. Naya protected route ho to guard config me hi lagayen.
+- Admin sidebar `src/pages/admin/admin-menu.ts` ke data se render hota
+  hai (label/icon/href/`superAdmin` flag). Naya admin page = route
+  `adminRoutes` me + menu item `adminNavGroups` me. **P4:** PermissionGate
+  component ayega; tab tak `superAdmin` flag hi permission marker hai.
+- `src/prerender-entry.tsx` SSR ke liye storefront paths ki static copy
+  rakhta hai (lazy + `renderToString` sirf fallback deta hai). Storefront
+  route add/change karte waqt wahan bhi update karen, warna prerendered
+  HTML purani rahegi.
+
+## Homepage freeze
+
+`src/pages/Index.tsx` **FROZEN** hai — byte-identical rehti hai, import
+lines sameet. Jo component homepage import karti hai wo move ho to purane
+path par re-export shim chhorein (**S2** ka tareeqa), homepage file ko
+haath na lagayen. Har phase me homepage ka sha256 proof report me jata hai.
+
+## Quality gates
+
+- `npm run validate` = lint + typecheck (`tsc -b`) + test + build.
+  Koi bhi change "done" nahi jab tak validate green na ho **aur**
+  mutaliqa flows browser me click karke verify na hon.
+- TypeScript `strict` staged tareeqay se ayega (**S4**): noUnused →
+  strictNullChecks → full strict. Tab tak naye code me `any` se bachen.
+- **No dead scaffolds:** jo file/folder/dependency add ho, usi phase me
+  istemal bhi ho; istemal na ho to usi phase me delete karen. Khali
+  scaffolds (khali i18n, unused providers) is codebase me nahi rehte.
+- Design tokens `src/index.css` + `tailwind.config.ts` me hain
+  (`DESIGN_SYSTEM.md` reference hai) — naya rang/spacing token se len,
+  hardcode na karen.
+
+## Phase discipline
+
+- Structure changes phases me hote hain (S1 foundations → S2 feature
+  moves → S3 API/state → S4 quality gates). Har phase: behavior
+  preserve, before/after browser captures (482/768/1440), gates green,
+  flat zip + report, phir **STOP** — agla phase owner ki approval ke baad.
+- Zip handover sirf add/overwrite karta hai, delete nahi karta: file
+  rename/delete ho to report me manual deletion step saaf likhen.
+- Nayi dependency owner ki alag approval ke baghair nahi. Deploy model
+  (S3 + CloudFront, main-only workflow) structure phases me nahi badalta.

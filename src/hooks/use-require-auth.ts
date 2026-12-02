@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from "react-router-dom";
-import { useAuthStore } from "@/store/auth";
+import { useAuthStore } from "@/store";
 
 /** Login se pehle cart me add karne ki koshish — login ke baad Auth page ise pura karta hai. */
 export interface PendingCartItem {

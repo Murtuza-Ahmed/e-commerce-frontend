@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { SEO } from "@/components/SEO";
-import { ProductGridSkeleton } from "@/components/ui/skeleton-loader";
-import { FormField } from "@/components/ui/FormField";
-import { ApiError } from "@/lib/api-client";
+import { ProductGridSkeleton } from "@/components/ui";
+import { FormField } from "@/components/ui";
+import { ApiError } from "@/lib";
 import {
   listUsers,
   createUser,
@@ -10,9 +10,9 @@ import {
   setUserRole,
   setUserActive,
   deleteUser,
-} from "@/api/users";
+} from "@/api";
 import type { Paginated, User, UserRole } from "@/types";
-import { formatDate } from "@/lib/format";
+import { formatDate } from "@/lib";
 import { toast } from "sonner";
 import {
   Plus,

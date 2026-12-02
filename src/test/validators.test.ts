@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { resetPasswordSchema } from "@/lib/validators";
+import { resetPasswordSchema } from "@/lib";
 
 const base = { email: "user@example.com", otp: "123456" };
 

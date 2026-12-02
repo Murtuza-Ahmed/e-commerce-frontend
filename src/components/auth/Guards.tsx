@@ -1,6 +1,6 @@
 import { Navigate, useLocation } from "react-router-dom";
-import { useAuthStore, isStaff, isSuperAdmin } from "@/store/auth";
-import { ProductGridSkeleton } from "@/components/ui/skeleton-loader";
+import { useAuthStore, isStaff, isSuperAdmin } from "@/store";
+import { ProductGridSkeleton } from "@/components/ui";
 
 /** Login zaroori — warna /auth par bhejo */
 export function ProtectedRoute({ children }: { children: React.ReactNode }) {

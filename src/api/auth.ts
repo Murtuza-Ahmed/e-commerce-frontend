@@ -3,7 +3,7 @@
  * Har function seedha backend se baat karta hai; token ka intezam
  * `lib/api-client` + `store/auth` karte hain.
  */
-import { api } from "@/lib/api-client";
+import { api } from "@/lib";
 import type { AuthResponse, User } from "@/types";
 import { normalizeUser, type BackendUser } from "./users";
 

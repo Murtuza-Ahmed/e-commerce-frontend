@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { products } from "@/data/products";
-import { ProductGrid } from "@/components/product/ProductGrid";
+import { ProductGrid } from "@/components/product";
 import { Search as SearchIcon, SearchX, X } from "lucide-react";
 import { SEO } from "@/components/SEO";
 

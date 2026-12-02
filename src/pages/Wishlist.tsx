@@ -1,14 +1,14 @@
 import { Link, useNavigate } from "react-router-dom";
-import { useWishlistStore } from "@/store/wishlist";
-import { useCartStore } from "@/store/cart";
+import { useWishlistStore } from "@/store";
+import { useCartStore } from "@/store";
 import { Heart, ShoppingBag, X } from "lucide-react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 import { SEO } from "@/components/SEO";
-import { formatPrice } from "@/lib/format";
+import { formatPrice } from "@/lib";
 import { useRequireAuth } from "@/hooks/use-require-auth";
-import { countAwareGrid } from "@/components/product/grid-columns";
-import { Recommendations } from "@/components/product/Recommendations";
+import { countAwareGrid } from "@/components/product";
+import { Recommendations } from "@/components/product";
 
 const Wishlist = () => {
   const { items, removeItem } = useWishlistStore();

@@ -1,7 +1,7 @@
 /**
  * Uploads API — `/api/uploads` (Cloudinary).
  */
-import { api, uploadFile } from "@/lib/api-client";
+import { api, uploadFile } from "@/lib";
 import type { UploadResult } from "@/types";
 
 export async function uploadImage(file: File, folder?: string): Promise<UploadResult> {

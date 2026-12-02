@@ -1,12 +1,12 @@
-import { useCartStore } from "@/store/cart";
-import { useAuthStore } from "@/store/auth";
+import { useCartStore } from "@/store";
+import { useAuthStore } from "@/store";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { toast } from "sonner";
 import { SEO } from "@/components/SEO";
-import { FormField } from "@/components/ui/FormField";
-import { checkoutSchema, CheckoutInput } from "@/lib/validators";
-import { formatPrice } from "@/lib/format";
+import { FormField } from "@/components/ui";
+import { checkoutSchema, CheckoutInput } from "@/lib";
+import { formatPrice } from "@/lib";
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_COST, TAX_RATE } from "@/constants";
 import { Check } from "lucide-react";
 

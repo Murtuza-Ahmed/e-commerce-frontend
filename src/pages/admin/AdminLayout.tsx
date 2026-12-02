@@ -1,56 +1,19 @@
 import { Link, Outlet, useLocation } from "react-router-dom";
-import { BarChart3, Package, ShoppingCart, Users, Tag, FileText, Settings, ArrowLeft, LayoutDashboard, Shield, ScrollText } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import { useAuthStore, isSuperAdmin } from "@/store/auth";
-
-interface NavItem {
-  icon: LucideIcon;
-  label: string;
-  href: string;
-  superAdmin?: boolean;
-}
-
-const navGroups: { label: string; items: NavItem[] }[] = [
-  {
-    label: "Store",
-    items: [
-      { icon: LayoutDashboard, label: "Dashboard", href: "/admin" },
-      { icon: Package, label: "Products", href: "/admin/products" },
-      { icon: ShoppingCart, label: "Orders", href: "/admin/orders" },
-      { icon: Users, label: "Users", href: "/admin/users" },
-    ],
-  },
-  {
-    label: "Content",
-    items: [
-      { icon: Tag, label: "Coupons", href: "/admin/coupons" },
-      { icon: FileText, label: "CMS", href: "/admin/cms" },
-      { icon: BarChart3, label: "Analytics", href: "/admin/analytics" },
-      { icon: Settings, label: "Settings", href: "/admin/settings" },
-    ],
-  },
-  {
-    label: "Administration",
-    items: [
-      { icon: Shield, label: "Roles", href: "/admin/roles", superAdmin: true },
-      { icon: ScrollText, label: "Audit Logs", href: "/admin/audit-logs", superAdmin: true },
-    ],
-  },
-];
-
-const mobileLabels = ["Dashboard", "Products", "Orders", "Users", "Coupons", "Roles", "Audit Logs"];
+import { ArrowLeft } from "lucide-react";
+import { useAuthStore, isSuperAdmin } from "@/store";
+import { adminMobileLabels, adminNavGroups } from "./admin-menu";
 
 const AdminLayout = () => {
   const location = useLocation();
   const user = useAuthStore((s) => s.user);
-  const groups = navGroups
+  const groups = adminNavGroups
     .map((g) => ({
       ...g,
       items: g.items.filter((item) => !item.superAdmin || isSuperAdmin(user)),
     }))
     .filter((g) => g.items.length > 0);
   const flatNav = groups.flatMap((g) => g.items);
-  const mobileNav = flatNav.filter((item) => mobileLabels.includes(item.label));
+  const mobileNav = flatNav.filter((item) => adminMobileLabels.includes(item.label));
 
   return (
     <div className="min-h-screen bg-background">

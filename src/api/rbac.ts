@@ -5,7 +5,7 @@
  * hota hai ("users:create"), jabke frontend `key` use karta hai —
  * yahan boundary par name -> key map karte hain.
  */
-import { api } from "@/lib/api-client";
+import { api } from "@/lib";
 import type { Permission, Role } from "@/types";
 
 /** Backend se aane wala raw permission — `name` field ke sath. */

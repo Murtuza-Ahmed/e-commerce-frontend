@@ -1,14 +1,14 @@
 import { useState } from "react";
-import { useAuthStore, isStaff } from "@/store/auth";
+import { useAuthStore, isStaff } from "@/store";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { SEO } from "@/components/SEO";
-import { FormField } from "@/components/ui/FormField";
-import { ApiError, isApiEnabled } from "@/lib/api-client";
-import * as authApi from "@/api/auth";
+import { FormField } from "@/components/ui";
+import { ApiError, isApiEnabled } from "@/lib";
+import { authApi } from "@/api";
 import { products } from "@/data/products";
-import { useCartStore } from "@/store/cart";
+import { useCartStore } from "@/store";
 import type { PendingCartItem } from "@/hooks/use-require-auth";
 import {
   loginSchema,
@@ -16,7 +16,7 @@ import {
   otpSchema,
   forgotPasswordSchema,
   resetPasswordSchema,
-} from "@/lib/validators";
+} from "@/lib";
 
 type Step =
   | "login"
