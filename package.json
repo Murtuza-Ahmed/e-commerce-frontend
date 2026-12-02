@@ -18,7 +18,9 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "typecheck": "tsc -b",
+    "validate": "npm run lint && npm run typecheck && npm run test && npm run build"
   },
   "dependencies": {
     "@radix-ui/react-tooltip": "^1.2.7",

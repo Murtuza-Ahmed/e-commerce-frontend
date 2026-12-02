@@ -1,7 +1,7 @@
 /**
  * Audit API — `/api/audit-logs` (super_admin, `audit:read`).
  */
-import { api } from "@/lib/api-client";
+import { api } from "@/lib";
 import type { AuditLog, Paginated } from "@/types";
 
 export interface ListAuditParams {

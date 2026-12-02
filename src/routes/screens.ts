@@ -1,0 +1,26 @@
+/**
+ * Lazy-loaded route screens — code splitting ke liye har screen apne
+ * chunk me. Screens direct import hoti hain (barrels se nahi) taake
+ * sibling screens ek hi chunk me na kheench jayen.
+ */
+import { lazy } from "react";
+
+export const Index = lazy(() => import("../pages/Index"));
+export const Shop = lazy(() => import("../pages/Shop"));
+export const ProductDetail = lazy(() => import("../pages/ProductDetail"));
+export const Cart = lazy(() => import("../pages/Cart"));
+export const Wishlist = lazy(() => import("../pages/Wishlist"));
+export const Auth = lazy(() => import("../pages/Auth"));
+export const Checkout = lazy(() => import("../pages/Checkout"));
+export const Search = lazy(() => import("../pages/Search"));
+export const Category = lazy(() => import("../pages/Category"));
+export const UserDashboard = lazy(() => import("../pages/UserDashboard"));
+export const AdminLayout = lazy(() => import("../pages/admin/AdminLayout"));
+export const AdminDashboard = lazy(() => import("../pages/admin/AdminDashboard"));
+export const AdminProducts = lazy(() => import("../pages/admin/AdminProducts"));
+export const AdminOrders = lazy(() => import("../pages/admin/AdminOrders"));
+export const AdminUsers = lazy(() => import("../pages/admin/AdminUsers"));
+export const AdminRoles = lazy(() => import("../pages/admin/AdminRoles"));
+export const AdminAuditLogs = lazy(() => import("../pages/admin/AdminAuditLogs"));
+export const AdminPlaceholder = lazy(() => import("../pages/admin/AdminPlaceholder"));
+export const NotFound = lazy(() => import("../pages/NotFound"));

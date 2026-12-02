@@ -2,7 +2,7 @@ import { products } from "@/data/products";
 import { Search, Plus, MoreVertical, Download } from "lucide-react";
 import { useState } from "react";
 import { SEO } from "@/components/SEO";
-import { formatPrice } from "@/lib/format";
+import { formatPrice } from "@/lib";
 
 function statusBadge(status: string): string {
   if (status === "active") return "bg-success/10 text-success";

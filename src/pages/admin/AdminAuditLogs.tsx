@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { SEO } from "@/components/SEO";
-import { TableSkeleton } from "@/components/ui/skeleton-loader";
-import { ApiError } from "@/lib/api-client";
-import { listAuditLogs } from "@/api/audit";
+import { TableSkeleton } from "@/components/ui";
+import { ApiError } from "@/lib";
+import { listAuditLogs } from "@/api";
 import type { AuditLog } from "@/types";
 import { toast } from "sonner";
 import { Search, ChevronLeft, ChevronRight, ScrollText, Loader2 } from "lucide-react";

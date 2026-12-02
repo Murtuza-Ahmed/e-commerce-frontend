@@ -1,7 +1,7 @@
 import { dummyOrders } from "@/data/products";
 import { useState } from "react";
 import { SEO } from "@/components/SEO";
-import { formatPrice, formatDate } from "@/lib/format";
+import { formatPrice, formatDate } from "@/lib";
 import { Download } from "lucide-react";
 
 // Status badges — text + restrained semantic color, never color alone.

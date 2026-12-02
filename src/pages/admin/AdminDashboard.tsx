@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { SEO } from "@/components/SEO";
-import { PageHeaderSkeleton } from "@/components/ui/skeleton-loader";
-import { ApiError } from "@/lib/api-client";
-import { listUsers } from "@/api/users";
-import { listRoles } from "@/api/rbac";
-import { listAuditLogs } from "@/api/audit";
-import { useAuthStore, isSuperAdmin } from "@/store/auth";
+import { PageHeaderSkeleton } from "@/components/ui";
+import { ApiError } from "@/lib";
+import { listUsers } from "@/api";
+import { listRoles } from "@/api";
+import { listAuditLogs } from "@/api";
+import { useAuthStore, isSuperAdmin } from "@/store";
 import type { AuditLog } from "@/types";
 import { toast } from "sonner";
 import {

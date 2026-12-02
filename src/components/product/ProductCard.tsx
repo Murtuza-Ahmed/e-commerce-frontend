@@ -2,11 +2,11 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Heart, ShoppingBag, Truck } from "lucide-react";
 import { Product } from "@/types";
-import { useWishlistStore } from "@/store/wishlist";
-import { useCartStore } from "@/store/cart";
+import { useWishlistStore } from "@/store";
+import { useCartStore } from "@/store";
 import { useRequireAuth } from "@/hooks/use-require-auth";
 import { motion } from "framer-motion";
-import { formatPrice, discountPercent } from "@/lib/format";
+import { formatPrice, discountPercent } from "@/lib";
 import { toast } from "sonner";
 import { QuickView } from "./QuickView";
 

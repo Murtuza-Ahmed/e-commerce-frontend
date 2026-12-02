@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import { api, ApiError, isApiEnabled, configureApiClient } from "@/lib/api-client";
+import { api, ApiError, isApiEnabled, configureApiClient } from "@/lib";
 
 function mockFetch(response: { ok: boolean; status: number; statusText?: string; body: string }) {
   return vi.fn().mockResolvedValue({

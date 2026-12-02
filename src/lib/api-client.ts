@@ -8,9 +8,7 @@
  * - JSON errors `ApiError` me wrap hote hain (status + backend message)
  */
 
-function getApiBaseUrl(): string {
-  return ((import.meta.env.VITE_API_URL as string | undefined) ?? "").replace(/\/$/, "");
-}
+import { getApiBaseUrl } from "./env";
 
 export function isApiEnabled(): boolean {
   return getApiBaseUrl().length > 0;

@@ -1,16 +1,16 @@
 import { useParams, Link } from "react-router-dom";
 import { useState } from "react";
 import { products } from "@/data/products";
-import { useCartStore } from "@/store/cart";
-import { useWishlistStore } from "@/store/wishlist";
+import { useCartStore } from "@/store";
+import { useWishlistStore } from "@/store";
 import { Heart, Minus, Plus, Star, Truck, RotateCcw, Shield, ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { ProductCard } from "@/components/product/ProductCard";
+import { ProductCard } from "@/components/product";
 import { toast } from "sonner";
 import { SEO } from "@/components/SEO";
-import { formatPrice, discountPercent } from "@/lib/format";
+import { formatPrice, discountPercent } from "@/lib";
 import { useRequireAuth } from "@/hooks/use-require-auth";
-import { SizeGuideModal } from "@/components/night-suit/SizeGuide";
+import { SizeGuideModal } from "@/components/night-suit";
 import { FREE_SHIPPING_THRESHOLD } from "@/constants";
 
 // M-6 (Phase 4C): gallery slots that are NOT genuine second photographs.

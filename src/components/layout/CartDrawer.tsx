@@ -2,8 +2,8 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Minus, Plus, ShoppingBag, Trash2, Truck, X } from "lucide-react";
-import { useCartStore } from "@/store/cart";
-import { formatPrice } from "@/lib/format";
+import { useCartStore } from "@/store";
+import { formatPrice } from "@/lib";
 import { FREE_SHIPPING_THRESHOLD } from "@/constants";
 
 interface CartDrawerProps {

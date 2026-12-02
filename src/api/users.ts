@@ -11,7 +11,7 @@
  *   warna roles list se; roles list sirf super_admin khol sakta hai,
  *   aur set-role bhi wese hi sirf super_admin ka kaam hai).
  */
-import { api, uploadFile } from "@/lib/api-client";
+import { api, uploadFile } from "@/lib";
 import type { Paginated, User, UserRole } from "@/types";
 import { listRoles } from "./rbac";
 

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { SEO } from "@/components/SEO";
-import { ProductGridSkeleton } from "@/components/ui/skeleton-loader";
-import { ApiError } from "@/lib/api-client";
+import { ProductGridSkeleton } from "@/components/ui";
+import { ApiError } from "@/lib";
 import {
   listRoles,
   listPermissions,
@@ -9,7 +9,7 @@ import {
   updateRole,
   setRolePermissions,
   deleteRole,
-} from "@/api/rbac";
+} from "@/api";
 import type { Permission, Role } from "@/types";
 import { toast } from "sonner";
 import {

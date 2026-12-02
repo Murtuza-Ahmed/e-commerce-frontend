@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
-import { useCartStore } from "@/store/cart";
+import { useCartStore } from "@/store";
 import { Minus, Plus, X, ArrowRight, ShoppingBag, Truck } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { SEO } from "@/components/SEO";
-import { formatPrice } from "@/lib/format";
+import { formatPrice } from "@/lib";
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_COST } from "@/constants";
-import { Recommendations } from "@/components/product/Recommendations";
+import { Recommendations } from "@/components/product";
 
 const Cart = () => {
   const { items, removeItem, updateQuantity, totalPrice } = useCartStore();

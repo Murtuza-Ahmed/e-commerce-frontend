@@ -1,14 +1,14 @@
 import { useState, useRef } from "react";
-import { useAuthStore } from "@/store/auth";
+import { useAuthStore } from "@/store";
 import { useNavigate, Link } from "react-router-dom";
 import { User, Lock, Mail, LogOut, Camera, Trash2, Package, Heart } from "lucide-react";
 import { toast } from "sonner";
 import { SEO } from "@/components/SEO";
-import { FormField } from "@/components/ui/FormField";
-import { ApiError } from "@/lib/api-client";
-import * as usersApi from "@/api/users";
-import * as authApi from "@/api/auth";
-import { changePasswordSchema, changeEmailSchema, otpSchema } from "@/lib/validators";
+import { FormField } from "@/components/ui";
+import { ApiError } from "@/lib";
+import { usersApi } from "@/api";
+import { authApi } from "@/api";
+import { changePasswordSchema, changeEmailSchema, otpSchema } from "@/lib";
 
 type Tab = "profile" | "security" | "email";
 
