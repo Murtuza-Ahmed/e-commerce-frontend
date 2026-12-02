@@ -7,8 +7,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { SEO } from "@/components/SEO";
 import { formatPrice } from "@/lib";
 import { useRequireAuth } from "@/hooks/use-require-auth";
-import { countAwareGrid } from "@/components/product";
-import { Recommendations } from "@/components/product";
+import { countAwareGrid } from "@/features/product";
+import { Recommendations } from "@/features/product";
 
 const Wishlist = () => {
   const { items, removeItem } = useWishlistStore();

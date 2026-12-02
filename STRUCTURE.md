@@ -5,14 +5,17 @@ truth hai. Structure adoption phases (S1–S4, 2026-12-02) ke sath ye
 conventions lagu hoti hain; jo cheez abhi code me nahi hai wo **S2+** se
 mark hai — use current reality samajh kar na parhen.
 
-## Current layout (S1 ke baad)
+## Current layout (S2a ke baad)
 
 ```
 src/
   pages/            Route screens (Index = homepage, FROZEN)
     admin/          Admin screens + AdminLayout + admin-menu.ts (menu config)
+  features/         Feature boundaries (S2 se; har feature: components/, screens/, index.ts)
+    product/        ProductCard, ProductGrid, QuickView, Recommendations,
+                    grid-columns, ProductDetail screen (S2a)
   components/
-    product/        ProductCard, ProductGrid, QuickView, Recommendations
+    product/        S2a re-export shims (asal code features/product me)
     layout/         Layout, Header, Footer, CartDrawer
     ui/             Shared primitives (FormField, skeletons, sonner, tooltip)
     auth/           Route guards (ProtectedRoute, StaffRoute, SuperAdminRoute)
@@ -36,11 +39,15 @@ src/
 - **Nayi screen** → `src/pages/` (admin screen → `src/pages/admin/`), aur
   route `src/routes/index.ts` ki munasib array me add karen.
 - **Naya component** → sab se qareebi existing folder: product se mutaliq
-  → `components/product/`, shared primitive → `components/ui/`, layout →
-  `components/layout/`. Feature-specific component jo sirf ek page use
-  kare, filhal page ke sath rakhen. **S2+:** code `src/features/{catalog,
-  product,cart,checkout,account,admin}/` me feature folders me move hoga;
-  tab feature ka component usi feature folder me jayega.
+  → `features/product/components/`, shared primitive → `components/ui/`,
+  layout → `components/layout/`. Feature-specific component jo sirf ek
+  page use kare, filhal page ke sath rakhen. **S2 (jaari):** code
+  `src/features/{catalog,product,cart,checkout,account,admin}/` me feature
+  folders me move ho raha hai (product S2a me ho gaya; catalog/cart/
+  checkout/account/admin apne sub-phases me). Move ke waqt purane path par
+  re-export shim chhorein taake zip handover me manual deletion na lage;
+  feature ke andar imports relative, bahar se feature barrel
+  (`@/features/product`) — lazy screens hamesha direct path se.
 - **Nayi API call** → `src/api/` ki domain file (nayi domain ho to nayi
   file), hamesha `src/lib/api-client.ts` ke `api`/`uploadFile` se. Direct
   `fetch` components/pages me nahi.

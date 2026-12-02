@@ -1,7 +1,7 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { products, categories } from "@/data/products";
-import { ProductGrid } from "@/components/product";
+import { ProductGrid } from "@/features/product";
 import { SlidersHorizontal, Columns3, Columns4, ChevronDown, ChevronRight, SearchX } from "lucide-react";
 import { SEO } from "@/components/SEO";
 

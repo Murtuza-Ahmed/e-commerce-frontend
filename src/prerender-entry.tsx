@@ -17,7 +17,7 @@ import { Layout } from "@/components/layout";
 
 import Index from "./pages/Index";
 import Shop from "./pages/Shop";
-import ProductDetail from "./pages/ProductDetail";
+import ProductDetail from "./features/product/screens/ProductDetail";
 import Cart from "./pages/Cart";
 import Wishlist from "./pages/Wishlist";
 import Auth from "./pages/Auth";
