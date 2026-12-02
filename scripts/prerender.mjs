@@ -14,7 +14,7 @@ const dist = path.join(root, "dist");
 const distSsr = path.join(root, "dist-ssr");
 
 // --- Route list (sitemap generator wali parsing) ---
-const src = readFileSync(path.join(root, "src/data/products.ts"), "utf8");
+const src = readFileSync(path.join(root, "src/features/catalog/data/products.ts"), "utf8");
 function slugsBetween(startMarker, endMarker) {
   const section = src.split(startMarker)[1]?.split(endMarker)[0] ?? "";
   return [...section.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);

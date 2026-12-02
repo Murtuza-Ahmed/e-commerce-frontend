@@ -2,13 +2,13 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Heart, Minus, Plus, Ruler, Truck, X } from "lucide-react";
-import { Product } from "@/types";
+import { Product } from "@/features/catalog";
 import { useCartStore } from "@/store";
 import { useWishlistStore } from "@/store";
 import { useRequireAuth } from "@/hooks/use-require-auth";
 import { formatPrice, discountPercent } from "@/lib";
 import { toast } from "sonner";
-import { SizeGuideModal } from "@/components/night-suit";
+import { SizeGuideModal } from "./SizeGuide";
 
 interface QuickViewProps {
   product: Product;

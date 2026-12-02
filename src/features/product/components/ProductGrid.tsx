@@ -1,4 +1,4 @@
-import { Product } from "@/types";
+import { Product } from "@/features/catalog";
 import { ProductCard } from "./ProductCard";
 import { countAwareGrid } from "./grid-columns";
 

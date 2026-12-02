@@ -7,7 +7,7 @@ import { SEO } from "@/components/SEO";
 import { FormField } from "@/components/ui";
 import { ApiError, isApiEnabled } from "@/lib";
 import { authApi } from "@/api";
-import { products } from "@/data/products";
+import { products } from "@/features/catalog";
 import { useCartStore } from "@/store";
 import type { PendingCartItem } from "@/hooks/use-require-auth";
 import {

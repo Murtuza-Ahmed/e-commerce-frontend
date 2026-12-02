@@ -1,5 +1,5 @@
-import { products } from "@/data/products";
-import { Product } from "@/types";
+import { products } from "@/features/catalog";
+import { Product } from "@/features/catalog";
 import { ProductGrid } from "./ProductGrid";
 
 // "You may also like" for the empty Cart and empty Wishlist states

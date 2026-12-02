@@ -16,14 +16,14 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { Layout } from "@/components/layout";
 
 import Index from "./pages/Index";
-import Shop from "./pages/Shop";
+import Shop from "./features/catalog/screens/Shop";
 import ProductDetail from "./features/product/screens/ProductDetail";
 import Cart from "./pages/Cart";
 import Wishlist from "./pages/Wishlist";
 import Auth from "./pages/Auth";
 import Checkout from "./pages/Checkout";
-import Search from "./pages/Search";
-import Category from "./pages/Category";
+import Search from "./features/catalog/screens/Search";
+import Category from "./features/catalog/screens/Category";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient({

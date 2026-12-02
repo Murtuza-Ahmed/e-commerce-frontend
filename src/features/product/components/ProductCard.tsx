@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Heart, ShoppingBag, Truck } from "lucide-react";
-import { Product } from "@/types";
+import { Product } from "@/features/catalog";
 import { useWishlistStore } from "@/store";
 import { useCartStore } from "@/store";
 import { useRequireAuth } from "@/hooks/use-require-auth";

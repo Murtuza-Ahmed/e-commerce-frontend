@@ -1,4 +1,4 @@
-import { dummyOrders } from "@/data/products";
+import { dummyOrders } from "@/features/catalog";
 import { useState } from "react";
 import { SEO } from "@/components/SEO";
 import { formatPrice, formatDate } from "@/lib";

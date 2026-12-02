@@ -5,7 +5,7 @@ truth hai. Structure adoption phases (S1–S4, 2026-12-02) ke sath ye
 conventions lagu hoti hain; jo cheez abhi code me nahi hai wo **S2+** se
 mark hai — use current reality samajh kar na parhen.
 
-## Current layout (S2a ke baad)
+## Current layout (S2b ke baad)
 
 ```
 src/
@@ -13,20 +13,24 @@ src/
     admin/          Admin screens + AdminLayout + admin-menu.ts (menu config)
   features/         Feature boundaries (S2 se; har feature: components/, screens/, index.ts)
     product/        ProductCard, ProductGrid, QuickView, Recommendations,
-                    grid-columns, ProductDetail screen (S2a)
+                    grid-columns, SizeGuide (+ data/sizeGuide.ts),
+                    ProductDetail screen (S2a, SizeGuide S2b)
+    catalog/        Shop/Category/Search screens, data/products.ts
+                    (dummy catalog), types.ts (Product, ProductVariant,
+                    Category) (S2b)
   components/
     product/        S2a re-export shims (asal code features/product me)
     layout/         Layout, Header, Footer, CartDrawer
     ui/             Shared primitives (FormField, skeletons, sonner, tooltip)
     auth/           Route guards (ProtectedRoute, StaffRoute, SuperAdminRoute)
-    night-suit/     SizeGuide
+    night-suit/     S2b re-export shims (asal SizeGuide features/product me)
     SEO.tsx, ErrorBoundary.tsx   (components root)
   routes/           Route configuration arrays (storefront / admin / notFound)
   api/              Per-domain API services (auth, users, rbac, audit, uploads)
   store/            Zustand stores (auth, cart, wishlist)
   lib/              api-client, env, format, utils, validators
   hooks/            Shared hooks (use-require-auth)
-  data/             Dummy catalog data (P1 Catalog API tak)
+  data/             S2b re-export shims (asal data features/*/data me)
   constants/        Site constants (barrel: index.ts)
   types/            Shared types (barrel: index.ts)
   test/             Vitest tests
@@ -36,15 +40,19 @@ src/
 
 ## Placement rules
 
-- **Nayi screen** → `src/pages/` (admin screen → `src/pages/admin/`), aur
-  route `src/routes/index.ts` ki munasib array me add karen.
+- **Nayi screen** → mutaliqa feature ki `screens/` (feature na ho to
+  `src/pages/`; admin screen → `src/pages/admin/`), aur route
+  `src/routes/index.ts` ki munasib array me add karen.
 - **Naya component** → sab se qareebi existing folder: product se mutaliq
   → `features/product/components/`, shared primitive → `components/ui/`,
   layout → `components/layout/`. Feature-specific component jo sirf ek
   page use kare, filhal page ke sath rakhen. **S2 (jaari):** code
   `src/features/{catalog,product,cart,checkout,account,admin}/` me feature
-  folders me move ho raha hai (product S2a me ho gaya; catalog/cart/
-  checkout/account/admin apne sub-phases me). Move ke waqt purane path par
+  folders me move ho raha hai (product S2a, catalog S2b me ho gaya;
+  cart/checkout/account/admin apne sub-phases me). Catalog domain types
+  `features/catalog/types.ts` me hain; `src/types` unhe re-export karta
+  hai taake cross-feature imports (stores, homepage) na tooten. Dummy
+  catalog data `features/catalog/data/` me hai (P1 par API se badlega). Move ke waqt purane path par
   re-export shim chhorein taake zip handover me manual deletion na lage;
   feature ke andar imports relative, bahar se feature barrel
   (`@/features/product`) — lazy screens hamesha direct path se.
