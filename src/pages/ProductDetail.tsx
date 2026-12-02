@@ -374,8 +374,15 @@ const ProductDetail = () => {
                   <Plus className="w-4 h-4" />
                 </button>
               </div>
+              {/* L-6 refinement (Phase 4C): Add to Cart stays disabled until
+                  a variant is actually chosen, so it cannot be clicked or
+                  keyboard-activated before a size is selected. The
+                  .btn-primary disabled treatment (opacity + not-allowed
+                  cursor) is the design system's existing one. The handler's
+                  size guard remains as a defensive check. */}
               <button
                 onClick={handleAddToCart}
+                disabled={!variantChosen}
                 className="flex-1 btn-primary"
               >
                 Add to Cart
