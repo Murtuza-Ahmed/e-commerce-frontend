@@ -7,7 +7,7 @@ import { lazy } from "react";
 
 export const Index = lazy(() => import("../pages/Index"));
 export const Shop = lazy(() => import("../pages/Shop"));
-export const ProductDetail = lazy(() => import("../pages/ProductDetail"));
+export const ProductDetail = lazy(() => import("../features/product/screens/ProductDetail"));
 export const Cart = lazy(() => import("../pages/Cart"));
 export const Wishlist = lazy(() => import("../pages/Wishlist"));
 export const Auth = lazy(() => import("../pages/Auth"));

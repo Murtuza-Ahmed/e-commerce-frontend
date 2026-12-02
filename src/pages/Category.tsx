@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import { products, categories } from "@/data/products";
-import { ProductGrid } from "@/components/product";
+import { ProductGrid } from "@/features/product";
 import { ChevronRight, SearchX } from "lucide-react";
 import { SEO } from "@/components/SEO";
 import { SITE_URL } from "@/constants";

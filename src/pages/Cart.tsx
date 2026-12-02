@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { SEO } from "@/components/SEO";
 import { formatPrice } from "@/lib";
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_COST } from "@/constants";
-import { Recommendations } from "@/components/product";
+import { Recommendations } from "@/features/product";
 
 const Cart = () => {
   const { items, removeItem, updateQuantity, totalPrice } = useCartStore();
