@@ -12,7 +12,7 @@ import path from "node:path";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE_URL = (process.env.SITE_URL || "https://al-ucaaz.com").replace(/\/$/, "");
 
-const src = readFileSync(path.join(__dirname, "../src/data/products.ts"), "utf8");
+const src = readFileSync(path.join(__dirname, "../src/features/catalog/data/products.ts"), "utf8");
 
 function slugsBetween(startMarker, endMarker) {
   const section = src.split(startMarker)[1]?.split(endMarker)[0] ?? "";

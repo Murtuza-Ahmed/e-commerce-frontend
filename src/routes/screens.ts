@@ -6,14 +6,14 @@
 import { lazy } from "react";
 
 export const Index = lazy(() => import("../pages/Index"));
-export const Shop = lazy(() => import("../pages/Shop"));
+export const Shop = lazy(() => import("../features/catalog/screens/Shop"));
 export const ProductDetail = lazy(() => import("../features/product/screens/ProductDetail"));
 export const Cart = lazy(() => import("../pages/Cart"));
 export const Wishlist = lazy(() => import("../pages/Wishlist"));
 export const Auth = lazy(() => import("../pages/Auth"));
 export const Checkout = lazy(() => import("../pages/Checkout"));
-export const Search = lazy(() => import("../pages/Search"));
-export const Category = lazy(() => import("../pages/Category"));
+export const Search = lazy(() => import("../features/catalog/screens/Search"));
+export const Category = lazy(() => import("../features/catalog/screens/Category"));
 export const UserDashboard = lazy(() => import("../pages/UserDashboard"));
 export const AdminLayout = lazy(() => import("../pages/admin/AdminLayout"));
 export const AdminDashboard = lazy(() => import("../pages/admin/AdminDashboard"));

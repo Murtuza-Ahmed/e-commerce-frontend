@@ -1,4 +1,4 @@
-import { products } from "@/data/products";
+import { products } from "@/features/catalog";
 import { Search, Plus, MoreVertical, Download } from "lucide-react";
 import { useState } from "react";
 import { SEO } from "@/components/SEO";
