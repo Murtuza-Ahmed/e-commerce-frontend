@@ -1,19 +1,11 @@
 /** Shared types ki public surface. Catalog domain types (Product,
- * ProductVariant, Category) S2b se src/features/catalog/types.ts me hain;
- * yahan se re-export hote hain taake @/types imports na tooten. */
-import type { Product, ProductVariant } from "@/features/catalog/types";
+ * ProductVariant, Category) S2b se src/features/catalog/types.ts me aur
+ * cart domain types (CartItem, WishlistItem, Order) S2c se
+ * src/features/cart/types.ts me hain; yahan se re-export hote hain taake
+ * @/types imports na tooten. */
 
 export type { Category, Product, ProductVariant } from "@/features/catalog/types";
-export interface CartItem {
-  product: Product;
-  variant: ProductVariant;
-  quantity: number;
-}
-
-export interface WishlistItem {
-  product: Product;
-  addedAt: string;
-}
+export type { CartItem, Order, WishlistItem } from "@/features/cart/types";
 
 export type UserRole = 'super_admin' | 'admin' | 'customer';
 
@@ -75,17 +67,6 @@ export interface AuditLog {
 export interface UploadResult {
   url: string;
   publicId: string;
-}
-
-export interface Order {
-  id: string;
-  userId: string;
-  items: CartItem[];
-  status: 'pending' | 'processing' | 'shipped' | 'delivered' | 'cancelled' | 'refunded';
-  total: number;
-  shippingAddress: string;
-  createdAt: string;
-  updatedAt: string;
 }
 
 export interface Coupon {

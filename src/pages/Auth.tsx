@@ -8,7 +8,7 @@ import { FormField } from "@/components/ui";
 import { ApiError, isApiEnabled } from "@/lib";
 import { authApi } from "@/api";
 import { products } from "@/features/catalog";
-import { useCartStore } from "@/store";
+import { useCartStore } from "@/features/cart";
 import type { PendingCartItem } from "@/hooks/use-require-auth";
 import {
   loginSchema,

@@ -15,12 +15,15 @@ const SITE_URL = (process.env.SITE_URL || "https://al-ucaaz.com").replace(/\/$/,
 const src = readFileSync(path.join(__dirname, "../src/features/catalog/data/products.ts"), "utf8");
 
 function slugsBetween(startMarker, endMarker) {
-  const section = src.split(startMarker)[1]?.split(endMarker)[0] ?? "";
+  const rest = src.split(startMarker)[1] ?? "";
+  const section = endMarker ? rest.split(endMarker)[0] : rest;
   return [...section.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
 }
 
 const categorySlugs = slugsBetween("export const categories", "export const products");
-const productSlugs = slugsBetween("export const products", "export const dummyOrders");
+// dummyOrders S2c me features/cart/data/orders.ts me chala gaya —
+// products array ab file ke aakhir tak hai, end marker nahi chahiye.
+const productSlugs = slugsBetween("export const products");
 
 const today = new Date().toISOString().slice(0, 10);
 const urls = [
