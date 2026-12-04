@@ -1,8 +1,8 @@
 import { useParams, Link } from "react-router-dom";
 import { useState } from "react";
 import { products } from "@/features/catalog";
-import { useCartStore } from "@/store";
-import { useWishlistStore } from "@/store";
+import { useCartStore } from "@/features/cart";
+import { useWishlistStore } from "@/features/cart";
 import { Heart, Minus, Plus, Star, Truck, RotateCcw, Shield, ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { ProductCard } from "../components/ProductCard";

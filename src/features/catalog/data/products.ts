@@ -1,5 +1,4 @@
 import { Category, Product, ProductVariant } from "../types";
-import { Order } from "@/types";
 
 
 // Night-suit catalog — real products from the photos john shared (Nov 2026).
@@ -278,68 +277,3 @@ export const products: Product[] = [
     createdAt: "2026-11-06",
   },
 ];
-
-
-export const dummyOrders: Order[] = [
-  {
-    id: "ORD-001",
-    userId: "1",
-    items: [],
-    status: "delivered",
-    total: 718,
-    shippingAddress: "123 Fashion Ave, New York, NY 10001",
-    createdAt: "2024-02-15",
-    updatedAt: "2024-02-20",
-  },
-  {
-    id: "ORD-002",
-    userId: "1",
-    items: [],
-    status: "shipped",
-    total: 329,
-    shippingAddress: "456 Style Blvd, Los Angeles, CA 90001",
-    createdAt: "2024-02-18",
-    updatedAt: "2024-02-19",
-  },
-  {
-    id: "ORD-003",
-    userId: "2",
-    items: [],
-    status: "processing",
-    total: 1120,
-    shippingAddress: "789 Luxe St, Miami, FL 33101",
-    createdAt: "2024-02-20",
-    updatedAt: "2024-02-20",
-  },
-  {
-    id: "ORD-004",
-    userId: "3",
-    items: [],
-    status: "pending",
-    total: 489,
-    shippingAddress: "321 Elegance Rd, Chicago, IL 60601",
-    createdAt: "2024-02-22",
-    updatedAt: "2024-02-22",
-  },
-  {
-    id: "ORD-005",
-    userId: "1",
-    items: [],
-    status: "cancelled",
-    total: 275,
-    shippingAddress: "123 Fashion Ave, New York, NY 10001",
-    createdAt: "2024-03-01",
-    updatedAt: "2024-03-02",
-  },
-  {
-    id: "ORD-006",
-    userId: "2",
-    items: [],
-    status: "delivered",
-    total: 814,
-    shippingAddress: "789 Luxe St, Miami, FL 33101",
-    createdAt: "2024-03-05",
-    updatedAt: "2024-03-12",
-  },
-];
-

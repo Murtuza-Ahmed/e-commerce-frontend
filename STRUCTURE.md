@@ -5,7 +5,7 @@ truth hai. Structure adoption phases (S1–S4, 2026-12-02) ke sath ye
 conventions lagu hoti hain; jo cheez abhi code me nahi hai wo **S2+** se
 mark hai — use current reality samajh kar na parhen.
 
-## Current layout (S2b ke baad)
+## Current layout (S2c ke baad)
 
 ```
 src/
@@ -18,21 +18,29 @@ src/
     catalog/        Shop/Category/Search screens, data/products.ts
                     (dummy catalog), types.ts (Product, ProductVariant,
                     Category) (S2b)
+    cart/           Cart + Wishlist screens, CartDrawer, store/
+                    (cart + wishlist Zustand stores), types.ts
+                    (CartItem, WishlistItem, Order), data/orders.ts
+                    (dummyOrders) (S2c)
+    checkout/       Checkout screen (S2c)
   components/
     product/        S2a re-export shims (asal code features/product me)
-    layout/         Layout, Header, Footer, CartDrawer
+    layout/         Layout, Header, Footer (+ CartDrawer S2c shim;
+                    asal component features/cart me)
     ui/             Shared primitives (FormField, skeletons, sonner, tooltip)
     auth/           Route guards (ProtectedRoute, StaffRoute, SuperAdminRoute)
     night-suit/     S2b re-export shims (asal SizeGuide features/product me)
     SEO.tsx, ErrorBoundary.tsx   (components root)
   routes/           Route configuration arrays (storefront / admin / notFound)
   api/              Per-domain API services (auth, users, rbac, audit, uploads)
-  store/            Zustand stores (auth, cart, wishlist)
+  store/            Auth Zustand store (+ cart/wishlist S2c shims;
+                    asal stores features/cart/store me)
   lib/              api-client, env, format, utils, validators
   hooks/            Shared hooks (use-require-auth)
   data/             S2b re-export shims (asal data features/*/data me)
   constants/        Site constants (barrel: index.ts)
-  types/            Shared types (barrel: index.ts)
+  types/            Shared types (barrel: index.ts; catalog + cart types
+                    yahan se re-export hote hain)
   test/             Vitest tests
   main.tsx          Client entry
   prerender-entry.tsx  SSR prerender entry (build-time only)
@@ -44,24 +52,33 @@ src/
   `src/pages/`; admin screen → `src/pages/admin/`), aur route
   `src/routes/index.ts` ki munasib array me add karen.
 - **Naya component** → sab se qareebi existing folder: product se mutaliq
-  → `features/product/components/`, shared primitive → `components/ui/`,
+  → `features/product/components/`, cart se mutaliq →
+  `features/cart/components/`, shared primitive → `components/ui/`,
   layout → `components/layout/`. Feature-specific component jo sirf ek
   page use kare, filhal page ke sath rakhen. **S2 (jaari):** code
   `src/features/{catalog,product,cart,checkout,account,admin}/` me feature
-  folders me move ho raha hai (product S2a, catalog S2b me ho gaya;
-  cart/checkout/account/admin apne sub-phases me). Catalog domain types
-  `features/catalog/types.ts` me hain; `src/types` unhe re-export karta
-  hai taake cross-feature imports (stores, homepage) na tooten. Dummy
-  catalog data `features/catalog/data/` me hai (P1 par API se badlega). Move ke waqt purane path par
+  folders me move ho raha hai (product S2a, catalog S2b, cart/checkout
+  S2c me ho gaya; account/admin apne sub-phases me). Wishlist cart
+  feature me hai — cart+wishlist ek hi shopping-state family hain aur
+  stores sath rehte hain. Catalog domain types
+  `features/catalog/types.ts` me aur cart domain types
+  (CartItem/WishlistItem/Order) `features/cart/types.ts` me hain;
+  `src/types` dono ko re-export karta hai taake cross-feature imports
+  (homepage, purane paths) na tooten. Dummy catalog data
+  `features/catalog/data/` me aur dummy orders
+  `features/cart/data/orders.ts` me hain (P1/P3 par API se badlenge).
+  Persist keys (`al-ucaaz-cart`, `al-ucaaz-wishlist`) kabhi na badlen —
+  purani saved state toot jayegi. Move ke waqt purane path par
   re-export shim chhorein taake zip handover me manual deletion na lage;
   feature ke andar imports relative, bahar se feature barrel
   (`@/features/product`) — lazy screens hamesha direct path se.
 - **Nayi API call** → `src/api/` ki domain file (nayi domain ho to nayi
   file), hamesha `src/lib/api-client.ts` ke `api`/`uploadFile` se. Direct
   `fetch` components/pages me nahi.
-- **Naya global state** → `src/store/` me Zustand store. Server state
-  (API data) store me nahi — **S3+:** React Query hooks feature ke
-  `hooks/` me.
+- **Naya global state** → mutaliqa feature ke `store/` me Zustand store
+  (cart/wishlist `features/cart/store/` me hain); auth/shared state
+  `src/store/` me. Server state (API data) store me nahi — **S3+:**
+  React Query hooks feature ke `hooks/` me.
 - **Shared helper/validation** → `src/lib/` (format, validators, utils).
 - **Env var** → sirf `src/lib/env.ts` se parhen; type `src/vite-env.d.ts`
   ke `ImportMetaEnv` me add karen. `import.meta.env` kahin aur direct
@@ -84,7 +101,10 @@ src/
 - Har shared folder ki public surface uska `index.ts` barrel hai:
   `components/product`, `components/layout`, `components/ui`,
   `components/auth`, `components/night-suit`, `api`, `store`, `lib`
-  (plus pehle se mojood `constants`, `types`).
+  (plus pehle se mojood `constants`, `types`). Har feature ki public
+  surface bhi uska barrel hai: `@/features/product`,
+  `@/features/catalog`, `@/features/cart`, `@/features/checkout` —
+  feature ke andar imports relative, dusri feature se barrel ke zariye.
 - **Bahar se** import barrel se karen: `@/components/product`,
   `@/store`, `@/lib`, `@/api` — deep path (`@/lib/format`) nahi.
 - **Folder ke andar** apni hi folder ki file direct relative import se

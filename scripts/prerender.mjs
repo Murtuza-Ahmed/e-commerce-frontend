@@ -16,11 +16,14 @@ const distSsr = path.join(root, "dist-ssr");
 // --- Route list (sitemap generator wali parsing) ---
 const src = readFileSync(path.join(root, "src/features/catalog/data/products.ts"), "utf8");
 function slugsBetween(startMarker, endMarker) {
-  const section = src.split(startMarker)[1]?.split(endMarker)[0] ?? "";
+  const rest = src.split(startMarker)[1] ?? "";
+  const section = endMarker ? rest.split(endMarker)[0] : rest;
   return [...section.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
 }
 const categorySlugs = slugsBetween("export const categories", "export const products");
-const productSlugs = slugsBetween("export const products", "export const dummyOrders");
+// dummyOrders S2c me features/cart/data/orders.ts me chala gaya —
+// products array ab file ke aakhir tak hai, end marker nahi chahiye.
+const productSlugs = slugsBetween("export const products");
 
 const routes = [
   "/",
