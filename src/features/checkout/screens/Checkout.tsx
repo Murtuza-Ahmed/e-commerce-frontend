@@ -1,5 +1,5 @@
 import { useCartStore } from "@/features/cart";
-import { useAuthStore } from "@/store";
+import { useAuthStore } from "@/features/account";
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { toast } from "sonner";

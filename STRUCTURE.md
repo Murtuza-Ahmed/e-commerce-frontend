@@ -5,7 +5,7 @@ truth hai. Structure adoption phases (S1–S4, 2026-12-02) ke sath ye
 conventions lagu hoti hain; jo cheez abhi code me nahi hai wo **S2+** se
 mark hai — use current reality samajh kar na parhen.
 
-## Current layout (S2c ke baad)
+## Current layout (S2d ke baad)
 
 ```
 src/
@@ -23,24 +23,30 @@ src/
                     (CartItem, WishlistItem, Order), data/orders.ts
                     (dummyOrders) (S2c)
     checkout/       Checkout screen (S2c)
+    account/        Auth + UserDashboard screens, store/auth.ts (auth
+                    Zustand store, persist key al-ucaaz-auth),
+                    components/Guards.tsx (route guards),
+                    hooks/use-require-auth.ts, types.ts (User,
+                    UserRole, TokenPair, AuthResponse) (S2d)
   components/
     product/        S2a re-export shims (asal code features/product me)
     layout/         Layout, Header, Footer (+ CartDrawer S2c shim;
                     asal component features/cart me)
     ui/             Shared primitives (FormField, skeletons, sonner, tooltip)
-    auth/           Route guards (ProtectedRoute, StaffRoute, SuperAdminRoute)
+    auth/           S2d re-export shims (asal guards features/account me)
     night-suit/     S2b re-export shims (asal SizeGuide features/product me)
     SEO.tsx, ErrorBoundary.tsx   (components root)
   routes/           Route configuration arrays (storefront / admin / notFound)
   api/              Per-domain API services (auth, users, rbac, audit, uploads)
-  store/            Auth Zustand store (+ cart/wishlist S2c shims;
-                    asal stores features/cart/store me)
+  store/            Sirf re-export shims (auth S2d, cart/wishlist S2c;
+                    asal stores features/*/store me)
   lib/              api-client, env, format, utils, validators
-  hooks/            Shared hooks (use-require-auth)
+  hooks/            S2d re-export shim (asal hook features/account/hooks me)
   data/             S2b re-export shims (asal data features/*/data me)
   constants/        Site constants (barrel: index.ts)
-  types/            Shared types (barrel: index.ts; catalog + cart types
-                    yahan se re-export hote hain)
+  types/            Shared types (barrel: index.ts; catalog + cart +
+                    account types yahan se re-export hote hain;
+                    admin/shared types abhi yahin hain)
   test/             Vitest tests
   main.tsx          Client entry
   prerender-entry.tsx  SSR prerender entry (build-time only)
@@ -58,16 +64,24 @@ src/
   page use kare, filhal page ke sath rakhen. **S2 (jaari):** code
   `src/features/{catalog,product,cart,checkout,account,admin}/` me feature
   folders me move ho raha hai (product S2a, catalog S2b, cart/checkout
-  S2c me ho gaya; account/admin apne sub-phases me). Wishlist cart
+  S2c, account S2d me ho gaya; admin apne sub-phase me). Wishlist cart
   feature me hai — cart+wishlist ek hi shopping-state family hain aur
-  stores sath rehte hain. Catalog domain types
-  `features/catalog/types.ts` me aur cart domain types
-  (CartItem/WishlistItem/Order) `features/cart/types.ts` me hain;
-  `src/types` dono ko re-export karta hai taake cross-feature imports
-  (homepage, purane paths) na tooten. Dummy catalog data
+  stores sath rehte hain. Account feature me auth store, route guards
+  aur `use-require-auth` hook bhi hain — teeno sirf auth store par
+  depend karte hain; `src/api/auth.ts` S3 tak `src/api/` me rahega.
+  Catalog domain types
+  `features/catalog/types.ts` me, cart domain types
+  (CartItem/WishlistItem/Order) `features/cart/types.ts` me aur
+  account domain types (User/UserRole/TokenPair/AuthResponse)
+  `features/account/types.ts` me hain;
+  `src/types` teeno ko re-export karta hai taake cross-feature imports
+  (homepage, purane paths) na tooten. Admin/shared types (Permission,
+  Role, AuditLog, Coupon, Paginated, UploadResult) abhi `src/types`
+  me hain. Dummy catalog data
   `features/catalog/data/` me aur dummy orders
   `features/cart/data/orders.ts` me hain (P1/P3 par API se badlenge).
-  Persist keys (`al-ucaaz-cart`, `al-ucaaz-wishlist`) kabhi na badlen —
+  Persist keys (`al-ucaaz-cart`, `al-ucaaz-wishlist`, `al-ucaaz-auth`,
+  `al-ucaaz-refresh-token`) kabhi na badlen —
   purani saved state toot jayegi. Move ke waqt purane path par
   re-export shim chhorein taake zip handover me manual deletion na lage;
   feature ke andar imports relative, bahar se feature barrel
@@ -76,8 +90,9 @@ src/
   file), hamesha `src/lib/api-client.ts` ke `api`/`uploadFile` se. Direct
   `fetch` components/pages me nahi.
 - **Naya global state** → mutaliqa feature ke `store/` me Zustand store
-  (cart/wishlist `features/cart/store/` me hain); auth/shared state
-  `src/store/` me. Server state (API data) store me nahi — **S3+:**
+  (cart/wishlist `features/cart/store/` me, auth
+  `features/account/store/` me hain); `src/store/` ab sirf re-export
+  shims rakhta hai. Server state (API data) store me nahi — **S3+:**
   React Query hooks feature ke `hooks/` me.
 - **Shared helper/validation** → `src/lib/` (format, validators, utils).
 - **Env var** → sirf `src/lib/env.ts` se parhen; type `src/vite-env.d.ts`
@@ -103,7 +118,8 @@ src/
   `components/auth`, `components/night-suit`, `api`, `store`, `lib`
   (plus pehle se mojood `constants`, `types`). Har feature ki public
   surface bhi uska barrel hai: `@/features/product`,
-  `@/features/catalog`, `@/features/cart`, `@/features/checkout` —
+  `@/features/catalog`, `@/features/cart`, `@/features/checkout`,
+  `@/features/account` —
   feature ke andar imports relative, dusri feature se barrel ke zariye.
 - **Bahar se** import barrel se karen: `@/components/product`,
   `@/store`, `@/lib`, `@/api` — deep path (`@/lib/format`) nahi.
@@ -119,7 +135,9 @@ src/
 - Route definitions `src/routes/index.ts` me hain (lazy screens `src/routes/screens.ts` me):
   `storefrontRoutes` (Layout wrapper ke andar), `adminRoutes`
   (`/admin` parent ke andar), `notFoundRoute` (catch-all).
-- Guards `src/components/auth/Guards.tsx` me hain aur route config me
+- Guards `src/features/account/components/Guards.tsx` me hain (S2d;
+  `@/components/auth` barrel compatibility ke liye re-export karta hai)
+  aur route config me
   element ke gird lagte hain: login-zaroori → `ProtectedRoute`,
   admin area → `StaffRoute` (parent par), sirf super_admin →
   `SuperAdminRoute`. Naya protected route ho to guard config me hi lagayen.

@@ -13,7 +13,7 @@
  */
 import { createElement } from "react";
 import type { RouteObject } from "react-router-dom";
-import { ProtectedRoute, SuperAdminRoute } from "@/components/auth";
+import { ProtectedRoute, SuperAdminRoute } from "@/features/account";
 import {
   AdminAuditLogs,
   AdminDashboard,

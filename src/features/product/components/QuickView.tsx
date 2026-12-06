@@ -5,7 +5,7 @@ import { Heart, Minus, Plus, Ruler, Truck, X } from "lucide-react";
 import { Product } from "@/features/catalog";
 import { useCartStore } from "@/features/cart";
 import { useWishlistStore } from "@/features/cart";
-import { useRequireAuth } from "@/hooks/use-require-auth";
+import { useRequireAuth } from "@/features/account";
 import { formatPrice, discountPercent } from "@/lib";
 import { toast } from "sonner";
 import { SizeGuideModal } from "./SizeGuide";
