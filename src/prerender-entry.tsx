@@ -20,7 +20,7 @@ import Shop from "./features/catalog/screens/Shop";
 import ProductDetail from "./features/product/screens/ProductDetail";
 import Cart from "./features/cart/screens/Cart";
 import Wishlist from "./features/cart/screens/Wishlist";
-import Auth from "./pages/Auth";
+import Auth from "./features/account/screens/Auth";
 import Checkout from "./features/checkout/screens/Checkout";
 import Search from "./features/catalog/screens/Search";
 import Category from "./features/catalog/screens/Category";

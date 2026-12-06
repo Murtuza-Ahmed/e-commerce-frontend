@@ -9,7 +9,7 @@ import { ProductCard } from "../components/ProductCard";
 import { toast } from "sonner";
 import { SEO } from "@/components/SEO";
 import { formatPrice, discountPercent } from "@/lib";
-import { useRequireAuth } from "@/hooks/use-require-auth";
+import { useRequireAuth } from "@/features/account";
 import { SizeGuideModal } from "../components/SizeGuide";
 import { FREE_SHIPPING_THRESHOLD } from "@/constants";
 

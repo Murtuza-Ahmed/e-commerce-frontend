@@ -1,36 +1,16 @@
 /** Shared types ki public surface. Catalog domain types (Product,
- * ProductVariant, Category) S2b se src/features/catalog/types.ts me aur
+ * ProductVariant, Category) S2b se src/features/catalog/types.ts me,
  * cart domain types (CartItem, WishlistItem, Order) S2c se
- * src/features/cart/types.ts me hain; yahan se re-export hote hain taake
- * @/types imports na tooten. */
+ * src/features/cart/types.ts me aur account domain types (User,
+ * UserRole, TokenPair, AuthResponse) S2d se
+ * src/features/account/types.ts me hain; yahan se re-export hote hain
+ * taake @/types imports na tooten. Neeche wale admin/shared types
+ * (Paginated, Permission, Role, AuditLog, UploadResult, Coupon) abhi
+ * yahin hain — admin sub-phase/S3 me tay honge. */
 
 export type { Category, Product, ProductVariant } from "@/features/catalog/types";
 export type { CartItem, Order, WishlistItem } from "@/features/cart/types";
-
-export type UserRole = 'super_admin' | 'admin' | 'customer';
-
-export interface User {
-  id: string;
-  name: string;
-  email: string;
-  phone?: string | null;
-  role: UserRole;
-  emailVerified: boolean;
-  isActive: boolean;
-  avatarUrl?: string | null;
-  createdAt: string;
-}
-
-export interface TokenPair {
-  accessToken: string;
-  refreshToken: string;
-  tokenType: 'Bearer';
-  expiresIn: string;
-}
-
-export interface AuthResponse extends TokenPair {
-  user: User;
-}
+export type { AuthResponse, TokenPair, User, UserRole } from "@/features/account/types";
 
 export interface Paginated<T> {
   data: T[];

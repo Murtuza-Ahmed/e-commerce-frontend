@@ -6,7 +6,7 @@ import { ApiError } from "@/lib";
 import { listUsers } from "@/api";
 import { listRoles } from "@/api";
 import { listAuditLogs } from "@/api";
-import { useAuthStore, isSuperAdmin } from "@/store";
+import { useAuthStore, isSuperAdmin } from "@/features/account";
 import type { AuditLog } from "@/types";
 import { toast } from "sonner";
 import {

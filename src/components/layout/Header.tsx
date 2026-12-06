@@ -2,7 +2,7 @@ import { Link, NavLink } from "react-router-dom";
 import { ShoppingBag, Heart, Search, Menu, X, User } from "lucide-react";
 import { useCartStore } from "@/features/cart";
 import { useWishlistStore } from "@/features/cart";
-import { useAuthStore } from "@/store";
+import { useAuthStore } from "@/features/account";
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CartDrawer } from "@/features/cart";

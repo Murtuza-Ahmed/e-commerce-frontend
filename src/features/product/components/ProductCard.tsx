@@ -4,7 +4,7 @@ import { Heart, ShoppingBag, Truck } from "lucide-react";
 import { Product } from "@/features/catalog";
 import { useWishlistStore } from "@/features/cart";
 import { useCartStore } from "@/features/cart";
-import { useRequireAuth } from "@/hooks/use-require-auth";
+import { useRequireAuth } from "@/features/account";
 import { motion } from "framer-motion";
 import { formatPrice, discountPercent } from "@/lib";
 import { toast } from "sonner";

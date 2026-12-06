@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 import { SEO } from "@/components/SEO";
 import { formatPrice } from "@/lib";
-import { useRequireAuth } from "@/hooks/use-require-auth";
+import { useRequireAuth } from "@/features/account";
 import { countAwareGrid } from "@/features/product";
 import { Recommendations } from "@/features/product";
 

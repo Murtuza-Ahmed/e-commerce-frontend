@@ -1,6 +1,6 @@
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { useAuthStore, isSuperAdmin } from "@/store";
+import { useAuthStore, isSuperAdmin } from "@/features/account";
 import { adminMobileLabels, adminNavGroups } from "./admin-menu";
 
 const AdminLayout = () => {
