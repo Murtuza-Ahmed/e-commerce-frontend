@@ -5,12 +5,12 @@ truth hai. Structure adoption phases (S1–S4, 2026-12-02) ke sath ye
 conventions lagu hoti hain; jo cheez abhi code me nahi hai wo **S2+** se
 mark hai — use current reality samajh kar na parhen.
 
-## Current layout (S2d ke baad)
+## Current layout (S2 admin sub-phase ke baad — S2 mukammal)
 
 ```
 src/
   pages/            Route screens (Index = homepage, FROZEN)
-    admin/          Admin screens + AdminLayout + admin-menu.ts (menu config)
+    admin/          S2 admin re-export shims (asal code features/admin me)
   features/         Feature boundaries (S2 se; har feature: components/, screens/, index.ts)
     product/        ProductCard, ProductGrid, QuickView, Recommendations,
                     grid-columns, SizeGuide (+ data/sizeGuide.ts),
@@ -28,6 +28,11 @@ src/
                     components/Guards.tsx (route guards),
                     hooks/use-require-auth.ts, types.ts (User,
                     UserRole, TokenPair, AuthResponse) (S2d)
+    admin/          Admin screens (Dashboard, Products, Orders, Users,
+                    Roles, AuditLogs, Placeholder), components/
+                    AdminLayout.tsx, admin-menu.ts (menu config),
+                    types.ts (Permission, Role, AuditLog, Coupon,
+                    UploadResult) (S2 admin)
   components/
     product/        S2a re-export shims (asal code features/product me)
     layout/         Layout, Header, Footer (+ CartDrawer S2c shim;
@@ -45,8 +50,8 @@ src/
   data/             S2b re-export shims (asal data features/*/data me)
   constants/        Site constants (barrel: index.ts)
   types/            Shared types (barrel: index.ts; catalog + cart +
-                    account types yahan se re-export hote hain;
-                    admin/shared types abhi yahin hain)
+                    account + admin types yahan se re-export hote hain;
+                    Paginated shared hai, yahin rehta hai)
   test/             Vitest tests
   main.tsx          Client entry
   prerender-entry.tsx  SSR prerender entry (build-time only)
@@ -55,16 +60,16 @@ src/
 ## Placement rules
 
 - **Nayi screen** → mutaliqa feature ki `screens/` (feature na ho to
-  `src/pages/`; admin screen → `src/pages/admin/`), aur route
+  `src/pages/`; admin screen → `src/features/admin/screens/`), aur route
   `src/routes/index.ts` ki munasib array me add karen.
 - **Naya component** → sab se qareebi existing folder: product se mutaliq
   → `features/product/components/`, cart se mutaliq →
   `features/cart/components/`, shared primitive → `components/ui/`,
   layout → `components/layout/`. Feature-specific component jo sirf ek
-  page use kare, filhal page ke sath rakhen. **S2 (jaari):** code
+  page use kare, filhal page ke sath rakhen. **S2 (mukammal):** code
   `src/features/{catalog,product,cart,checkout,account,admin}/` me feature
-  folders me move ho raha hai (product S2a, catalog S2b, cart/checkout
-  S2c, account S2d me ho gaya; admin apne sub-phase me). Wishlist cart
+  folders me move ho gaya hai (product S2a, catalog S2b, cart/checkout
+  S2c, account S2d, admin S2 admin sub-phase me). Wishlist cart
   feature me hai — cart+wishlist ek hi shopping-state family hain aur
   stores sath rehte hain. Account feature me auth store, route guards
   aur `use-require-auth` hook bhi hain — teeno sirf auth store par
@@ -73,11 +78,11 @@ src/
   `features/catalog/types.ts` me, cart domain types
   (CartItem/WishlistItem/Order) `features/cart/types.ts` me aur
   account domain types (User/UserRole/TokenPair/AuthResponse)
-  `features/account/types.ts` me hain;
-  `src/types` teeno ko re-export karta hai taake cross-feature imports
-  (homepage, purane paths) na tooten. Admin/shared types (Permission,
-  Role, AuditLog, Coupon, Paginated, UploadResult) abhi `src/types`
-  me hain. Dummy catalog data
+  `features/account/types.ts` me aur admin domain types (Permission,
+  Role, AuditLog, Coupon, UploadResult) `features/admin/types.ts` me
+  hain; `src/types` sab ko re-export karta hai taake cross-feature
+  imports (homepage, purane paths, api layer) na tooten. Paginated
+  shared hai, `src/types` me hi rehta hai. Dummy catalog data
   `features/catalog/data/` me aur dummy orders
   `features/cart/data/orders.ts` me hain (P1/P3 par API se badlenge).
   Persist keys (`al-ucaaz-cart`, `al-ucaaz-wishlist`, `al-ucaaz-auth`,
