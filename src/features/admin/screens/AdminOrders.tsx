@@ -1,4 +1,4 @@
-import { dummyOrders } from "@/features/cart";
+import { useAdminOrders } from "../hooks/use-admin-lists";
 import { useState } from "react";
 import { SEO } from "@/components/SEO";
 import { formatPrice, formatDate } from "@/lib";
@@ -15,6 +15,7 @@ const statusColors: Record<string, string> = {
 };
 
 const AdminOrders = () => {
+  const { data: dummyOrders = [] } = useAdminOrders();
   const [statusFilter, setStatusFilter] = useState("all");
   const statuses = ["all", "pending", "processing", "shipped", "delivered", "cancelled"];
 

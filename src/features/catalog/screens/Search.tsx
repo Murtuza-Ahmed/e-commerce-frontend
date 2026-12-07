@@ -1,11 +1,12 @@
 import { useState, useMemo, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { products } from "../data/products";
+import { useProducts } from "../hooks/use-catalog";
 import { ProductGrid } from "@/features/product";
 import { Search as SearchIcon, SearchX, X } from "lucide-react";
 import { SEO } from "@/components/SEO";
 
 const Search = () => {
+  const products = useProducts();
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState(searchParams.get("q") ?? "");
 
@@ -31,7 +32,7 @@ const Search = () => {
         p.category.toLowerCase().includes(q) ||
         p.brand.toLowerCase().includes(q)
     );
-  }, [query]);
+  }, [products, query]);
 
   const suggestions = ["Pajama", "Cotton Jersey", "Satin", "Couple", "Faith"];
 

@@ -14,6 +14,7 @@
 import { api, uploadFile } from "@/lib";
 import type { Paginated, User, UserRole } from "@/types";
 import { listRoles } from "./rbac";
+import type { MessageResponse } from "./types";
 
 /** Backend se aane wala raw user — role object ke sath. */
 export interface BackendUser extends Omit<User, "role"> {
@@ -23,19 +24,27 @@ export interface BackendUser extends Omit<User, "role"> {
 /** role name -> roleId cache (user objects se bhar jata hai). */
 const roleIds = new Map<UserRole, string>();
 
+const USER_ROLES: readonly UserRole[] = ["super_admin", "admin", "customer"];
+
+function isUserRole(name: string): name is UserRole {
+  return (USER_ROLES as readonly string[]).includes(name);
+}
+
 export function normalizeUser(raw: BackendUser): User {
-  if (raw.role && typeof raw.role === "object") {
+  if (typeof raw.role === "object") {
     if (raw.role.id) roleIds.set(raw.role.name, raw.role.id);
     return { ...raw, role: raw.role.name };
   }
-  return { ...raw, role: raw.role as UserRole };
+  return { ...raw, role: raw.role };
 }
 
 async function roleIdByName(name: UserRole): Promise<string> {
   const cached = roleIds.get(name);
   if (cached) return cached;
   const roles = await listRoles().catch(() => []);
-  for (const r of roles) roleIds.set(r.name as UserRole, r.id);
+  for (const r of roles) {
+    if (isUserRole(r.name)) roleIds.set(r.name, r.id);
+  }
   const id = roleIds.get(name);
   if (!id) throw new Error(`Role resolve nahi ho saka: ${name}`);
   return id;
@@ -45,12 +54,22 @@ export async function getMe(): Promise<User> {
   return normalizeUser(await api.get<BackendUser>("/users/me"));
 }
 
-export async function updateMe(input: { name?: string; phone?: string }): Promise<User> {
+export interface UpdateMeParams {
+  name?: string;
+  phone?: string;
+}
+
+export async function updateMe(input: UpdateMeParams): Promise<User> {
   return normalizeUser(await api.patch<BackendUser>("/users/me", { body: input }));
 }
 
-export async function changePassword(input: { currentPassword: string; newPassword: string }) {
-  return api.post<{ message: string }>("/users/me/change-password", { body: input });
+export interface ChangePasswordParams {
+  currentPassword: string;
+  newPassword: string;
+}
+
+export async function changePassword(input: ChangePasswordParams): Promise<MessageResponse> {
+  return api.post<MessageResponse>("/users/me/change-password", { body: input });
 }
 
 export async function uploadAvatar(file: File): Promise<User> {
@@ -86,19 +105,26 @@ export async function getUser(id: string): Promise<User> {
   return normalizeUser(await api.get<BackendUser>(`/users/${id}`));
 }
 
-export async function createUser(input: {
+export interface CreateUserParams {
   name: string;
   email: string;
   password: string;
   phone?: string;
   role?: UserRole;
-}): Promise<User> {
+}
+
+export async function createUser(input: CreateUserParams): Promise<User> {
   const { role, ...rest } = input;
   const roleId = await roleIdByName(role ?? "customer");
   return normalizeUser(await api.post<BackendUser>("/users", { body: { ...rest, roleId } }));
 }
 
-export async function updateUser(id: string, input: { name?: string; phone?: string }): Promise<User> {
+export interface UpdateUserParams {
+  name?: string;
+  phone?: string;
+}
+
+export async function updateUser(id: string, input: UpdateUserParams): Promise<User> {
   return normalizeUser(await api.patch<BackendUser>(`/users/${id}`, { body: input }));
 }
 

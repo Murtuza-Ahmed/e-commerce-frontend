@@ -1,6 +1,6 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
-import { products, categories } from "../data/products";
+import { useCategories, useProducts } from "../hooks/use-catalog";
 import { ProductGrid } from "@/features/product";
 import { SlidersHorizontal, Columns3, Columns4, ChevronDown, ChevronRight, SearchX } from "lucide-react";
 import { SEO } from "@/components/SEO";
@@ -8,6 +8,8 @@ import { SEO } from "@/components/SEO";
 type SortOption = "newest" | "price-asc" | "price-desc" | "rating";
 
 const Shop = () => {
+  const products = useProducts();
+  const categories = useCategories();
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [sortBy, setSortBy] = useState<SortOption>("newest");
   const [columns, setColumns] = useState<2 | 3 | 4>(4);
@@ -32,7 +34,7 @@ const Shop = () => {
         result.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
     }
     return result;
-  }, [selectedCategory, sortBy]);
+  }, [products, selectedCategory, sortBy]);
 
   return (
     <div className="container py-8 md:py-12">

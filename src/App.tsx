@@ -1,6 +1,7 @@
 import { Toaster as Sonner } from "@/components/ui";
 import { TooltipProvider } from "@/components/ui";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { createQueryClient } from "@/lib";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
@@ -13,15 +14,7 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import { adminRoutes, notFoundRoute, storefrontRoutes } from "@/routes";
 import { AdminLayout } from "@/routes/screens";
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 5 * 60 * 1000,
-      retry: 2,
-      refetchOnWindowFocus: false,
-    },
-  },
-});
+const queryClient = createQueryClient();
 
 function PageLoader() {
   return (

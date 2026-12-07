@@ -7,7 +7,7 @@ import { SEO } from "@/components/SEO";
 import { FormField } from "@/components/ui";
 import { ApiError, isApiEnabled } from "@/lib";
 import { authApi } from "@/api";
-import { products } from "@/features/catalog";
+import { catalogAdapter } from "@/features/catalog";
 import { useCartStore } from "@/features/cart";
 import type { PendingCartItem } from "../hooks/use-require-auth";
 import {
@@ -91,7 +91,7 @@ const Auth = () => {
     // pending item ab cart me daal do, phir user wapas wahin jayega
     const pending = (location.state as { pendingCart?: PendingCartItem } | null)?.pendingCart;
     if (pending) {
-      const p = products.find((x) => x.slug === pending.slug);
+      const p = catalogAdapter.getProductBySlug(pending.slug);
       const v = p?.variants.find((x) => x.id === pending.variantId) ?? p?.variants[0];
       if (p && v) {
         useCartStore.getState().addItem(p, v, pending.quantity);

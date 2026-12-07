@@ -1,4 +1,4 @@
-import { products } from "@/features/catalog";
+import { useAdminProducts } from "../hooks/use-admin-lists";
 import { Search, Plus, MoreVertical, Download } from "lucide-react";
 import { useState } from "react";
 import { SEO } from "@/components/SEO";
@@ -11,6 +11,7 @@ function statusBadge(status: string): string {
 }
 
 const AdminProducts = () => {
+  const { data: products = [] } = useAdminProducts();
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("all");
 

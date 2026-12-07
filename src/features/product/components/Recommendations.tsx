@@ -1,4 +1,4 @@
-import { products } from "@/features/catalog";
+import { useProducts } from "@/features/catalog";
 import { Product } from "@/features/catalog";
 import { ProductGrid } from "./ProductGrid";
 
@@ -15,6 +15,7 @@ const RECOMMENDED_SLUGS = [
 ];
 
 export function Recommendations() {
+  const products = useProducts();
   const recommended = RECOMMENDED_SLUGS.map((slug) => products.find((p) => p.slug === slug)).filter(
     (p): p is Product => Boolean(p),
   );
