@@ -6,4 +6,6 @@ export { useCartStore } from "./store/cart";
 export { useWishlistStore } from "./store/wishlist";
 export { CartDrawer } from "./components/CartDrawer";
 export { dummyOrders } from "./data/orders";
+export { ordersAdapter, dummyOrdersAdapter } from "./data/orders-adapter";
+export type { OrdersAdapter } from "./data/orders-adapter";
 export type { CartItem, WishlistItem, Order } from "./types";

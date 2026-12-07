@@ -6,6 +6,7 @@
 import { api } from "@/lib";
 import type { AuthResponse, User } from "@/types";
 import { normalizeUser, type BackendUser } from "./users";
+import type { MessageResponse } from "./types";
 
 export type OtpPurpose = "email_verification" | "password_reset" | "email_recovery" | "email_change";
 
@@ -16,19 +17,45 @@ function withNormalizedUser(res: RawAuthResponse): AuthResponse {
   return { ...res, user: normalizeUser(res.user) };
 }
 
-export async function signup(input: { name: string; email: string; password: string; phone?: string }) {
-  return api.post<{ message: string; userId: string }>("/auth/signup", { body: input, auth: false });
+export interface SignupParams {
+  name: string;
+  email: string;
+  password: string;
+  phone?: string;
 }
 
-export async function verifyEmail(input: { email: string; otp: string }): Promise<AuthResponse> {
+export interface SignupResponse extends MessageResponse {
+  userId: string;
+}
+
+export async function signup(input: SignupParams): Promise<SignupResponse> {
+  return api.post<SignupResponse>("/auth/signup", { body: input, auth: false });
+}
+
+export interface VerifyEmailParams {
+  email: string;
+  otp: string;
+}
+
+export async function verifyEmail(input: VerifyEmailParams): Promise<AuthResponse> {
   return withNormalizedUser(await api.post<RawAuthResponse>("/auth/verify-email", { body: input, auth: false }));
 }
 
-export async function resendOtp(input: { email: string; purpose: OtpPurpose }) {
-  return api.post<{ message: string }>("/auth/resend-otp", { body: input, auth: false });
+export interface ResendOtpParams {
+  email: string;
+  purpose: OtpPurpose;
 }
 
-export async function login(input: { email: string; password: string }): Promise<AuthResponse> {
+export async function resendOtp(input: ResendOtpParams): Promise<MessageResponse> {
+  return api.post<MessageResponse>("/auth/resend-otp", { body: input, auth: false });
+}
+
+export interface LoginParams {
+  email: string;
+  password: string;
+}
+
+export async function login(input: LoginParams): Promise<AuthResponse> {
   return withNormalizedUser(await api.post<RawAuthResponse>("/auth/login", { body: input, auth: false }));
 }
 
@@ -44,27 +71,51 @@ export async function logout(): Promise<void> {
   }
 }
 
-export async function forgotPassword(email: string) {
-  return api.post<{ message: string }>("/auth/forgot-password", { body: { email }, auth: false });
+export async function forgotPassword(email: string): Promise<MessageResponse> {
+  return api.post<MessageResponse>("/auth/forgot-password", { body: { email }, auth: false });
 }
 
-export async function resetPassword(input: { email: string; otp: string; newPassword: string }) {
-  return api.post<{ message: string }>("/auth/reset-password", { body: input, auth: false });
+export interface ResetPasswordParams {
+  email: string;
+  otp: string;
+  newPassword: string;
 }
 
-export async function forgotEmail(phone: string) {
-  return api.post<{ message: string }>("/auth/forgot-email", { body: { phone }, auth: false });
+export async function resetPassword(input: ResetPasswordParams): Promise<MessageResponse> {
+  return api.post<MessageResponse>("/auth/reset-password", { body: input, auth: false });
 }
 
-export async function recoverEmail(input: { phone: string; otp: string }): Promise<{ email: string }> {
-  return api.post<{ email: string }>("/auth/recover-email", { body: input, auth: false });
+export async function forgotEmail(phone: string): Promise<MessageResponse> {
+  return api.post<MessageResponse>("/auth/forgot-email", { body: { phone }, auth: false });
 }
 
-export async function requestEmailChange(newEmail: string) {
-  return api.post<{ message: string }>("/auth/change-email/request", { body: { newEmail } });
+export interface RecoverEmailParams {
+  phone: string;
+  otp: string;
 }
 
-export async function confirmEmailChange(input: { newEmail: string; otp: string }): Promise<{ user: User }> {
+export interface RecoverEmailResponse {
+  email: string;
+}
+
+export async function recoverEmail(input: RecoverEmailParams): Promise<RecoverEmailResponse> {
+  return api.post<RecoverEmailResponse>("/auth/recover-email", { body: input, auth: false });
+}
+
+export async function requestEmailChange(newEmail: string): Promise<MessageResponse> {
+  return api.post<MessageResponse>("/auth/change-email/request", { body: { newEmail } });
+}
+
+export interface ConfirmEmailChangeParams {
+  newEmail: string;
+  otp: string;
+}
+
+export interface ConfirmEmailChangeResponse {
+  user: User;
+}
+
+export async function confirmEmailChange(input: ConfirmEmailChangeParams): Promise<ConfirmEmailChangeResponse> {
   const res = await api.post<{ user: BackendUser }>("/auth/change-email/confirm", { body: input });
   return { user: normalizeUser(res.user) };
 }

@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import { useState } from "react";
-import { products } from "@/features/catalog";
+import { useProductBySlug, useProducts } from "@/features/catalog";
 import { useCartStore } from "@/features/cart";
 import { useWishlistStore } from "@/features/cart";
 import { Heart, Minus, Plus, Star, Truck, RotateCcw, Shield, ChevronRight } from "lucide-react";
@@ -44,7 +44,8 @@ function GalleryPlaceholder({ productName }: { productName: string }) {
 
 const ProductDetail = () => {
   const { slug } = useParams();
-  const product = products.find((p) => p.slug === slug);
+  const product = useProductBySlug(slug);
+  const products = useProducts();
   const addItem = useCartStore((s) => s.addItem);
   const { requireAuth } = useRequireAuth();
   const { isInWishlist, toggleItem } = useWishlistStore();

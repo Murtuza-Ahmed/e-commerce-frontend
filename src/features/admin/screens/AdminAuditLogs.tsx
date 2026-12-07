@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { SEO } from "@/components/SEO";
 import { TableSkeleton } from "@/components/ui";
 import { ApiError } from "@/lib";
-import { listAuditLogs } from "@/api";
+import { useAdminAuditLogs } from "../hooks/use-admin-lists";
 import type { AuditLog } from "../types";
 import { toast } from "sonner";
 import { Search, ChevronLeft, ChevronRight, ScrollText, Loader2 } from "lucide-react";
@@ -30,50 +30,61 @@ function detailsSummary(details?: Record<string, unknown> | null): string {
 const inputCls = "input bg-card px-3";
 
 const AdminAuditLogs = () => {
-  const [logs, setLogs] = useState<AuditLog[]>([]);
-  const [total, setTotal] = useState(0);
-  const [totalPages, setTotalPages] = useState(1);
   const [page, setPage] = useState(1);
-  const [loading, setLoading] = useState(true);
   const [searching, setSearching] = useState(false);
 
   const [action, setAction] = useState("");
   const [actor, setActor] = useState("");
+  // Submit hue filters — query inhi par chalti hai (typing se nahi).
+  const [submitted, setSubmitted] = useState({ action: "", actor: "" });
 
-  const fetchLogs = useCallback(async (p: number, a: string, ac: string) => {
-    try {
-      const res = await listAuditLogs({
-        page: p,
-        limit: LIMIT,
-        action: a.trim() || undefined,
-        actor: ac.trim() || undefined,
+  // S3 React Query pilot. `lastMeta` pehle wala behavior rakhta hai:
+  // page badalne par header ka total purana rehta hai, table ki jagah
+  // skeleton aata hai.
+  const logsQuery = useAdminAuditLogs({
+    page,
+    limit: LIMIT,
+    action: submitted.action || undefined,
+    actor: submitted.actor || undefined,
+  });
+  const logs: AuditLog[] = logsQuery.data?.data ?? [];
+  const loading = logsQuery.isLoading;
+  const [lastMeta, setLastMeta] = useState<{ total: number; totalPages: number } | null>(null);
+  useEffect(() => {
+    if (logsQuery.data) {
+      setLastMeta({
+        total: logsQuery.data.meta.total,
+        totalPages: Math.max(1, logsQuery.data.meta.totalPages),
       });
-      setLogs(res.data);
-      setTotal(res.meta.total);
-      setTotalPages(Math.max(1, res.meta.totalPages));
-    } catch (e) {
-      toast.error(errMsg(e, "Audit logs load nahi ho sake"));
     }
-  }, []);
+  }, [logsQuery.data]);
+  const total = logsQuery.data?.meta.total ?? lastMeta?.total ?? 0;
+  const totalPages = logsQuery.data
+    ? Math.max(1, logsQuery.data.meta.totalPages)
+    : lastMeta?.totalPages ?? 1;
 
   useEffect(() => {
-    setLoading(true);
-    fetchLogs(1, "", "").finally(() => setLoading(false));
-  }, [fetchLogs]);
+    if (logsQuery.error) toast.error(errMsg(logsQuery.error, "Audit logs load nahi ho sake"));
+  }, [logsQuery.error]);
 
-  const handleSearch = async () => {
+  useEffect(() => {
+    if (!logsQuery.isFetching) setSearching(false);
+  }, [logsQuery.isFetching]);
+
+  const handleSearch = () => {
     setSearching(true);
     setPage(1);
-    await fetchLogs(1, action, actor);
-    setSearching(false);
+    const next = { action: action.trim(), actor: actor.trim() };
+    if (next.action === submitted.action && next.actor === submitted.actor && page === 1) {
+      void logsQuery.refetch();
+    } else {
+      setSubmitted(next);
+    }
   };
 
-  const gotoPage = async (p: number) => {
+  const gotoPage = (p: number) => {
     if (p < 1 || p > totalPages) return;
     setPage(p);
-    setLoading(true);
-    await fetchLogs(p, action, actor);
-    setLoading(false);
   };
 
   return (

@@ -3,6 +3,7 @@
  * Namespace exports un jagahon ke liye hain jahan poora module chahiye
  * (masalan `authApi.login(...)`).
  */
+export * from "./types";
 export * from "./auth";
 export * from "./users";
 export * from "./rbac";

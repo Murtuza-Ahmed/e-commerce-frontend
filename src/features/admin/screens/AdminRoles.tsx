@@ -1,15 +1,16 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { SEO } from "@/components/SEO";
 import { ProductGridSkeleton } from "@/components/ui";
 import { ApiError } from "@/lib";
 import {
-  listRoles,
-  listPermissions,
   createRole,
   updateRole,
   setRolePermissions,
   deleteRole,
 } from "@/api";
+import { rbacKeys } from "@/lib";
+import { useAdminPermissions, useAdminRoles } from "../hooks/use-admin-lists";
 import type { Permission, Role } from "../types";
 import { toast } from "sonner";
 import {
@@ -37,9 +38,22 @@ function groupOf(p: Permission): string {
 const inputCls = "input px-3";
 
 const AdminRoles = () => {
-  const [roles, setRoles] = useState<Role[]>([]);
-  const [permissions, setPermissions] = useState<Permission[]>([]);
-  const [loading, setLoading] = useState(true);
+  const queryClient = useQueryClient();
+  const rolesQuery = useAdminRoles();
+  const permissionsQuery = useAdminPermissions();
+  // S3 pilot: pehle roles+permissions Promise.all se aate the — ek bhi
+  // fail ho to dono khali rehte the. Wahi behavior: data tabhi dikhta
+  // hai jab dono queries kamyab hon.
+  const bothLoaded = rolesQuery.data !== undefined && permissionsQuery.data !== undefined;
+  const roles = useMemo<Role[]>(
+    () => (bothLoaded ? rolesQuery.data : []),
+    [bothLoaded, rolesQuery.data]
+  );
+  const permissions = useMemo<Permission[]>(
+    () => (bothLoaded ? permissionsQuery.data : []),
+    [bothLoaded, permissionsQuery.data]
+  );
+  const loading = rolesQuery.isPending || permissionsQuery.isPending;
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [checked, setChecked] = useState<Set<string>>(new Set());
   const [saving, setSaving] = useState(false);
@@ -54,22 +68,28 @@ const AdminRoles = () => {
     [roles, selectedId]
   );
 
-  const load = useCallback(async () => {
-    try {
-      const [r, p] = await Promise.all([listRoles(), listPermissions()]);
-      setRoles(r);
-      setPermissions(p);
-      setSelectedId((prev) => prev ?? r[0]?.id ?? null);
-    } catch (e) {
-      toast.error(errMsg(e, "Roles load nahi ho sake"));
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
+  // Pehli kamyab load par pehla role select hota hai (pehle load()
+  // yahi karta tha).
   useEffect(() => {
-    load();
-  }, [load]);
+    if (roles.length > 0) {
+      setSelectedId((prev) => prev ?? roles[0]?.id ?? null);
+    }
+  }, [roles]);
+
+  const toastedError = useRef<unknown>(null);
+  useEffect(() => {
+    const err = rolesQuery.error ?? permissionsQuery.error;
+    if (err && toastedError.current !== err) {
+      toastedError.current = err;
+      toast.error(errMsg(err, "Roles load nahi ho sake"));
+    }
+  }, [rolesQuery.error, permissionsQuery.error]);
+
+  const setRoles = (updater: (prev: Role[]) => Role[]) => {
+    queryClient.setQueryData<Role[]>(rbacKeys.roles(), (prev) =>
+      updater(prev ?? [])
+    );
+  };
 
   // Role select hote hi uski permissions checkbox me bhar do
   useEffect(() => {
@@ -167,11 +187,9 @@ const AdminRoles = () => {
     if (!window.confirm(`"${role.name}" role delete karna hai? Ye wapas nahi aayega.`)) return;
     try {
       await deleteRole(role.id);
-      setRoles((prev) => {
-        const next = prev.filter((r) => r.id !== role.id);
-        if (selectedId === role.id) setSelectedId(next[0]?.id ?? null);
-        return next;
-      });
+      const next = roles.filter((r) => r.id !== role.id);
+      if (selectedId === role.id) setSelectedId(next[0]?.id ?? null);
+      setRoles(() => next);
       toast.success(`Role "${role.name}" delete ho gaya`);
     } catch (e) {
       toast.error(errMsg(e, "Role delete nahi ho saka"));

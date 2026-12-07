@@ -4,13 +4,13 @@ import { ProductGridSkeleton } from "@/components/ui";
 import { FormField } from "@/components/ui";
 import { ApiError } from "@/lib";
 import {
-  listUsers,
   createUser,
   updateUser,
   setUserRole,
   setUserActive,
   deleteUser,
 } from "@/api";
+import { useAdminUsers } from "../hooks/use-admin-lists";
 import type { Paginated, User, UserRole } from "@/types";
 import { formatDate } from "@/lib";
 import { toast } from "sonner";
@@ -36,6 +36,10 @@ const roleBadge: Record<UserRole, string> = {
 };
 
 const ROLES: UserRole[] = ["customer", "admin", "super_admin"];
+
+function toUserRole(value: string): UserRole {
+  return ROLES.includes(value as UserRole) ? (value as UserRole) : "customer";
+}
 
 function errMsg(err: unknown): string {
   return err instanceof ApiError ? err.message : "Something went wrong — please try again";
@@ -85,12 +89,9 @@ function Modal({
 }
 
 const AdminUsers = () => {
-  const [users, setUsers] = useState<User[]>([]);
-  const [meta, setMeta] = useState<Paginated<User>["meta"] | null>(null);
   const [page, setPage] = useState(1);
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
-  const [loading, setLoading] = useState(true);
   const [addOpen, setAddOpen] = useState(false);
   const [editing, setEditing] = useState<User | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
@@ -115,28 +116,29 @@ const AdminUsers = () => {
     return () => clearTimeout(t);
   }, [searchInput]);
 
-  const fetchUsers = async (p: number, s: string) => {
-    const res = await listUsers({ page: p, limit: PAGE_SIZE, search: s || undefined });
-    setUsers(res.data);
-    setMeta(res.meta);
-  };
+  // S3 React Query pilot: list query key (page, search) par hai.
+  // `lastMeta` pehle wala behavior rakhta hai — nayi fetch ke doran
+  // header me purana total rehta hai, skeleton table ki jagah aata hai.
+  const usersQuery = useAdminUsers({
+    page,
+    limit: PAGE_SIZE,
+    search: search || undefined,
+  });
+  const users = usersQuery.data?.data ?? [];
+  const loading = usersQuery.isLoading;
+  const [lastMeta, setLastMeta] = useState<Paginated<User>["meta"] | null>(null);
+  useEffect(() => {
+    if (usersQuery.data) setLastMeta(usersQuery.data.meta);
+  }, [usersQuery.data]);
+  const meta = usersQuery.data?.meta ?? lastMeta;
 
   useEffect(() => {
-    let cancelled = false;
-    setLoading(true);
-    fetchUsers(page, search)
-      .catch((err) => {
-        if (!cancelled) toast.error(errMsg(err));
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [page, search]);
+    if (usersQuery.error) toast.error(errMsg(usersQuery.error));
+  }, [usersQuery.error]);
 
-  const refresh = () => fetchUsers(page, search);
+  const refresh = async () => {
+    await usersQuery.refetch();
+  };
 
   async function runAction(id: string, label: string, fn: () => Promise<unknown>) {
     setBusy(id);
@@ -298,7 +300,7 @@ const AdminUsers = () => {
                         <select
                           value={u.role}
                           disabled={busy === u.id}
-                          onChange={(e) => changeRole(u, e.target.value as UserRole)}
+                          onChange={(e) => changeRole(u, toUserRole(e.target.value))}
                           title="Change role"
                           className={`text-caption font-body font-semibold tracking-wider uppercase px-2 py-1.5 rounded-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:opacity-50 ${roleBadge[u.role]}`}
                         >
@@ -404,7 +406,7 @@ const AdminUsers = () => {
               <label className="label text-muted-foreground tracking-wider">Role</label>
               <select
                 value={fRole}
-                onChange={(e) => setFRole(e.target.value as UserRole)}
+                onChange={(e) => setFRole(toUserRole(e.target.value))}
                 className="input"
               >
                 {ROLES.map((r) => (

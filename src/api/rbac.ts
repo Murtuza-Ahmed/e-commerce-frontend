@@ -41,11 +41,22 @@ export async function getRole(id: string): Promise<Role> {
   return normalizeRole(await api.get<BackendRole>(`/rbac/roles/${id}`));
 }
 
-export async function createRole(input: { name: string; description?: string; level?: number }): Promise<Role> {
+export interface CreateRoleParams {
+  name: string;
+  description?: string;
+  level?: number;
+}
+
+export async function createRole(input: CreateRoleParams): Promise<Role> {
   return normalizeRole(await api.post<BackendRole>("/rbac/roles", { body: input }));
 }
 
-export async function updateRole(id: string, input: { name?: string; description?: string }): Promise<Role> {
+export interface UpdateRoleParams {
+  name?: string;
+  description?: string;
+}
+
+export async function updateRole(id: string, input: UpdateRoleParams): Promise<Role> {
   return normalizeRole(await api.patch<BackendRole>(`/rbac/roles/${id}`, { body: input }));
 }
 

@@ -5,7 +5,7 @@ truth hai. Structure adoption phases (S1–S4, 2026-12-02) ke sath ye
 conventions lagu hoti hain; jo cheez abhi code me nahi hai wo **S2+** se
 mark hai — use current reality samajh kar na parhen.
 
-## Current layout (S2 admin sub-phase ke baad — S2 mukammal)
+## Current layout (S3 ke baad — S2 mukammal, API/state layering lagi)
 
 ```
 src/
@@ -16,12 +16,14 @@ src/
                     grid-columns, SizeGuide (+ data/sizeGuide.ts),
                     ProductDetail screen (S2a, SizeGuide S2b)
     catalog/        Shop/Category/Search screens, data/products.ts
-                    (dummy catalog), types.ts (Product, ProductVariant,
+                    (dummy catalog), data/catalog-adapter.ts (S3
+                    adapter boundary), hooks/use-catalog.ts (S3 data
+                    hooks), types.ts (Product, ProductVariant,
                     Category) (S2b)
     cart/           Cart + Wishlist screens, CartDrawer, store/
                     (cart + wishlist Zustand stores), types.ts
                     (CartItem, WishlistItem, Order), data/orders.ts
-                    (dummyOrders) (S2c)
+                    (dummyOrders), data/orders-adapter.ts (S3) (S2c)
     checkout/       Checkout screen (S2c)
     account/        Auth + UserDashboard screens, store/auth.ts (auth
                     Zustand store, persist key al-ucaaz-auth),
@@ -30,7 +32,10 @@ src/
                     UserRole, TokenPair, AuthResponse) (S2d)
     admin/          Admin screens (Dashboard, Products, Orders, Users,
                     Roles, AuditLogs, Placeholder), components/
-                    AdminLayout.tsx, admin-menu.ts (menu config),
+                    AdminLayout.tsx + ProductForm.tsx (S3 pattern,
+                    wiring P4/P1 par), hooks/use-admin-lists.ts (S3
+                    React Query pilot), product-form.ts (S3 schema +
+                    mapping), admin-menu.ts (menu config),
                     types.ts (Permission, Role, AuditLog, Coupon,
                     UploadResult) (S2 admin)
   components/
@@ -45,7 +50,9 @@ src/
   api/              Per-domain API services (auth, users, rbac, audit, uploads)
   store/            Sirf re-export shims (auth S2d, cart/wishlist S2c;
                     asal stores features/*/store me)
-  lib/              api-client, env, format, utils, validators
+  lib/              api-client, env, format, utils, validators,
+                    query-client (QueryClient factory, S3),
+                    query-keys (cache-key factories, S3)
   hooks/            S2d re-export shim (asal hook features/account/hooks me)
   data/             S2b re-export shims (asal data features/*/data me)
   constants/        Site constants (barrel: index.ts)
@@ -93,16 +100,62 @@ src/
   (`@/features/product`) — lazy screens hamesha direct path se.
 - **Nayi API call** → `src/api/` ki domain file (nayi domain ho to nayi
   file), hamesha `src/lib/api-client.ts` ke `api`/`uploadFile` se. Direct
-  `fetch` components/pages me nahi.
+  `fetch` components/pages me nahi. Har service function ke request/
+  response named types hote hain (`SignupParams`, `ListUsersParams`,
+  `MessageResponse` waghera — S3); `any` service layer me nahi.
 - **Naya global state** → mutaliqa feature ke `store/` me Zustand store
   (cart/wishlist `features/cart/store/` me, auth
   `features/account/store/` me hain); `src/store/` ab sirf re-export
-  shims rakhta hai. Server state (API data) store me nahi — **S3+:**
-  React Query hooks feature ke `hooks/` me.
+  shims rakhta hai. Server state (API data) store me nahi — React
+  Query hooks feature ke `hooks/` me (S3 se, neeche dekhen).
 - **Shared helper/validation** → `src/lib/` (format, validators, utils).
 - **Env var** → sirf `src/lib/env.ts` se parhen; type `src/vite-env.d.ts`
   ke `ImportMetaEnv` me add karen. `import.meta.env` kahin aur direct
   nahi. Yaad rahe: Vite env build-time bake hoti hai.
+
+## API/state layering (S3)
+
+- **Query keys** sirf `src/lib/query-keys.ts` se: har feature ka
+  factory (`catalogKeys`, `orderKeys`, `userKeys`, `rbacKeys`,
+  `auditKeys`) — `all` root, `lists()` prefix, `list(params)`,
+  `detail(id)`/`product(slug)`. Params hamesha aakhir me ek object.
+  String keys kahin aur na likhen; nayi query = pehle yahan key.
+- **QueryClient** `src/lib/query-client.ts` ke `createQueryClient()`
+  se banta hai (App + prerender dono). Defaults: staleTime 5 min,
+  retry 2, refetchOnWindowFocus false.
+- **React Query pilot (S3):** sirf admin lists
+  (`features/admin/hooks/use-admin-lists.ts` — products, orders,
+  users, roles, permissions, audit-logs). Live lists
+  behavior-preserving options rakhti hain (`retry: false`,
+  `staleTime: 0`, `gcTime: 0` — har mount par fetch + skeleton, error
+  par fori toast, bilkul S3 se pehle jaisa); P1/P4 par staleTime tune
+  hoga. Dummy lists `initialData` adapter se leti hain (koi loading
+  flash nahi). Mutations abhi imperative API calls hain; list refresh
+  `refetch()`/`setQueryData` se hota hai. Admin Dashboard S3 me pilot
+  se bahar hai (apni imperative fetch rakhta hai).
+- **Dummy adapters:** screens dummy data seedha import nahi kartin.
+  Catalog: `features/catalog/data/catalog-adapter.ts`
+  (`CatalogAdapter` interface + `catalogAdapter` swap point) aur
+  hooks `features/catalog/hooks/use-catalog.ts` (`useProducts`,
+  `useCategories`, `useProductBySlug`, `useCategoryBySlug`,
+  `useProductsByCategory`). Orders: `features/cart/data/
+  orders-adapter.ts`. Customer hooks aaj synchronous hain (pehli
+  paint + prerender bilkul pehle jaisi); P1 par hooks `useQuery` par
+  shift honge aur adapter API-backed hoga — screens nahi badlengi.
+  Event handlers (render se bahar) adapter seedha istemal kar sakte
+  hain (masalan Auth ka pending-cart lookup). Homepage frozen hai —
+  wo purani `@/data/products` shim se chalti rehti hai. Dummy data
+  files (`data/products.ts`, `data/orders.ts`) byte-identical rehti
+  hain; build scripts `data/products.ts` ko path + export markers se
+  parhte hain, is liye wo file move/rename na karen.
+- **ProductForm pattern (S3):** `features/admin/components/
+  ProductForm.tsx` + `features/admin/product-form.ts` (zod schema,
+  `productToFormValues`, `formValuesToProductDraft`, `slugify`).
+  Ek hi form create/edit ke liye (`initialData` + `isEditMode`).
+  S3 me screen se wired nahi — Add/Edit modal + API save P4/P1 par
+  hoga (wiring visible behavior badlegi). Schema/mapping tests
+  `src/test/product-form.test.ts` me hain.
+- **PermissionGate** abhi nahi — P4 ke sath ayega (S3 me nahi bana).
 
 ## Naming
 
@@ -168,7 +221,8 @@ haath na lagayen. Har phase me homepage ka sha256 proof report me jata hai.
   Koi bhi change "done" nahi jab tak validate green na ho **aur**
   mutaliqa flows browser me click karke verify na hon.
 - TypeScript `strict` staged tareeqay se ayega (**S4**): noUnused →
-  strictNullChecks → full strict. Tab tak naye code me `any` se bachen.
+  strictNullChecks → full strict. Tab tak naye code me `any` se bachen
+  (S3 ke baad `src/api` + service layer me `any` zero hai).
 - **No dead scaffolds:** jo file/folder/dependency add ho, usi phase me
   istemal bhi ho; istemal na ho to usi phase me delete karen. Khali
   scaffolds (khali i18n, unused providers) is codebase me nahi rehte.

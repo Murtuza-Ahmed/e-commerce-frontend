@@ -1,5 +1,14 @@
 /** Shared lib ki public surface — bahar se sirf yahan se import karen. */
 export { getApiBaseUrl } from "./env";
+export { createQueryClient } from "./query-client";
+export {
+  catalogKeys,
+  orderKeys,
+  userKeys,
+  rbacKeys,
+  auditKeys,
+} from "./query-keys";
+export type { UserListParams, AuditListParams } from "./query-keys";
 export {
   api,
   ApiError,

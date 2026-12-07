@@ -1,5 +1,5 @@
 import { useParams, Link } from "react-router-dom";
-import { products, categories } from "../data/products";
+import { useCategoryBySlug, useProductsByCategory } from "../hooks/use-catalog";
 import { ProductGrid } from "@/features/product";
 import { ChevronRight, SearchX } from "lucide-react";
 import { SEO } from "@/components/SEO";
@@ -7,8 +7,8 @@ import { SITE_URL } from "@/constants";
 
 const Category = () => {
   const { slug } = useParams();
-  const category = categories.find((c) => c.slug === slug);
-  const categoryProducts = products.filter((p) => p.categorySlug === slug);
+  const category = useCategoryBySlug(slug);
+  const categoryProducts = useProductsByCategory(slug);
 
   if (!category) {
     return (

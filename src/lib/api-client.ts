@@ -55,6 +55,18 @@ export function configureApiClient(h: AuthHooks): void {
   hooks = h;
 }
 
+/** Backend error payload ki shakal — `message` string ya string[] ho sakta hai. */
+interface ApiErrorPayload {
+  message?: unknown;
+  code?: string;
+}
+
+function errorMessageOf(data: unknown, fallback: string): string {
+  const payload = (data ?? {}) as ApiErrorPayload;
+  const rawMessage = payload.message ?? fallback;
+  return Array.isArray(rawMessage) ? rawMessage.join(", ") : String(rawMessage);
+}
+
 function parseBody(text: string): unknown {
   if (!text) return null;
   try {
@@ -113,10 +125,8 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
     const data = parseBody(await res.text());
 
     if (!res.ok) {
-      const payload = (data ?? {}) as { message?: unknown; code?: string };
-      const rawMessage = payload.message ?? res.statusText;
-      const message = Array.isArray(rawMessage) ? rawMessage.join(", ") : String(rawMessage);
-      throw new ApiError(res.status, message, payload.code, data);
+      const payload = (data ?? {}) as ApiErrorPayload;
+      throw new ApiError(res.status, errorMessageOf(data, res.statusText), payload.code, data);
     }
 
     return data as T;
@@ -179,9 +189,7 @@ export async function uploadFile<T>(
 
   const data = parseBody(await res.text());
   if (!res.ok) {
-    const payload = (data ?? {}) as { message?: unknown };
-    const raw = payload.message ?? res.statusText;
-    throw new ApiError(res.status, Array.isArray(raw) ? raw.join(", ") : String(raw), undefined, data);
+    throw new ApiError(res.status, errorMessageOf(data, res.statusText), undefined, data);
   }
   return data as T;
 }
