@@ -51,16 +51,10 @@ const Checkout = () => {
           Order <span className="text-primary">{orderId}</span>
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Link
-            to="/shop"
-            className="btn-primary"
-          >
+          <Link to="/shop" className="btn-primary">
             Continue Shopping
           </Link>
-          <Link
-            to="/dashboard"
-            className="btn-secondary"
-          >
+          <Link to="/dashboard" className="btn-secondary">
             Track Order
           </Link>
         </div>
@@ -73,8 +67,12 @@ const Checkout = () => {
       <div className="container py-20 text-center">
         <SEO title="Checkout" />
         <h1 className="text-2xl font-display font-bold mb-4">No items to checkout</h1>
-        <p className="text-sm font-body text-muted-foreground mb-8">Your cart is empty — add a piece first.</p>
-        <Link to="/shop" className="btn-primary">Continue Shopping</Link>
+        <p className="text-sm font-body text-muted-foreground mb-8">
+          Your cart is empty — add a piece first.
+        </p>
+        <Link to="/shop" className="btn-primary">
+          Continue Shopping
+        </Link>
       </div>
     );
   }
@@ -109,19 +107,28 @@ const Checkout = () => {
       <p className="eyebrow mb-2">Almost there</p>
       <h1 className="text-display-2 mb-8">Checkout</h1>
 
-      <ol className="flex items-center gap-2 md:gap-4 mb-10 text-xs font-body text-muted-foreground" aria-label="Checkout steps">
+      <ol
+        className="flex items-center gap-2 md:gap-4 mb-10 text-xs font-body text-muted-foreground"
+        aria-label="Checkout steps"
+      >
         <li className="flex items-center gap-2">
-          <span className="w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-semibold">1</span>
+          <span className="w-6 h-6 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-semibold">
+            1
+          </span>
           Contact
         </li>
         <li className="divider flex-1" aria-hidden="true" />
         <li className="flex items-center gap-2">
-          <span className="w-6 h-6 rounded-full bg-forest-mist text-primary flex items-center justify-center font-semibold">2</span>
+          <span className="w-6 h-6 rounded-full bg-forest-mist text-primary flex items-center justify-center font-semibold">
+            2
+          </span>
           Shipping
         </li>
         <li className="divider flex-1" aria-hidden="true" />
         <li className="flex items-center gap-2">
-          <span className="w-6 h-6 rounded-full bg-forest-mist text-primary flex items-center justify-center font-semibold">3</span>
+          <span className="w-6 h-6 rounded-full bg-forest-mist text-primary flex items-center justify-center font-semibold">
+            3
+          </span>
           Payment
         </li>
       </ol>
@@ -129,7 +136,9 @@ const Checkout = () => {
       {!isAuthenticated && (
         <div className="alert alert-info mb-8">
           <p className="text-sm font-body text-muted-foreground">Already have an account?</p>
-          <Link to="/auth" className="link">Sign In</Link>
+          <Link to="/auth" className="link">
+            Sign In
+          </Link>
         </div>
       )}
 
@@ -151,15 +160,51 @@ const Checkout = () => {
           <div>
             <h2 className="font-display font-semibold text-display-4 mb-4">Shipping Address</h2>
             <div className="grid grid-cols-2 gap-3">
-              <FormField placeholder="First name" value={form.firstName} onChange={updateField("firstName")} error={errors.firstName} autoComplete="given-name" />
-              <FormField placeholder="Last name" value={form.lastName} onChange={updateField("lastName")} error={errors.lastName} autoComplete="family-name" />
+              <FormField
+                placeholder="First name"
+                value={form.firstName}
+                onChange={updateField("firstName")}
+                error={errors.firstName}
+                autoComplete="given-name"
+              />
+              <FormField
+                placeholder="Last name"
+                value={form.lastName}
+                onChange={updateField("lastName")}
+                error={errors.lastName}
+                autoComplete="family-name"
+              />
               <div className="col-span-2">
-                <FormField placeholder="Address" value={form.address} onChange={updateField("address")} error={errors.address} autoComplete="street-address" />
+                <FormField
+                  placeholder="Address"
+                  value={form.address}
+                  onChange={updateField("address")}
+                  error={errors.address}
+                  autoComplete="street-address"
+                />
               </div>
-              <FormField placeholder="City" value={form.city} onChange={updateField("city")} error={errors.city} autoComplete="address-level2" />
-              <FormField placeholder="Postal code" value={form.postalCode} onChange={updateField("postalCode")} error={errors.postalCode} autoComplete="postal-code" />
+              <FormField
+                placeholder="City"
+                value={form.city}
+                onChange={updateField("city")}
+                error={errors.city}
+                autoComplete="address-level2"
+              />
+              <FormField
+                placeholder="Postal code"
+                value={form.postalCode}
+                onChange={updateField("postalCode")}
+                error={errors.postalCode}
+                autoComplete="postal-code"
+              />
               <div className="col-span-2">
-                <FormField placeholder="Country" value={form.country} onChange={updateField("country")} error={errors.country} autoComplete="country-name" />
+                <FormField
+                  placeholder="Country"
+                  value={form.country}
+                  onChange={updateField("country")}
+                  error={errors.country}
+                  autoComplete="country-name"
+                />
               </div>
             </div>
           </div>
@@ -185,7 +230,11 @@ const Checkout = () => {
               {items.map((item) => (
                 <div key={item.variant.id} className="flex gap-3">
                   <div className="w-14 h-20 flex-shrink-0 overflow-hidden rounded-sm bg-muted relative">
-                    <img src={item.product.images[0]} alt={item.product.name} className="w-full h-full object-cover" />
+                    <img
+                      src={item.product.images[0]}
+                      alt={item.product.name}
+                      className="w-full h-full object-cover"
+                    />
                     <span className="absolute -top-1 -right-1 bg-foreground text-background text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-body font-bold">
                       {item.quantity}
                     </span>
@@ -197,19 +246,31 @@ const Checkout = () => {
                         {item.variant.size} {item.variant.color}
                       </p>
                     </div>
-                    <p className="text-xs font-body font-medium">{formatPrice(item.variant.price * item.quantity)}</p>
+                    <p className="text-xs font-body font-medium">
+                      {formatPrice(item.variant.price * item.quantity)}
+                    </p>
                   </div>
                 </div>
               ))}
             </div>
             <div className="border-t border-border pt-3 space-y-2 text-sm font-body">
-              <div className="flex justify-between"><span className="text-muted-foreground">Subtotal</span><span>{formatPrice(subtotal)}</span></div>
-              <div className="flex justify-between"><span className="text-muted-foreground">Shipping</span><span>{shipping === 0 ? "Free" : formatPrice(shipping)}</span></div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Subtotal</span>
+                <span>{formatPrice(subtotal)}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-muted-foreground">Shipping</span>
+                <span>{shipping === 0 ? "Free" : formatPrice(shipping)}</span>
+              </div>
               {tax > 0 && (
-                <div className="flex justify-between"><span className="text-muted-foreground">Tax</span><span>{formatPrice(tax)}</span></div>
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Tax</span>
+                  <span>{formatPrice(tax)}</span>
+                </div>
               )}
               <div className="border-t border-border pt-2 flex justify-between font-semibold">
-                <span>Total</span><span className="text-lg">{formatPrice(total)}</span>
+                <span>Total</span>
+                <span className="text-lg">{formatPrice(total)}</span>
               </div>
             </div>
             <button

@@ -60,7 +60,7 @@ const cleanHead = headMatch[1]
   .replace(/<title>[\s\S]*?<\/title>/, "")
   .replace(
     /<meta\s+(?:name|property)="(?:description|author|theme-color|og:[^"]*|twitter:[^"]*)"[^>]*\/?>/g,
-    ""
+    "",
   )
   .trim();
 
@@ -74,14 +74,12 @@ for (const route of routes) {
 
     let page = template.replace(
       /<head>[\s\S]*?<\/head>/,
-      `<head>\n${cleanHead}\n${helmetHead}\n</head>`
+      `<head>\n${cleanHead}\n${helmetHead}\n</head>`,
     );
     page = page.replace('<div id="root"></div>', `<div id="root">${html}</div>`);
 
     const outPath =
-      route === "/"
-        ? path.join(dist, "index.html")
-        : path.join(dist, route, "index.html");
+      route === "/" ? path.join(dist, "index.html") : path.join(dist, route, "index.html");
     mkdirSync(path.dirname(outPath), { recursive: true });
     writeFileSync(outPath, page);
     done++;

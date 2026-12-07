@@ -23,9 +23,7 @@ export const useCartStore = create<CartState>()(
           if (existing) {
             return {
               items: state.items.map((i) =>
-                i.variant.id === variant.id
-                  ? { ...i, quantity: i.quantity + quantity }
-                  : i
+                i.variant.id === variant.id ? { ...i, quantity: i.quantity + quantity } : i,
               ),
             };
           }
@@ -43,16 +41,13 @@ export const useCartStore = create<CartState>()(
           return;
         }
         set((state) => ({
-          items: state.items.map((i) =>
-            i.variant.id === variantId ? { ...i, quantity } : i
-          ),
+          items: state.items.map((i) => (i.variant.id === variantId ? { ...i, quantity } : i)),
         }));
       },
       clearCart: () => set({ items: [] }),
       totalItems: () => get().items.reduce((acc, i) => acc + i.quantity, 0),
-      totalPrice: () =>
-        get().items.reduce((acc, i) => acc + i.variant.price * i.quantity, 0),
+      totalPrice: () => get().items.reduce((acc, i) => acc + i.variant.price * i.quantity, 0),
     }),
-    { name: "al-ucaaz-cart" }
-  )
+    { name: "al-ucaaz-cart" },
+  ),
 );

@@ -8,7 +8,8 @@ import type { AuthResponse, User } from "@/types";
 import { normalizeUser, type BackendUser } from "./users";
 import type { MessageResponse } from "./types";
 
-export type OtpPurpose = "email_verification" | "password_reset" | "email_recovery" | "email_change";
+export type OtpPurpose =
+  "email_verification" | "password_reset" | "email_recovery" | "email_change";
 
 /** Backend AuthResponse me user ka role object hota hai — normalize karo. */
 type RawAuthResponse = Omit<AuthResponse, "user"> & { user: BackendUser };
@@ -38,7 +39,9 @@ export interface VerifyEmailParams {
 }
 
 export async function verifyEmail(input: VerifyEmailParams): Promise<AuthResponse> {
-  return withNormalizedUser(await api.post<RawAuthResponse>("/auth/verify-email", { body: input, auth: false }));
+  return withNormalizedUser(
+    await api.post<RawAuthResponse>("/auth/verify-email", { body: input, auth: false }),
+  );
 }
 
 export interface ResendOtpParams {
@@ -56,11 +59,15 @@ export interface LoginParams {
 }
 
 export async function login(input: LoginParams): Promise<AuthResponse> {
-  return withNormalizedUser(await api.post<RawAuthResponse>("/auth/login", { body: input, auth: false }));
+  return withNormalizedUser(
+    await api.post<RawAuthResponse>("/auth/login", { body: input, auth: false }),
+  );
 }
 
 export async function refresh(refreshToken: string): Promise<AuthResponse> {
-  return withNormalizedUser(await api.post<RawAuthResponse>("/auth/refresh", { body: { refreshToken }, auth: false }));
+  return withNormalizedUser(
+    await api.post<RawAuthResponse>("/auth/refresh", { body: { refreshToken }, auth: false }),
+  );
 }
 
 export async function logout(): Promise<void> {
@@ -115,7 +122,9 @@ export interface ConfirmEmailChangeResponse {
   user: User;
 }
 
-export async function confirmEmailChange(input: ConfirmEmailChangeParams): Promise<ConfirmEmailChangeResponse> {
+export async function confirmEmailChange(
+  input: ConfirmEmailChangeParams,
+): Promise<ConfirmEmailChangeResponse> {
   const res = await api.post<{ user: BackendUser }>("/auth/change-email/confirm", { body: input });
   return { user: normalizeUser(res.user) };
 }

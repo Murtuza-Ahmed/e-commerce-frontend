@@ -146,7 +146,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 export async function uploadFile<T>(
   path: string,
   form: FormData,
-  method: "POST" | "PATCH" = "POST"
+  method: "POST" | "PATCH" = "POST",
 ): Promise<T> {
   const apiUrl = getApiBaseUrl();
   if (!apiUrl) {

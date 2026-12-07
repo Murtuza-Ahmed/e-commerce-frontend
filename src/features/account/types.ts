@@ -4,7 +4,7 @@
  * (Permission, Role, AuditLog, Coupon, Paginated, UploadResult) abhi
  * src/types me hain — admin sub-phase/S3 me tay honge. */
 
-export type UserRole = 'super_admin' | 'admin' | 'customer';
+export type UserRole = "super_admin" | "admin" | "customer";
 
 export interface User {
   id: string;
@@ -21,7 +21,7 @@ export interface User {
 export interface TokenPair {
   accessToken: string;
   refreshToken: string;
-  tokenType: 'Bearer';
+  tokenType: "Bearer";
   expiresIn: string;
 }
 

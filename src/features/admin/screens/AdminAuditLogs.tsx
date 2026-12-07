@@ -61,7 +61,7 @@ const AdminAuditLogs = () => {
   const total = logsQuery.data?.meta.total ?? lastMeta?.total ?? 0;
   const totalPages = logsQuery.data
     ? Math.max(1, logsQuery.data.meta.totalPages)
-    : lastMeta?.totalPages ?? 1;
+    : (lastMeta?.totalPages ?? 1);
 
   useEffect(() => {
     if (logsQuery.error) toast.error(errMsg(logsQuery.error, "Audit logs load nahi ho sake"));
@@ -120,12 +120,12 @@ const AdminAuditLogs = () => {
           placeholder="Actor email — e.g. admin@al-ucaaz.com"
           aria-label="Filter by actor email"
         />
-        <button
-          onClick={handleSearch}
-          disabled={searching}
-          className="btn-primary"
-        >
-          {searching ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
+        <button onClick={handleSearch} disabled={searching} className="btn-primary">
+          {searching ? (
+            <Loader2 className="w-4 h-4 animate-spin" />
+          ) : (
+            <Search className="w-4 h-4" />
+          )}
           Search
         </button>
       </div>
@@ -139,16 +139,29 @@ const AdminAuditLogs = () => {
             <table className="w-full">
               <thead>
                 <tr className="border-b border-border bg-muted/40">
-                  <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3">Time</th>
-                  <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3">Actor</th>
-                  <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3">Action</th>
-                  <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3 hidden md:table-cell">Target</th>
-                  <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3 hidden lg:table-cell">Details</th>
+                  <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3">
+                    Time
+                  </th>
+                  <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3">
+                    Actor
+                  </th>
+                  <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3">
+                    Action
+                  </th>
+                  <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3 hidden md:table-cell">
+                    Target
+                  </th>
+                  <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3 hidden lg:table-cell">
+                    Details
+                  </th>
                 </tr>
               </thead>
               <tbody>
                 {logs.map((log) => (
-                  <tr key={log.id} className="border-b border-border last:border-0 hover:bg-muted/40 transition-colors">
+                  <tr
+                    key={log.id}
+                    className="border-b border-border last:border-0 hover:bg-muted/40 transition-colors"
+                  >
                     <td className="px-4 py-3 text-caption font-body text-muted-foreground whitespace-nowrap">
                       {new Date(log.createdAt).toLocaleString()}
                     </td>
@@ -156,12 +169,16 @@ const AdminAuditLogs = () => {
                       {log.actorEmail ?? "system"}
                     </td>
                     <td className="px-4 py-3">
-                      <span className={`text-caption font-body font-semibold tracking-wider uppercase px-2 py-1 rounded-sm font-mono ${actionBadge(log.action)}`}>
+                      <span
+                        className={`text-caption font-body font-semibold tracking-wider uppercase px-2 py-1 rounded-sm font-mono ${actionBadge(log.action)}`}
+                      >
                         {log.action}
                       </span>
                     </td>
                     <td className="px-4 py-3 text-caption font-body text-muted-foreground hidden md:table-cell">
-                      {log.targetType ? `${log.targetType}${log.targetId ? ` · ${log.targetId.slice(0, 8)}` : ""}` : "—"}
+                      {log.targetType
+                        ? `${log.targetType}${log.targetId ? ` · ${log.targetId.slice(0, 8)}` : ""}`
+                        : "—"}
                     </td>
                     <td
                       className="px-4 py-3 text-caption font-body text-muted-foreground hidden lg:table-cell max-w-[280px] truncate"
@@ -173,7 +190,10 @@ const AdminAuditLogs = () => {
                 ))}
                 {logs.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="px-4 py-10 text-center text-small font-body text-muted-foreground">
+                    <td
+                      colSpan={5}
+                      className="px-4 py-10 text-center text-small font-body text-muted-foreground"
+                    >
                       Koi audit log nahi mila.
                     </td>
                   </tr>

@@ -18,10 +18,9 @@ export interface Order {
   id: string;
   userId: string;
   items: CartItem[];
-  status: 'pending' | 'processing' | 'shipped' | 'delivered' | 'cancelled' | 'refunded';
+  status: "pending" | "processing" | "shipped" | "delivered" | "cancelled" | "refunded";
   total: number;
   shippingAddress: string;
   createdAt: string;
   updatedAt: string;
 }
-

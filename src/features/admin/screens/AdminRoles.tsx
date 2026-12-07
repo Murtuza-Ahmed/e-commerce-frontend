@@ -3,12 +3,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { SEO } from "@/components/SEO";
 import { ProductGridSkeleton } from "@/components/ui";
 import { ApiError } from "@/lib";
-import {
-  createRole,
-  updateRole,
-  setRolePermissions,
-  deleteRole,
-} from "@/api";
+import { createRole, updateRole, setRolePermissions, deleteRole } from "@/api";
 import { rbacKeys } from "@/lib";
 import { useAdminPermissions, useAdminRoles } from "../hooks/use-admin-lists";
 import type { Permission, Role } from "../types";
@@ -47,11 +42,11 @@ const AdminRoles = () => {
   const bothLoaded = rolesQuery.data !== undefined && permissionsQuery.data !== undefined;
   const roles = useMemo<Role[]>(
     () => (bothLoaded ? rolesQuery.data : []),
-    [bothLoaded, rolesQuery.data]
+    [bothLoaded, rolesQuery.data],
   );
   const permissions = useMemo<Permission[]>(
     () => (bothLoaded ? permissionsQuery.data : []),
-    [bothLoaded, permissionsQuery.data]
+    [bothLoaded, permissionsQuery.data],
   );
   const loading = rolesQuery.isPending || permissionsQuery.isPending;
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -65,7 +60,7 @@ const AdminRoles = () => {
 
   const selected = useMemo(
     () => roles.find((r) => r.id === selectedId) ?? null,
-    [roles, selectedId]
+    [roles, selectedId],
   );
 
   // Pehli kamyab load par pehla role select hota hai (pehle load()
@@ -86,9 +81,7 @@ const AdminRoles = () => {
   }, [rolesQuery.error, permissionsQuery.error]);
 
   const setRoles = (updater: (prev: Role[]) => Role[]) => {
-    queryClient.setQueryData<Role[]>(rbacKeys.roles(), (prev) =>
-      updater(prev ?? [])
-    );
+    queryClient.setQueryData<Role[]>(rbacKeys.roles(), (prev) => updater(prev ?? []));
   };
 
   // Role select hote hi uski permissions checkbox me bhar do
@@ -202,7 +195,9 @@ const AdminRoles = () => {
         <SEO title="Admin - Roles" />
         <div className="mb-8">
           <p className="eyebrow mb-2">Admin</p>
-          <h1 className="font-display font-semibold text-display-3 md:text-display-2">Roles & Permissions</h1>
+          <h1 className="font-display font-semibold text-display-3 md:text-display-2">
+            Roles & Permissions
+          </h1>
           <p className="text-small font-body text-muted-foreground mt-2">Loading roles…</p>
         </div>
         <ProductGridSkeleton count={6} />
@@ -217,7 +212,9 @@ const AdminRoles = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
           <p className="eyebrow mb-2">Admin</p>
-          <h1 className="font-display font-semibold text-display-3 md:text-display-2">Roles & Permissions</h1>
+          <h1 className="font-display font-semibold text-display-3 md:text-display-2">
+            Roles & Permissions
+          </h1>
           <p className="text-small font-body text-muted-foreground mt-2">
             {roles.length} roles · {permissions.length} permissions
           </p>
@@ -237,7 +234,9 @@ const AdminRoles = () => {
                 key={role.id}
                 onClick={() => setSelectedId(role.id)}
                 className={`bg-card border rounded-sm shadow-card p-5 cursor-pointer transition-colors ${
-                  active ? "border-primary ring-1 ring-primary" : "border-border hover:border-muted-foreground/40"
+                  active
+                    ? "border-primary ring-1 ring-primary"
+                    : "border-border hover:border-muted-foreground/40"
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -261,7 +260,10 @@ const AdminRoles = () => {
                       </span>
                     )}
                     <button
-                      onClick={(e) => { e.stopPropagation(); openEdit(role); }}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openEdit(role);
+                      }}
                       className="min-h-10 min-w-10 flex items-center justify-center rounded-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
                       title="Edit role"
                       aria-label={`Edit role ${role.name}`}
@@ -270,7 +272,10 @@ const AdminRoles = () => {
                     </button>
                     {!role.isSystem && (
                       <button
-                        onClick={(e) => { e.stopPropagation(); handleDelete(role); }}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleDelete(role);
+                        }}
                         className="min-h-10 min-w-10 flex items-center justify-center rounded-sm text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
                         title="Delete role"
                         aria-label={`Delete role ${role.name}`}
@@ -281,7 +286,9 @@ const AdminRoles = () => {
                   </div>
                 </div>
                 {role.description && (
-                  <p className="text-caption font-body text-muted-foreground mt-2 line-clamp-2">{role.description}</p>
+                  <p className="text-caption font-body text-muted-foreground mt-2 line-clamp-2">
+                    {role.description}
+                  </p>
                 )}
               </div>
             );
@@ -323,7 +330,9 @@ const AdminRoles = () => {
                           <label
                             key={p.id}
                             className={`flex items-start gap-3 border rounded-sm p-3 min-h-11 cursor-pointer transition-colors ${
-                              on ? "border-primary bg-primary/5" : "border-border hover:border-muted-foreground/40"
+                              on
+                                ? "border-primary bg-primary/5"
+                                : "border-border hover:border-muted-foreground/40"
                             }`}
                           >
                             <input
@@ -333,7 +342,9 @@ const AdminRoles = () => {
                               className="checkbox mt-0.5"
                             />
                             <span className="min-w-0">
-                              <span className="block text-caption font-body font-semibold font-mono">{p.key}</span>
+                              <span className="block text-caption font-body font-semibold font-mono">
+                                {p.key}
+                              </span>
                               {p.description && (
                                 <span className="block text-caption font-body text-muted-foreground mt-0.5">
                                   {p.description}
@@ -349,12 +360,12 @@ const AdminRoles = () => {
               </div>
 
               <div className="flex justify-end mt-6 pt-4 border-t border-border">
-                <button
-                  onClick={handleSavePermissions}
-                  disabled={saving}
-                  className="btn-primary"
-                >
-                  {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
+                <button onClick={handleSavePermissions} disabled={saving} className="btn-primary">
+                  {saving ? (
+                    <Loader2 className="w-4 h-4 animate-spin" />
+                  ) : (
+                    <Save className="w-4 h-4" />
+                  )}
                   Save permissions
                 </button>
               </div>
@@ -362,7 +373,9 @@ const AdminRoles = () => {
           ) : (
             <div className="card p-12 text-center">
               <Shield className="w-8 h-8 text-muted-foreground mx-auto mb-3" />
-              <p className="text-small font-body text-muted-foreground">Role select karo taake permissions dekho.</p>
+              <p className="text-small font-body text-muted-foreground">
+                Role select karo taake permissions dekho.
+              </p>
             </div>
           )}
         </div>
@@ -373,16 +386,39 @@ const AdminRoles = () => {
         <Modal onClose={() => setShowCreate(false)} title="New Role">
           <div className="space-y-4">
             <div>
-              <label className="text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground block mb-1.5">Name</label>
-              <input value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className={inputCls} placeholder="e.g. support_agent" />
+              <label className="text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground block mb-1.5">
+                Name
+              </label>
+              <input
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                className={inputCls}
+                placeholder="e.g. support_agent"
+              />
             </div>
             <div>
-              <label className="text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground block mb-1.5">Description</label>
-              <input value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className={inputCls} placeholder="Optional" />
+              <label className="text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground block mb-1.5">
+                Description
+              </label>
+              <input
+                value={form.description}
+                onChange={(e) => setForm({ ...form, description: e.target.value })}
+                className={inputCls}
+                placeholder="Optional"
+              />
             </div>
             <div>
-              <label className="text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground block mb-1.5">Level (1–99)</label>
-              <input type="number" min={1} max={99} value={form.level} onChange={(e) => setForm({ ...form, level: Number(e.target.value) })} className={inputCls} />
+              <label className="text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground block mb-1.5">
+                Level (1–99)
+              </label>
+              <input
+                type="number"
+                min={1}
+                max={99}
+                value={form.level}
+                onChange={(e) => setForm({ ...form, level: Number(e.target.value) })}
+                className={inputCls}
+              />
             </div>
             <button onClick={handleCreate} className="btn-primary w-full">
               Create role
@@ -396,7 +432,9 @@ const AdminRoles = () => {
         <Modal onClose={() => setEditRole(null)} title={`Edit — ${editRole.name}`}>
           <div className="space-y-4">
             <div>
-              <label className="text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground block mb-1.5">Name</label>
+              <label className="text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground block mb-1.5">
+                Name
+              </label>
               <input
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
@@ -405,12 +443,21 @@ const AdminRoles = () => {
                 placeholder="Role name"
               />
               {editRole.isSystem && (
-                <p className="text-caption font-body text-muted-foreground mt-1">System role ka naam change nahi ho sakta.</p>
+                <p className="text-caption font-body text-muted-foreground mt-1">
+                  System role ka naam change nahi ho sakta.
+                </p>
               )}
             </div>
             <div>
-              <label className="text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground block mb-1.5">Description</label>
-              <input value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} className={inputCls} placeholder="Optional" />
+              <label className="text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground block mb-1.5">
+                Description
+              </label>
+              <input
+                value={form.description}
+                onChange={(e) => setForm({ ...form, description: e.target.value })}
+                className={inputCls}
+                placeholder="Optional"
+              />
             </div>
             <button onClick={handleEdit} className="btn-primary w-full">
               Save changes
@@ -422,14 +469,26 @@ const AdminRoles = () => {
   );
 };
 
-function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: React.ReactNode }) {
+function Modal({
+  title,
+  onClose,
+  children,
+}: {
+  title: string;
+  onClose: () => void;
+  children: React.ReactNode;
+}) {
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4">
       <div className="absolute inset-0 bg-foreground/40" onClick={onClose} />
       <div className="relative card-elevated p-6 w-full max-w-md">
         <div className="flex items-center justify-between mb-5">
           <h3 className="font-display font-semibold text-display-4">{title}</h3>
-          <button onClick={onClose} aria-label="Close" className="min-h-10 min-w-10 flex items-center justify-center rounded-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors">
+          <button
+            onClick={onClose}
+            aria-label="Close"
+            className="min-h-10 min-w-10 flex items-center justify-center rounded-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+          >
             <X className="w-4 h-4" />
           </button>
         </div>

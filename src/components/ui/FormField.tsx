@@ -13,20 +13,12 @@ export const FormField = forwardRef<HTMLInputElement, FormFieldProps>(
     const isPassword = type === "password";
     return (
       <div className={cn("space-y-1.5", className)}>
-        {label && (
-          <label className="label">
-            {label}
-          </label>
-        )}
+        {label && <label className="label">{label}</label>}
         <div className="relative">
           <input
             ref={ref}
             type={isPassword && showPassword ? "text" : type}
-            className={cn(
-              "input",
-              isPassword && "pr-11",
-              error && "input-error"
-            )}
+            className={cn("input", isPassword && "pr-11", error && "input-error")}
             {...props}
           />
           {isPassword && (
@@ -42,12 +34,10 @@ export const FormField = forwardRef<HTMLInputElement, FormFieldProps>(
             </button>
           )}
         </div>
-        {error && (
-          <p className="error-text">{error}</p>
-        )}
+        {error && <p className="error-text">{error}</p>}
       </div>
     );
-  }
+  },
 );
 
 FormField.displayName = "FormField";

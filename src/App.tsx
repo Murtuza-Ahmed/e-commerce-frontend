@@ -63,7 +63,7 @@ const App = () => {
                         <Route key="index" index element={route.element} />
                       ) : (
                         <Route key={route.path} path={route.path} element={route.element} />
-                      )
+                      ),
                     )}
                   </Route>
 

@@ -19,9 +19,8 @@ const AdminOrders = () => {
   const [statusFilter, setStatusFilter] = useState("all");
   const statuses = ["all", "pending", "processing", "shipped", "delivered", "cancelled"];
 
-  const filtered = statusFilter === "all"
-    ? dummyOrders
-    : dummyOrders.filter((o) => o.status === statusFilter);
+  const filtered =
+    statusFilter === "all" ? dummyOrders : dummyOrders.filter((o) => o.status === statusFilter);
 
   return (
     <div>
@@ -30,7 +29,9 @@ const AdminOrders = () => {
         <div>
           <p className="eyebrow mb-2">Admin</p>
           <h1 className="font-display font-semibold text-display-3 md:text-display-2">Orders</h1>
-          <p className="text-small font-body text-muted-foreground mt-2">{dummyOrders.length} total orders</p>
+          <p className="text-small font-body text-muted-foreground mt-2">
+            {dummyOrders.length} total orders
+          </p>
         </div>
         <button className="btn-secondary">
           <Download className="w-4 h-4" /> Export CSV
@@ -61,25 +62,48 @@ const AdminOrders = () => {
           <table className="w-full">
             <thead>
               <tr className="border-b border-border bg-muted/40">
-                <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3">Order</th>
-                <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3 hidden md:table-cell">Date</th>
-                <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3">Status</th>
-                <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3">Total</th>
-                <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3 hidden lg:table-cell">Address</th>
+                <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3">
+                  Order
+                </th>
+                <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3 hidden md:table-cell">
+                  Date
+                </th>
+                <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3">
+                  Status
+                </th>
+                <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3">
+                  Total
+                </th>
+                <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3 hidden lg:table-cell">
+                  Address
+                </th>
               </tr>
             </thead>
             <tbody>
               {filtered.map((order) => (
-                <tr key={order.id} className="border-b border-border last:border-0 hover:bg-muted/40 transition-colors">
-                  <td className="px-4 py-3 text-small font-body font-medium whitespace-nowrap">{order.id}</td>
-                  <td className="px-4 py-3 text-small font-body text-muted-foreground hidden md:table-cell whitespace-nowrap">{formatDate(order.createdAt)}</td>
+                <tr
+                  key={order.id}
+                  className="border-b border-border last:border-0 hover:bg-muted/40 transition-colors"
+                >
+                  <td className="px-4 py-3 text-small font-body font-medium whitespace-nowrap">
+                    {order.id}
+                  </td>
+                  <td className="px-4 py-3 text-small font-body text-muted-foreground hidden md:table-cell whitespace-nowrap">
+                    {formatDate(order.createdAt)}
+                  </td>
                   <td className="px-4 py-3">
-                    <span className={`text-caption font-body font-semibold tracking-wider uppercase px-2 py-1 rounded-sm ${statusColors[order.status] ?? "bg-muted text-muted-foreground"}`}>
+                    <span
+                      className={`text-caption font-body font-semibold tracking-wider uppercase px-2 py-1 rounded-sm ${statusColors[order.status] ?? "bg-muted text-muted-foreground"}`}
+                    >
                       {order.status}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-small font-body font-semibold whitespace-nowrap">{formatPrice(order.total)}</td>
-                  <td className="px-4 py-3 text-caption font-body text-muted-foreground hidden lg:table-cell truncate max-w-[200px]">{order.shippingAddress}</td>
+                  <td className="px-4 py-3 text-small font-body font-semibold whitespace-nowrap">
+                    {formatPrice(order.total)}
+                  </td>
+                  <td className="px-4 py-3 text-caption font-body text-muted-foreground hidden lg:table-cell truncate max-w-[200px]">
+                    {order.shippingAddress}
+                  </td>
                 </tr>
               ))}
             </tbody>

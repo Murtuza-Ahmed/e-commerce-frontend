@@ -2,7 +2,14 @@ import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useCategories, useProducts } from "../hooks/use-catalog";
 import { ProductGrid } from "@/features/product";
-import { SlidersHorizontal, Columns3, Columns4, ChevronDown, ChevronRight, SearchX } from "lucide-react";
+import {
+  SlidersHorizontal,
+  Columns3,
+  Columns4,
+  ChevronDown,
+  ChevronRight,
+  SearchX,
+} from "lucide-react";
 import { SEO } from "@/components/SEO";
 
 type SortOption = "newest" | "price-asc" | "price-desc" | "rating";
@@ -38,19 +45,28 @@ const Shop = () => {
 
   return (
     <div className="container py-8 md:py-12">
-      <SEO title="Shop All" description="Browse our complete collection of premium night suits & pajama sets." />
+      <SEO
+        title="Shop All"
+        description="Browse our complete collection of premium night suits & pajama sets."
+      />
 
       {/* Breadcrumb */}
       <nav className="breadcrumb mb-6" aria-label="Breadcrumb">
-        <Link to="/" className="breadcrumb-link">Home</Link>
+        <Link to="/" className="breadcrumb-link">
+          Home
+        </Link>
         <ChevronRight className="w-3 h-3" />
-        <span className="breadcrumb-current" aria-current="page">Shop</span>
+        <span className="breadcrumb-current" aria-current="page">
+          Shop
+        </span>
       </nav>
 
       <div className="mb-8">
         <p className="eyebrow mb-2">Browse the collection</p>
         <h1 className="text-display-2">All Night Suits</h1>
-        <p className="text-small text-muted-foreground mt-2">{filtered.length} piece{filtered.length === 1 ? "" : "s"}</p>
+        <p className="text-small text-muted-foreground mt-2">
+          {filtered.length} piece{filtered.length === 1 ? "" : "s"}
+        </p>
       </div>
 
       {/* Toolbar */}
@@ -70,7 +86,11 @@ const Shop = () => {
             <SlidersHorizontal className="w-4 h-4" />
             Filters
           </button>
-          <div className="hidden md:flex items-center gap-2" role="group" aria-label="Category filters">
+          <div
+            className="hidden md:flex items-center gap-2"
+            role="group"
+            aria-label="Category filters"
+          >
             <button
               onClick={() => setSelectedCategory("all")}
               className={`chip tracking-wide ${selectedCategory === "all" ? "chip-active" : ""}`}
@@ -93,7 +113,9 @@ const Shop = () => {
 
         <div className="flex items-center gap-3">
           <div className="relative">
-            <label htmlFor="sort-select" className="sr-only">Sort by</label>
+            <label htmlFor="sort-select" className="sr-only">
+              Sort by
+            </label>
             <select
               id="sort-select"
               value={sortBy}
@@ -107,7 +129,11 @@ const Shop = () => {
             </select>
             <ChevronDown className="absolute right-2 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground pointer-events-none" />
           </div>
-          <div className="hidden md:flex items-center border border-border rounded-sm overflow-hidden bg-card" role="group" aria-label="Grid layout">
+          <div
+            className="hidden md:flex items-center border border-border rounded-sm overflow-hidden bg-card"
+            role="group"
+            aria-label="Grid layout"
+          >
             <button
               onClick={() => setColumns(3)}
               className={`min-w-10 min-h-10 flex items-center justify-center p-2.5 ${columns === 3 ? "bg-muted" : "hover:bg-muted/50"}`}
@@ -130,7 +156,11 @@ const Shop = () => {
 
       {/* Mobile filters */}
       {showFilters && (
-        <div className="md:hidden flex flex-wrap gap-2 mb-6" role="group" aria-label="Category filters">
+        <div
+          className="md:hidden flex flex-wrap gap-2 mb-6"
+          role="group"
+          aria-label="Category filters"
+        >
           <button
             onClick={() => setSelectedCategory("all")}
             className={`chip tracking-wide ${selectedCategory === "all" ? "chip-active" : ""}`}

@@ -5,7 +5,7 @@ truth hai. Structure adoption phases (S1–S4, 2026-12-02) ke sath ye
 conventions lagu hoti hain; jo cheez abhi code me nahi hai wo **S2+** se
 mark hai — use current reality samajh kar na parhen.
 
-## Current layout (S3 ke baad — S2 mukammal, API/state layering lagi)
+## Current layout (S4 ke baad — S2/S3 mukammal, quality gates lagi)
 
 ```
 src/
@@ -215,14 +215,36 @@ lines sameet. Jo component homepage import karti hai wo move ho to purane
 path par re-export shim chhorein (**S2** ka tareeqa), homepage file ko
 haath na lagayen. Har phase me homepage ka sha256 proof report me jata hai.
 
-## Quality gates
+## Quality gates (S4)
 
-- `npm run validate` = lint + typecheck (`tsc -b`) + test + build.
-  Koi bhi change "done" nahi jab tak validate green na ho **aur**
-  mutaliqa flows browser me click karke verify na hon.
-- TypeScript `strict` staged tareeqay se ayega (**S4**): noUnused →
-  strictNullChecks → full strict. Tab tak naye code me `any` se bachen
-  (S3 ke baad `src/api` + service layer me `any` zero hai).
+- `npm run validate` = format:check + lint + typecheck (`tsc -b --force`,
+  hamesha fresh — purana incremental cache ghalat zero nahi dikha sakta) +
+  test + build. Koi bhi change "done" nahi jab tak validate green na ho
+  **aur** mutaliqa flows browser me click karke verify na hon.
+- **TypeScript strict ON hai** (`tsconfig.app.json`: `strict: true`,
+  noUnusedLocals/Parameters, noFallthroughCasesInSwitch). S4 me ye flip
+  zero code change par hua — poora strict family ek sath on karne par
+  errors 0 thay. `noUncheckedIndexedAccess` abhi OFF hai (strict ka hissa
+  nahi; uski 38 fixes customer screens ko chhooti hain — alag faisla).
+  Naye code me `any` se bachen (S3 ke baad `src/api` + service layer me
+  `any` zero hai).
+- **Prettier** (`.prettierrc.json`, printWidth 100) code/config files ka
+  format hai: `npm run format` likhta hai, `npm run format:check` gate
+  hai. `.prettierignore` me homepage (`src/pages/Index.tsx`, FROZEN) aur
+  dummy data files (`features/catalog/data/products.ts`,
+  `features/cart/data/orders.ts`, `features/product/data/sizeGuide.ts`)
+  hain — ye byte-identical rehti hain, inhe format na karen.
+- **ESLint** (`eslint.config.js`): `src/` par type-checked rules
+  **warn-mode** me hain (S4 par 35 type-aware warnings + 1 purani sonner
+  warning; fixes behavior-touching phase ke liye deferred hain — nayi
+  warning add na karen). `@typescript-eslint/no-unused-vars` error hai.
+  Root tooling configs non-type-checked recommended set par lint hoti hain.
+- **Husky + lint-staged:** pre-commit par staged files par Prettier +
+  ESLint, pre-push par typecheck + tests. Merge ke baad ek dafa
+  `npm install` chalane se `prepare` script hooks laga deti hai.
+- **CI** (`.github/workflows/ci.yml`): har pull request aur development
+  push par format:check + lint + typecheck + tests + build. Deploy
+  workflow (`deploy.yml`, main-only) is se alag aur untouched hai.
 - **No dead scaffolds:** jo file/folder/dependency add ho, usi phase me
   istemal bhi ho; istemal na ho to usi phase me delete karen. Khali
   scaffolds (khali i18n, unused providers) is codebase me nahi rehte.

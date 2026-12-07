@@ -68,7 +68,7 @@ export function renderRoute(url: string): RenderedRoute {
           </TooltipProvider>
         </QueryClientProvider>
       </HelmetProvider>
-    </ErrorBoundary>
+    </ErrorBoundary>,
   );
 
   const helmet = helmetContext.helmet as {

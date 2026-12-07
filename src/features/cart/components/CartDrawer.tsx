@@ -34,7 +34,12 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
   return (
     <AnimatePresence>
       {open && (
-        <div className="fixed inset-0 z-[60]" role="dialog" aria-modal="true" aria-label="Shopping cart">
+        <div
+          className="fixed inset-0 z-[60]"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Shopping cart"
+        >
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -52,13 +57,12 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
           >
             <div className="flex items-center justify-between px-5 py-4 border-b border-border">
               <h2 className="font-display text-display-4 font-semibold text-primary">
-                Your Cart {totalItems() > 0 && <span className="text-muted-foreground">({totalItems()})</span>}
+                Your Cart{" "}
+                {totalItems() > 0 && (
+                  <span className="text-muted-foreground">({totalItems()})</span>
+                )}
               </h2>
-              <button
-                onClick={onClose}
-                className="icon-btn"
-                aria-label="Close cart"
-              >
+              <button onClick={onClose} className="icon-btn" aria-label="Close cart">
                 <X className="w-5 h-5" />
               </button>
             </div>
@@ -82,11 +86,16 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                     <Truck className="w-4 h-4 text-primary shrink-0" />
                     {remaining > 0 ? (
                       <span>
-                        Add <span className="font-semibold text-foreground">{formatPrice(remaining)}</span> more for
-                        free delivery
+                        Add{" "}
+                        <span className="font-semibold text-foreground">
+                          {formatPrice(remaining)}
+                        </span>{" "}
+                        more for free delivery
                       </span>
                     ) : (
-                      <span className="font-semibold text-primary">You&rsquo;ve unlocked FREE delivery!</span>
+                      <span className="font-semibold text-primary">
+                        You&rsquo;ve unlocked FREE delivery!
+                      </span>
                     )}
                   </p>
                   <div className="h-1.5 bg-ivory-deep rounded-full overflow-hidden">
@@ -110,7 +119,8 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                           alt={item.product.name}
                           className="w-full h-full object-cover"
                           style={{
-                            objectPosition: item.product.imageFocus === "right" ? "80% center" : "center",
+                            objectPosition:
+                              item.product.imageFocus === "right" ? "80% center" : "center",
                           }}
                         />
                       </Link>
@@ -143,7 +153,9 @@ export function CartDrawer({ open, onClose }: CartDrawerProps) {
                             >
                               <Minus className="w-3.5 h-3.5" />
                             </button>
-                            <span className="px-2 text-small font-body font-medium">{item.quantity}</span>
+                            <span className="px-2 text-small font-body font-medium">
+                              {item.quantity}
+                            </span>
                             <button
                               onClick={() => updateQuantity(item.variant.id, item.quantity + 1)}
                               className="min-h-10 min-w-10 flex items-center justify-center hover:bg-muted transition-colors"

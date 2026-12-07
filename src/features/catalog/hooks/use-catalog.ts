@@ -23,23 +23,16 @@ export function useCategories(): Category[] {
 }
 
 export function useProductBySlug(slug: string | undefined): Product | undefined {
-  return useMemo(
-    () => (slug ? catalogAdapter.getProductBySlug(slug) : undefined),
-    [slug]
-  );
+  return useMemo(() => (slug ? catalogAdapter.getProductBySlug(slug) : undefined), [slug]);
 }
 
 export function useCategoryBySlug(slug: string | undefined): Category | undefined {
-  return useMemo(
-    () => (slug ? catalogAdapter.getCategoryBySlug(slug) : undefined),
-    [slug]
-  );
+  return useMemo(() => (slug ? catalogAdapter.getCategoryBySlug(slug) : undefined), [slug]);
 }
 
 export function useProductsByCategory(categorySlug: string | undefined): Product[] {
   return useMemo(
-    () =>
-      categorySlug ? catalogAdapter.listProductsByCategory(categorySlug) : [],
-    [categorySlug]
+    () => (categorySlug ? catalogAdapter.listProductsByCategory(categorySlug) : []),
+    [categorySlug],
   );
 }

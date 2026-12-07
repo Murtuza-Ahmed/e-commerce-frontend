@@ -141,8 +141,8 @@ export const useAuthStore = create<AuthState>()(
       name: "al-ucaaz-auth",
       // Sirf user persist karo — tokens alag handle hote hain
       partialize: (s) => ({ user: s.user }) as AuthState,
-    }
-  )
+    },
+  ),
 );
 
 // ---------- refresh token storage (localStorage, user ke hath me) ----------
