@@ -21,12 +21,24 @@ export function SizeGuideTable() {
         <table className="w-full text-[13px] sm:text-sm font-body">
           <thead>
             <tr className="text-left text-[11px] sm:text-caption uppercase tracking-wider text-primary-foreground">
-              <th className="py-2 px-2 sm:py-3 sm:px-3 first:pl-0 font-semibold bg-primary rounded-tl-sm leading-tight">Size</th>
-              <th className="py-2 px-2 sm:py-3 sm:px-3 font-semibold bg-primary leading-tight">Shirt Length</th>
-              <th className="py-2 px-2 sm:py-3 sm:px-3 font-semibold bg-primary leading-tight">Chest</th>
-              <th className="py-2 px-2 sm:py-3 sm:px-3 font-semibold bg-primary leading-tight">Sleeve</th>
-              <th className="py-2 px-2 sm:py-3 sm:px-3 font-semibold bg-primary leading-tight">Trouser Length</th>
-              <th className="py-2 px-2 sm:py-3 sm:px-3 last:pr-0 font-semibold bg-primary rounded-tr-sm leading-tight">Trouser Width</th>
+              <th className="py-2 px-2 sm:py-3 sm:px-3 first:pl-0 font-semibold bg-primary rounded-tl-sm leading-tight">
+                Size
+              </th>
+              <th className="py-2 px-2 sm:py-3 sm:px-3 font-semibold bg-primary leading-tight">
+                Shirt Length
+              </th>
+              <th className="py-2 px-2 sm:py-3 sm:px-3 font-semibold bg-primary leading-tight">
+                Chest
+              </th>
+              <th className="py-2 px-2 sm:py-3 sm:px-3 font-semibold bg-primary leading-tight">
+                Sleeve
+              </th>
+              <th className="py-2 px-2 sm:py-3 sm:px-3 font-semibold bg-primary leading-tight">
+                Trouser Length
+              </th>
+              <th className="py-2 px-2 sm:py-3 sm:px-3 last:pr-0 font-semibold bg-primary rounded-tr-sm leading-tight">
+                Trouser Width
+              </th>
             </tr>
           </thead>
           <tbody>
@@ -35,7 +47,9 @@ export function SizeGuideTable() {
                 key={row.size}
                 className={`border-b border-border/60 last:border-0 ${i % 2 === 1 ? "bg-forest-mist/50" : ""}`}
               >
-                <td className="py-2.5 pr-2 sm:py-3 sm:pr-4 font-display font-semibold text-primary text-base">{row.size}</td>
+                <td className="py-2.5 pr-2 sm:py-3 sm:pr-4 font-display font-semibold text-primary text-base">
+                  {row.size}
+                </td>
                 <td className="py-2.5 pr-2 sm:py-3 sm:pr-4">{row.shirtLength}&Prime;</td>
                 <td className="py-2.5 pr-2 sm:py-3 sm:pr-4">{row.chest}&Prime;</td>
                 <td className="py-2.5 pr-2 sm:py-3 sm:pr-4">{row.sleeve}&Prime;</td>

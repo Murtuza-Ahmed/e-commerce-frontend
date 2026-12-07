@@ -34,8 +34,7 @@ export const catalogKeys = {
   products: () => [...catalogKeys.all, "products"] as const,
   product: (slug: string) => [...catalogKeys.all, "product", slug] as const,
   categories: () => [...catalogKeys.all, "categories"] as const,
-  categoryProducts: (slug: string) =>
-    [...catalogKeys.all, "category-products", slug] as const,
+  categoryProducts: (slug: string) => [...catalogKeys.all, "category-products", slug] as const,
 };
 
 export const orderKeys = {

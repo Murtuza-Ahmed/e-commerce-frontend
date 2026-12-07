@@ -38,6 +38,6 @@ export const useWishlistStore = create<WishlistState>()(
         }
       },
     }),
-    { name: "al-ucaaz-wishlist" }
-  )
+    { name: "al-ucaaz-wishlist" },
+  ),
 );

@@ -21,12 +21,17 @@ const AdminLayout = () => {
         {/* Sidebar */}
         <aside className="hidden lg:flex lg:flex-col w-64 shrink-0 min-h-screen sticky top-0 h-screen bg-sidebar text-sidebar-foreground">
           <div className="px-6 pt-6 pb-5 border-b border-sidebar-border">
-            <Link to="/" className="flex items-center gap-2 text-caption font-body text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors mb-5 min-h-10">
+            <Link
+              to="/"
+              className="flex items-center gap-2 text-caption font-body text-sidebar-foreground/70 hover:text-sidebar-foreground transition-colors mb-5 min-h-10"
+            >
               <ArrowLeft className="w-3.5 h-3.5" />
               Back to Store
             </Link>
             <h2 className="font-display text-display-4 font-semibold tracking-wide">AL-UCAAZ</h2>
-            <p className="text-caption font-body text-sidebar-foreground/70 tracking-widest uppercase mt-1">Admin Panel</p>
+            <p className="text-caption font-body text-sidebar-foreground/70 tracking-widest uppercase mt-1">
+              Admin Panel
+            </p>
           </div>
           <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5" aria-label="Admin navigation">
             {groups.map((group) => (
@@ -59,8 +64,12 @@ const AdminLayout = () => {
           </nav>
           {user && (
             <div className="px-6 py-4 border-t border-sidebar-border">
-              <p className="text-small font-body font-semibold text-sidebar-foreground truncate">{user.name}</p>
-              <p className="text-caption font-body text-sidebar-foreground/70 truncate">{user.email}</p>
+              <p className="text-small font-body font-semibold text-sidebar-foreground truncate">
+                {user.name}
+              </p>
+              <p className="text-caption font-body text-sidebar-foreground/70 truncate">
+                {user.email}
+              </p>
             </div>
           )}
         </aside>
@@ -68,11 +77,19 @@ const AdminLayout = () => {
         {/* Mobile header */}
         <div className="lg:hidden fixed top-0 left-0 right-0 bg-sidebar text-sidebar-foreground z-50 px-4 min-h-14 flex items-center justify-between border-b border-sidebar-border">
           <h2 className="font-display text-small font-semibold tracking-wide">AL-UCAAZ ADMIN</h2>
-          <Link to="/" className="flex items-center min-h-10 px-2 text-caption font-body text-sidebar-foreground/80 hover:text-sidebar-foreground">Store</Link>
+          <Link
+            to="/"
+            className="flex items-center min-h-10 px-2 text-caption font-body text-sidebar-foreground/80 hover:text-sidebar-foreground"
+          >
+            Store
+          </Link>
         </div>
 
         {/* Mobile bottom nav */}
-        <nav className="lg:hidden fixed bottom-0 left-0 right-0 bg-sidebar text-sidebar-foreground z-50 flex justify-around py-1.5 overflow-x-auto border-t border-sidebar-border" aria-label="Admin navigation">
+        <nav
+          className="lg:hidden fixed bottom-0 left-0 right-0 bg-sidebar text-sidebar-foreground z-50 flex justify-around py-1.5 overflow-x-auto border-t border-sidebar-border"
+          aria-label="Admin navigation"
+        >
           {mobileNav.map((item) => {
             const active = location.pathname === item.href;
             return (
@@ -81,7 +98,9 @@ const AdminLayout = () => {
                 to={item.href}
                 aria-current={active ? "page" : undefined}
                 className={`flex flex-col items-center justify-center gap-0.5 px-2 min-h-11 min-w-11 py-1.5 text-caption font-body shrink-0 rounded-sm ${
-                  active ? "bg-sidebar-accent text-sidebar-accent-foreground font-semibold" : "text-sidebar-foreground/75"
+                  active
+                    ? "bg-sidebar-accent text-sidebar-accent-foreground font-semibold"
+                    : "text-sidebar-foreground/75"
                 }`}
               >
                 <item.icon className="w-4 h-4" />

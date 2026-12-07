@@ -32,9 +32,13 @@ function GalleryPlaceholder({ productName }: { productName: string }) {
       aria-label={`${productName} — detail photo coming soon (placeholder)`}
       className="flex h-full w-full flex-col items-center justify-center gap-3 bg-card px-6 text-center"
     >
-      <span className="font-display text-2xl font-semibold tracking-[0.25em] text-primary">AL-UCAAZ</span>
+      <span className="font-display text-2xl font-semibold tracking-[0.25em] text-primary">
+        AL-UCAAZ
+      </span>
       <span className="h-px w-12 bg-border" aria-hidden="true" />
-      <span className="text-sm font-body font-semibold text-foreground">Detail photo coming soon</span>
+      <span className="text-sm font-body font-semibold text-foreground">
+        Detail photo coming soon
+      </span>
       <span className="max-w-[16rem] text-xs font-body leading-relaxed text-muted-foreground">
         A genuine detail photograph for this piece is on its way.
       </span>
@@ -64,28 +68,33 @@ const ProductDetail = () => {
         <p className="text-sm font-body text-muted-foreground mb-8">
           This piece doesn&apos;t exist or has been moved.
         </p>
-        <Link to="/shop" className="btn-primary">Back to Shop</Link>
+        <Link to="/shop" className="btn-primary">
+          Back to Shop
+        </Link>
       </div>
     );
   }
 
   const sizes = Array.from(new Set(product.variants.filter((v) => v.size).map((v) => v.size!)));
   const colors = Array.from(
-    new Map(product.variants.filter((v) => v.color).map((v) => [v.color!, { name: v.color!, hex: v.colorHex! }])).values()
+    new Map(
+      product.variants
+        .filter((v) => v.color)
+        .map((v) => [v.color!, { name: v.color!, hex: v.colorHex! }]),
+    ).values(),
   );
 
-  const selectedVariant = product.variants.find(
-    (v) =>
-      (!sizes.length || v.size === selectedSize) &&
-      (!colors.length || v.color === selectedColor)
-  ) || product.variants[0];
+  const selectedVariant =
+    product.variants.find(
+      (v) =>
+        (!sizes.length || v.size === selectedSize) && (!colors.length || v.color === selectedColor),
+    ) || product.variants[0];
 
   // L-6 (Phase 4C): a specific variant is only "chosen" once every selection
   // axis has a value. Until then the SKU/stock line must not present the
   // fallback variant (variants[0]) as if it were selected.
   const variantChosen =
-    (!sizes.length || selectedSize !== null) &&
-    (!colors.length || selectedColor !== null);
+    (!sizes.length || selectedSize !== null) && (!colors.length || selectedColor !== null);
 
   // L-5 (Phase 4C): when a details card exists it is the single source for
   // fabric/fit/includes/care; the description's fact block (from "Fabric:"
@@ -97,7 +106,9 @@ const ProductDetail = () => {
     : product.description;
 
   const wishlisted = isInWishlist(product.id);
-  const related = products.filter((p) => p.categorySlug === product.categorySlug && p.id !== product.id).slice(0, 4);
+  const related = products
+    .filter((p) => p.categorySlug === product.categorySlug && p.id !== product.id)
+    .slice(0, 4);
 
   const handleAddToCart = () => {
     if (sizes.length && !selectedSize) {
@@ -130,7 +141,8 @@ const ProductDetail = () => {
       lowPrice: Math.min(...product.variants.map((v) => v.price)),
       highPrice: Math.max(...product.variants.map((v) => v.price)),
       priceCurrency: "PKR",
-      availability: selectedVariant.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+      availability:
+        selectedVariant.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
     },
     ...(product.reviewCount > 0
       ? {
@@ -159,13 +171,33 @@ const ProductDetail = () => {
       {/* Breadcrumb */}
       <nav className="container py-4" aria-label="Breadcrumb">
         <ol className="breadcrumb">
-          <li><Link to="/" className="breadcrumb-link">Home</Link></li>
-          <li><ChevronRight className="w-3 h-3" /></li>
-          <li><Link to="/shop" className="breadcrumb-link">Shop</Link></li>
-          <li><ChevronRight className="w-3 h-3" /></li>
-          <li><Link to={`/category/${product.categorySlug}`} className="breadcrumb-link">{product.category}</Link></li>
-          <li><ChevronRight className="w-3 h-3" /></li>
-          <li className="breadcrumb-current" aria-current="page">{product.name}</li>
+          <li>
+            <Link to="/" className="breadcrumb-link">
+              Home
+            </Link>
+          </li>
+          <li>
+            <ChevronRight className="w-3 h-3" />
+          </li>
+          <li>
+            <Link to="/shop" className="breadcrumb-link">
+              Shop
+            </Link>
+          </li>
+          <li>
+            <ChevronRight className="w-3 h-3" />
+          </li>
+          <li>
+            <Link to={`/category/${product.categorySlug}`} className="breadcrumb-link">
+              {product.category}
+            </Link>
+          </li>
+          <li>
+            <ChevronRight className="w-3 h-3" />
+          </li>
+          <li className="breadcrumb-current" aria-current="page">
+            {product.name}
+          </li>
         </ol>
       </nav>
 
@@ -175,7 +207,11 @@ const ProductDetail = () => {
             (<md) and desktop (lg) layouts are unchanged. */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 lg:gap-16">
           {/* Images */}
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5 }}
+          >
             <div className="aspect-[3/4] overflow-hidden rounded-card bg-muted shadow-card mb-3">
               {PLACEHOLDER_GALLERY_IMAGES.has(product.images[selectedImage]) ? (
                 <GalleryPlaceholder productName={product.name} />
@@ -201,7 +237,9 @@ const ProductDetail = () => {
                         : undefined
                     }
                     className={`w-20 h-24 overflow-hidden rounded-card border-2 transition-colors ${
-                      i === selectedImage ? "border-primary" : "border-transparent hover:border-border"
+                      i === selectedImage
+                        ? "border-primary"
+                        : "border-transparent hover:border-border"
                     }`}
                   >
                     {PLACEHOLDER_GALLERY_IMAGES.has(img) ? (
@@ -232,12 +270,17 @@ const ProductDetail = () => {
             className="flex flex-col"
           >
             <p className="eyebrow mb-2">{product.brand}</p>
-            <h1 className="font-display font-semibold text-display-3 md:text-display-2 mb-3">{product.name}</h1>
+            <h1 className="font-display font-semibold text-display-3 md:text-display-2 mb-3">
+              {product.name}
+            </h1>
 
             {/* Rating — hidden until real reviews exist (all products are 0/0) */}
             {product.reviewCount > 0 && (
               <div className="flex items-center gap-2 mb-4">
-                <div className="flex items-center gap-0.5" aria-label={`Rating: ${product.rating} out of 5`}>
+                <div
+                  className="flex items-center gap-0.5"
+                  aria-label={`Rating: ${product.rating} out of 5`}
+                >
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
@@ -253,10 +296,14 @@ const ProductDetail = () => {
 
             {/* Price */}
             <div className="flex items-center gap-3 mb-6 flex-wrap">
-              <span className="text-2xl font-body font-bold">{formatPrice(selectedVariant.price)}</span>
+              <span className="text-2xl font-body font-bold">
+                {formatPrice(selectedVariant.price)}
+              </span>
               {selectedVariant.compareAtPrice && (
                 <>
-                  <span className="price-compare text-lg">{formatPrice(selectedVariant.compareAtPrice)}</span>
+                  <span className="price-compare text-lg">
+                    {formatPrice(selectedVariant.compareAtPrice)}
+                  </span>
                   <span className="badge badge-sale">
                     {discountPercent(selectedVariant.price, selectedVariant.compareAtPrice)}% OFF
                   </span>
@@ -264,7 +311,9 @@ const ProductDetail = () => {
               )}
             </div>
 
-            <p className="text-body text-muted-foreground leading-relaxed mb-6">{descriptionText}</p>
+            <p className="text-body text-muted-foreground leading-relaxed mb-6">
+              {descriptionText}
+            </p>
 
             {/* Fabric / fit details — only where the product's detail card states them */}
             {product.details && (
@@ -284,7 +333,9 @@ const ProductDetail = () => {
                 {product.details.includes && (
                   <div className="flex gap-3">
                     <dt className="font-semibold w-20 shrink-0">Includes</dt>
-                    <dd className="text-muted-foreground">{product.details.includes.join(" + ")}</dd>
+                    <dd className="text-muted-foreground">
+                      {product.details.includes.join(" + ")}
+                    </dd>
                   </div>
                 )}
                 {product.details.care && (
@@ -308,7 +359,9 @@ const ProductDetail = () => {
                       key={c.name}
                       onClick={() => setSelectedColor(c.name)}
                       className={`w-10 h-10 rounded-full border-2 transition-all ${
-                        selectedColor === c.name ? "border-primary ring-2 ring-primary/30" : "border-border"
+                        selectedColor === c.name
+                          ? "border-primary ring-2 ring-primary/30"
+                          : "border-border"
                       }`}
                       style={{ backgroundColor: c.hex }}
                       aria-label={c.name}
@@ -323,7 +376,9 @@ const ProductDetail = () => {
             {sizes.length > 0 && (
               <fieldset className="mb-6">
                 <div className="flex items-center justify-between mb-3">
-                  <legend className="text-xs font-body font-semibold tracking-wide uppercase">Size</legend>
+                  <legend className="text-xs font-body font-semibold tracking-wide uppercase">
+                    Size
+                  </legend>
                   <button
                     onClick={() => setSizeGuideOpen(true)}
                     className="min-h-10 px-2 text-xs font-body text-primary underline underline-offset-2"
@@ -334,7 +389,7 @@ const ProductDetail = () => {
                 <div className="flex flex-wrap gap-2">
                   {sizes.map((size) => {
                     const variant = product.variants.find(
-                      (v) => v.size === size && (!selectedColor || v.color === selectedColor)
+                      (v) => v.size === size && (!selectedColor || v.color === selectedColor),
                     );
                     const outOfStock = !variant || variant.stock === 0;
                     return (
@@ -366,7 +421,12 @@ const ProductDetail = () => {
                 >
                   <Minus className="w-4 h-4" />
                 </button>
-                <span className="px-4 py-2.5 text-sm font-body font-medium min-w-[2.5rem] text-center" aria-live="polite">{quantity}</span>
+                <span
+                  className="px-4 py-2.5 text-sm font-body font-medium min-w-[2.5rem] text-center"
+                  aria-live="polite"
+                >
+                  {quantity}
+                </span>
                 <button
                   onClick={() => setQuantity(quantity + 1)}
                   className="min-w-11 min-h-11 px-3 py-3 hover:bg-muted transition-colors"
@@ -391,7 +451,9 @@ const ProductDetail = () => {
               <button
                 onClick={() => toggleItem(product)}
                 className={`min-w-11 min-h-11 p-3.5 border rounded-sm transition-colors ${
-                  wishlisted ? "border-primary bg-primary/5" : "border-border bg-card hover:border-foreground"
+                  wishlisted
+                    ? "border-primary bg-primary/5"
+                    : "border-border bg-card hover:border-foreground"
                 }`}
                 aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
               >

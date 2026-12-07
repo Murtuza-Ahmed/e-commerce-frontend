@@ -24,11 +24,41 @@ function errMsg(e: unknown): string {
 }
 
 const quickLinks = [
-  { label: "Users", desc: "Customers aur staff manage karo", href: "/admin/users", icon: Users, superOnly: false },
-  { label: "Products", desc: "Catalog manage karo", href: "/admin/products", icon: Package, superOnly: false },
-  { label: "Orders", desc: "Orders dekho aur process karo", href: "/admin/orders", icon: ShoppingCart, superOnly: false },
-  { label: "Roles", desc: "Roles aur permissions", href: "/admin/roles", icon: ShieldCheck, superOnly: true },
-  { label: "Audit Logs", desc: "Har staff action ka record", href: "/admin/audit-logs", icon: ScrollText, superOnly: true },
+  {
+    label: "Users",
+    desc: "Customers aur staff manage karo",
+    href: "/admin/users",
+    icon: Users,
+    superOnly: false,
+  },
+  {
+    label: "Products",
+    desc: "Catalog manage karo",
+    href: "/admin/products",
+    icon: Package,
+    superOnly: false,
+  },
+  {
+    label: "Orders",
+    desc: "Orders dekho aur process karo",
+    href: "/admin/orders",
+    icon: ShoppingCart,
+    superOnly: false,
+  },
+  {
+    label: "Roles",
+    desc: "Roles aur permissions",
+    href: "/admin/roles",
+    icon: ShieldCheck,
+    superOnly: true,
+  },
+  {
+    label: "Audit Logs",
+    desc: "Har staff action ka record",
+    href: "/admin/audit-logs",
+    icon: ScrollText,
+    superOnly: true,
+  },
 ];
 
 const AdminDashboard = () => {
@@ -50,10 +80,7 @@ const AdminDashboard = () => {
         setTotalUsers(usersRes.meta.total);
 
         if (superAdmin) {
-          const [roles, audit] = await Promise.all([
-            listRoles(),
-            listAuditLogs({ limit: 5 }),
-          ]);
+          const [roles, audit] = await Promise.all([listRoles(), listAuditLogs({ limit: 5 })]);
           if (!alive) return;
           setTotalRoles(roles.length);
           setTotalEvents(audit.meta.total);
@@ -132,7 +159,9 @@ const AdminDashboard = () => {
                   </span>
                   <div className="min-w-0">
                     <p className="text-small font-body font-semibold">{l.label}</p>
-                    <p className="text-caption font-body text-muted-foreground truncate">{l.desc}</p>
+                    <p className="text-caption font-body text-muted-foreground truncate">
+                      {l.desc}
+                    </p>
                   </div>
                 </div>
                 <ArrowUpRight className="w-4 h-4 text-muted-foreground shrink-0" />

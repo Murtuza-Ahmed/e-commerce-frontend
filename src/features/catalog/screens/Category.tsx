@@ -18,7 +18,9 @@ const Category = () => {
         <p className="text-sm font-body text-muted-foreground mb-8">
           This collection doesn&apos;t exist or has been moved.
         </p>
-        <Link to="/shop" className="btn-primary">Browse All</Link>
+        <Link to="/shop" className="btn-primary">
+          Browse All
+        </Link>
       </div>
     );
   }
@@ -28,7 +30,12 @@ const Category = () => {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: category.name, item: `${SITE_URL}/category/${category.slug}` },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: category.name,
+        item: `${SITE_URL}/category/${category.slug}`,
+      },
     ],
   };
 
@@ -52,11 +59,17 @@ const Category = () => {
         <div className="absolute inset-0 flex items-center">
           <div className="container">
             <nav className="breadcrumb mb-3" aria-label="Breadcrumb">
-              <Link to="/" className="breadcrumb-link">Home</Link>
+              <Link to="/" className="breadcrumb-link">
+                Home
+              </Link>
               <ChevronRight className="w-3 h-3" />
-              <Link to="/shop" className="breadcrumb-link">Shop</Link>
+              <Link to="/shop" className="breadcrumb-link">
+                Shop
+              </Link>
               <ChevronRight className="w-3 h-3" />
-              <span className="breadcrumb-current" aria-current="page">{category.name}</span>
+              <span className="breadcrumb-current" aria-current="page">
+                {category.name}
+              </span>
             </nav>
             <p className="eyebrow mb-2">Collection</p>
             <h1 className="text-display-2 text-foreground">{category.name}</h1>
@@ -93,7 +106,9 @@ const Category = () => {
             <p className="text-sm font-body text-muted-foreground mb-8">
               This collection is empty for now — explore the rest of the shop instead.
             </p>
-            <Link to="/shop" className="btn-primary">Browse All Night Suits</Link>
+            <Link to="/shop" className="btn-primary">
+              Browse All Night Suits
+            </Link>
           </div>
         )}
       </div>

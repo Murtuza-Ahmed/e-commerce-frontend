@@ -35,7 +35,10 @@ export const productVariantSchema = z.object({
   size: z.enum(PRODUCT_SIZES),
   price: z.coerce.number().positive("Variant price 0 se zyada hona chahiye"),
   compareAtPrice: z.coerce.number().positive().optional(),
-  stock: z.coerce.number().int("Stock poora number hona chahiye").min(0, "Stock negative nahi ho sakta"),
+  stock: z.coerce
+    .number()
+    .int("Stock poora number hona chahiye")
+    .min(0, "Stock negative nahi ho sakta"),
   sku: z.string().trim().min(1, "SKU lazmi hai").max(60),
 });
 

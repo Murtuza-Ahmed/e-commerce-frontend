@@ -71,7 +71,10 @@ export function Footer() {
                 <span className="text-primary-foreground/40">Shipping &amp; Returns</span>
               </li>
               <li>
-                <a href="/#size-guide" className="text-primary-foreground/70 hover:text-ivory-light transition-colors">
+                <a
+                  href="/#size-guide"
+                  className="text-primary-foreground/70 hover:text-ivory-light transition-colors"
+                >
                   Size Guide
                 </a>
               </li>

@@ -30,7 +30,7 @@ const Search = () => {
         p.description.toLowerCase().includes(q) ||
         p.tags.some((t) => t.toLowerCase().includes(q)) ||
         p.category.toLowerCase().includes(q) ||
-        p.brand.toLowerCase().includes(q)
+        p.brand.toLowerCase().includes(q),
     );
   }, [products, query]);
 
@@ -90,7 +90,10 @@ const Search = () => {
 
       {query && (
         <div>
-          <p className="text-small text-muted-foreground mb-6 pb-4 border-b border-border" aria-live="polite">
+          <p
+            className="text-small text-muted-foreground mb-6 pb-4 border-b border-border"
+            aria-live="polite"
+          >
             {results.length} result{results.length !== 1 ? "s" : ""} for &ldquo;{query}&rdquo;
           </p>
           {results.length > 0 ? (

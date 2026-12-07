@@ -16,7 +16,8 @@ const AdminProducts = () => {
   const [statusFilter, setStatusFilter] = useState<string>("all");
 
   const filtered = products.filter((p) => {
-    const matchesSearch = p.name.toLowerCase().includes(search.toLowerCase()) ||
+    const matchesSearch =
+      p.name.toLowerCase().includes(search.toLowerCase()) ||
       p.variants.some((v) => v.sku.toLowerCase().includes(search.toLowerCase()));
     const matchesStatus = statusFilter === "all" || p.status === statusFilter;
     return matchesSearch && matchesStatus;
@@ -29,7 +30,9 @@ const AdminProducts = () => {
         <div>
           <p className="eyebrow mb-2">Admin</p>
           <h1 className="font-display font-semibold text-display-3 md:text-display-2">Products</h1>
-          <p className="text-small font-body text-muted-foreground mt-2">{products.length} total products</p>
+          <p className="text-small font-body text-muted-foreground mt-2">
+            {products.length} total products
+          </p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button className="btn-secondary">
@@ -78,52 +81,91 @@ const AdminProducts = () => {
           <table className="w-full">
             <thead>
               <tr className="border-b border-border bg-muted/40">
-                <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3">Product</th>
-                <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3 hidden md:table-cell">Category</th>
-                <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3">Price</th>
-                <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3 hidden sm:table-cell">Stock</th>
-                <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3 hidden lg:table-cell">Status</th>
-                <th className="w-10 px-4 py-3"><span className="sr-only">Actions</span></th>
+                <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3">
+                  Product
+                </th>
+                <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3 hidden md:table-cell">
+                  Category
+                </th>
+                <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3">
+                  Price
+                </th>
+                <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3 hidden sm:table-cell">
+                  Stock
+                </th>
+                <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3 hidden lg:table-cell">
+                  Status
+                </th>
+                <th className="w-10 px-4 py-3">
+                  <span className="sr-only">Actions</span>
+                </th>
               </tr>
             </thead>
             <tbody>
               {filtered.map((product) => {
                 const totalStock = product.variants.reduce((a, v) => a + v.stock, 0);
                 return (
-                  <tr key={product.id} className="border-b border-border last:border-0 hover:bg-muted/40 transition-colors">
+                  <tr
+                    key={product.id}
+                    className="border-b border-border last:border-0 hover:bg-muted/40 transition-colors"
+                  >
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-12 rounded-sm overflow-hidden bg-muted flex-shrink-0">
-                          <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover" loading="lazy" />
+                          <img
+                            src={product.images[0]}
+                            alt={product.name}
+                            className="w-full h-full object-cover"
+                            loading="lazy"
+                          />
                         </div>
                         <div className="min-w-0">
-                          <p className="text-small font-body font-medium truncate">{product.name}</p>
-                          <p className="text-caption font-body text-muted-foreground">{product.variants.length} variants · {product.variants[0]?.sku}</p>
+                          <p className="text-small font-body font-medium truncate">
+                            {product.name}
+                          </p>
+                          <p className="text-caption font-body text-muted-foreground">
+                            {product.variants.length} variants · {product.variants[0]?.sku}
+                          </p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-small font-body text-muted-foreground hidden md:table-cell">{product.category}</td>
+                    <td className="px-4 py-3 text-small font-body text-muted-foreground hidden md:table-cell">
+                      {product.category}
+                    </td>
                     <td className="px-4 py-3">
-                      <p className="text-small font-body font-medium">{formatPrice(product.basePrice)}</p>
+                      <p className="text-small font-body font-medium">
+                        {formatPrice(product.basePrice)}
+                      </p>
                       {product.compareAtPrice && (
-                        <p className="text-caption font-body text-muted-foreground line-through">{formatPrice(product.compareAtPrice)}</p>
+                        <p className="text-caption font-body text-muted-foreground line-through">
+                          {formatPrice(product.compareAtPrice)}
+                        </p>
                       )}
                     </td>
                     <td className="px-4 py-3 hidden sm:table-cell">
-                      <span className={`text-small font-body font-medium ${totalStock <= 10 ? "text-destructive" : ""}`}>
+                      <span
+                        className={`text-small font-body font-medium ${totalStock <= 10 ? "text-destructive" : ""}`}
+                      >
                         {totalStock}
                       </span>
                       {totalStock <= 10 && (
-                        <span className="block text-caption font-body text-destructive">Low stock</span>
+                        <span className="block text-caption font-body text-destructive">
+                          Low stock
+                        </span>
                       )}
                     </td>
                     <td className="px-4 py-3 hidden lg:table-cell">
-                      <span className={`text-caption font-body font-semibold tracking-wider uppercase px-2 py-1 rounded-sm ${statusBadge(product.status)}`}>
+                      <span
+                        className={`text-caption font-body font-semibold tracking-wider uppercase px-2 py-1 rounded-sm ${statusBadge(product.status)}`}
+                      >
                         {product.status}
                       </span>
                     </td>
                     <td className="px-4 py-3">
-                      <button className="min-h-10 min-w-10 flex items-center justify-center rounded-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors" aria-label={`Options for ${product.name}`}>
+                      <button
+                        className="min-h-10 min-w-10 flex items-center justify-center rounded-sm text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
+                        aria-label={`Options for ${product.name}`}
+                      >
                         <MoreVertical className="w-4 h-4" />
                       </button>
                     </td>

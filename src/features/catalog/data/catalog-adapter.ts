@@ -27,8 +27,7 @@ export const dummyCatalogAdapter: CatalogAdapter = {
   listCategories: () => categories,
   getProductBySlug: (slug) => products.find((p) => p.slug === slug),
   getCategoryBySlug: (slug) => categories.find((c) => c.slug === slug),
-  listProductsByCategory: (categorySlug) =>
-    products.filter((p) => p.categorySlug === categorySlug),
+  listProductsByCategory: (categorySlug) => products.filter((p) => p.categorySlug === categorySlug),
 };
 
 /** P1 swap point: Catalog API adapter yahan lagega. */

@@ -49,7 +49,10 @@ const UserDashboard = () => {
     if (name.trim().length < 2) return toast.error("Name kam az kam 2 characters ho");
     setBusy(true);
     try {
-      const updated = await usersApi.updateMe({ name: name.trim(), phone: phone.trim() || undefined });
+      const updated = await usersApi.updateMe({
+        name: name.trim(),
+        phone: phone.trim() || undefined,
+      });
       setUser(updated);
       toast.success("Profile update ho gaya");
     } catch (err) {
@@ -159,7 +162,11 @@ const UserDashboard = () => {
             <div className="flex items-center gap-3 mb-6">
               <div className="relative w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden">
                 {user.avatarUrl ? (
-                  <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" />
+                  <img
+                    src={user.avatarUrl}
+                    alt={user.name}
+                    className="w-full h-full object-cover"
+                  />
                 ) : (
                   <User className="w-6 h-6 text-primary" />
                 )}
@@ -175,7 +182,9 @@ const UserDashboard = () => {
                   key={t.id}
                   onClick={() => setTab(t.id)}
                   className={`w-full min-h-11 flex items-center gap-3 px-3 py-2.5 text-sm font-body rounded-sm transition-colors ${
-                    tab === t.id ? "bg-primary text-primary-foreground font-semibold" : "text-muted-foreground hover:bg-muted"
+                    tab === t.id
+                      ? "bg-primary text-primary-foreground font-semibold"
+                      : "text-muted-foreground hover:bg-muted"
                   }`}
                 >
                   <t.icon className="w-4 h-4" />
@@ -209,7 +218,11 @@ const UserDashboard = () => {
                 <div className="flex items-center gap-4 mb-8">
                   <div className="w-20 h-20 rounded-full bg-muted flex items-center justify-center overflow-hidden">
                     {user.avatarUrl ? (
-                      <img src={user.avatarUrl} alt={user.name} className="w-full h-full object-cover" />
+                      <img
+                        src={user.avatarUrl}
+                        alt={user.name}
+                        className="w-full h-full object-cover"
+                      />
                     ) : (
                       <User className="w-8 h-8 text-muted-foreground" />
                     )}
@@ -247,8 +260,19 @@ const UserDashboard = () => {
                   </div>
                 </div>
                 <form onSubmit={handleProfile} className="space-y-4 max-w-md" noValidate>
-                  <FormField label="Full Name" type="text" value={name} onChange={(e) => setName(e.target.value)} />
-                  <FormField label="Phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="03001234567" />
+                  <FormField
+                    label="Full Name"
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                  />
+                  <FormField
+                    label="Phone"
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="03001234567"
+                  />
                   <div className="text-xs font-body text-muted-foreground">
                     Email: <span className="font-medium text-foreground">{user.email}</span>
                     {user.emailVerified ? (
@@ -257,11 +281,7 @@ const UserDashboard = () => {
                       <span className="ml-2 text-warning">· Not verified</span>
                     )}
                   </div>
-                  <button
-                    type="submit"
-                    disabled={busy}
-                    className="btn-primary"
-                  >
+                  <button type="submit" disabled={busy} className="btn-primary">
                     {busy ? "Saving…" : "Save Changes"}
                   </button>
                 </form>
@@ -275,17 +295,28 @@ const UserDashboard = () => {
                   Password change karne par baqi saari devices se logout ho jayenge.
                 </p>
                 <form onSubmit={handlePassword} className="space-y-4 max-w-md" noValidate>
-                  <FormField label="Current Password" type="password" value={currentPassword}
-                    onChange={(e) => setCurrentPassword(e.target.value)} autoComplete="current-password" />
-                  <FormField label="New Password" type="password" value={newPassword}
-                    onChange={(e) => setNewPassword(e.target.value)} autoComplete="new-password" />
-                  <FormField label="Confirm New Password" type="password" value={confirmPassword}
-                    onChange={(e) => setConfirmPassword(e.target.value)} autoComplete="new-password" />
-                  <button
-                    type="submit"
-                    disabled={busy}
-                    className="btn-primary"
-                  >
+                  <FormField
+                    label="Current Password"
+                    type="password"
+                    value={currentPassword}
+                    onChange={(e) => setCurrentPassword(e.target.value)}
+                    autoComplete="current-password"
+                  />
+                  <FormField
+                    label="New Password"
+                    type="password"
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    autoComplete="new-password"
+                  />
+                  <FormField
+                    label="Confirm New Password"
+                    type="password"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    autoComplete="new-password"
+                  />
+                  <button type="submit" disabled={busy} className="btn-primary">
                     {busy ? "Saving…" : "Change Password"}
                   </button>
                 </form>
@@ -300,30 +331,34 @@ const UserDashboard = () => {
                 </p>
                 {emailStep === "request" ? (
                   <form onSubmit={handleEmailRequest} className="space-y-4 max-w-md" noValidate>
-                    <FormField label="New Email" type="email" value={newEmail}
-                      onChange={(e) => setNewEmail(e.target.value)} placeholder="new@example.com" />
-                    <button
-                      type="submit"
-                      disabled={busy}
-                      className="btn-primary"
-                    >
+                    <FormField
+                      label="New Email"
+                      type="email"
+                      value={newEmail}
+                      onChange={(e) => setNewEmail(e.target.value)}
+                      placeholder="new@example.com"
+                    />
+                    <button type="submit" disabled={busy} className="btn-primary">
                       {busy ? "Sending…" : "Send OTP"}
                     </button>
                   </form>
                 ) : (
                   <form onSubmit={handleEmailConfirm} className="space-y-4 max-w-md" noValidate>
                     <p className="text-sm font-body text-muted-foreground">
-                      <span className="font-medium text-foreground">{newEmail}</span> par bheja gaya 6-digit OTP likhen.
+                      <span className="font-medium text-foreground">{newEmail}</span> par bheja gaya
+                      6-digit OTP likhen.
                     </p>
-                    <FormField label="6-digit OTP" type="text" inputMode="numeric" value={emailOtp}
+                    <FormField
+                      label="6-digit OTP"
+                      type="text"
+                      inputMode="numeric"
+                      value={emailOtp}
                       onChange={(e) => setEmailOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
-                      placeholder="123456" autoComplete="one-time-code" />
+                      placeholder="123456"
+                      autoComplete="one-time-code"
+                    />
                     <div className="flex gap-3">
-                      <button
-                        type="submit"
-                        disabled={busy}
-                        className="btn-primary"
-                      >
+                      <button type="submit" disabled={busy} className="btn-primary">
                         {busy ? "Verifying…" : "Confirm Change"}
                       </button>
                       <button

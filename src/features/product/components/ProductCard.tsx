@@ -87,10 +87,7 @@ export function ProductCard({ product, index = 0, className }: ProductCardProps)
             {visibleBadges.length > 0 && (
               <div className="absolute top-3 left-3 flex flex-col gap-1.5 items-start">
                 {visibleBadges.map((badge) => (
-                  <span
-                    key={badge.label}
-                    className={`badge ${badge.className}`}
-                  >
+                  <span key={badge.label} className={`badge ${badge.className}`}>
                     {badge.label}
                   </span>
                 ))}
@@ -128,11 +125,11 @@ export function ProductCard({ product, index = 0, className }: ProductCardProps)
             lines (Phase 4B, audit L-1 — the Happy card). gap-1 replaces
             space-y-1 so the mt-auto is not fought by space margins. */}
         <div className="mt-3 flex flex-1 flex-col gap-1">
-          <p className="text-xs text-muted-foreground font-body tracking-wide uppercase">{product.brand}</p>
+          <p className="text-xs text-muted-foreground font-body tracking-wide uppercase">
+            {product.brand}
+          </p>
           <Link to={`/product/${product.slug}`}>
-            <h3 className="product-title">
-              {product.name}
-            </h3>
+            <h3 className="product-title">{product.name}</h3>
           </Link>
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-price">{formatPrice(product.basePrice)}</span>
@@ -152,7 +149,11 @@ export function ProductCard({ product, index = 0, className }: ProductCardProps)
               mt-auto pins the button to the card's bottom edge (see above). */}
           <div className="mt-auto pt-2">
             {showSizes ? (
-              <div className="flex flex-wrap gap-1.5" role="group" aria-label="Choose a size to add to cart">
+              <div
+                className="flex flex-wrap gap-1.5"
+                role="group"
+                aria-label="Choose a size to add to cart"
+              >
                 {sizes.map((size) => (
                   <button
                     key={size}

@@ -3,13 +3,7 @@ import { SEO } from "@/components/SEO";
 import { ProductGridSkeleton } from "@/components/ui";
 import { FormField } from "@/components/ui";
 import { ApiError } from "@/lib";
-import {
-  createUser,
-  updateUser,
-  setUserRole,
-  setUserActive,
-  deleteUser,
-} from "@/api";
+import { createUser, updateUser, setUserRole, setUserActive, deleteUser } from "@/api";
 import { useAdminUsers } from "../hooks/use-admin-lists";
 import type { Paginated, User, UserRole } from "@/types";
 import { formatDate } from "@/lib";
@@ -155,7 +149,7 @@ const AdminUsers = () => {
 
   const toggleActive = (u: User) =>
     runAction(u.id, u.isActive ? "User deactivated" : "User activated", () =>
-      setUserActive(u.id, !u.isActive)
+      setUserActive(u.id, !u.isActive),
     );
 
   const changeRole = (u: User, role: UserRole) => {
@@ -270,21 +264,40 @@ const AdminUsers = () => {
               <table className="w-full">
                 <thead>
                   <tr className="border-b border-border bg-muted/40">
-                    <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3">User</th>
-                    <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3 hidden md:table-cell">Role</th>
-                    <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3 hidden lg:table-cell">Verified</th>
-                    <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3 hidden lg:table-cell">Joined</th>
-                    <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3">Status</th>
-                    <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3">Actions</th>
+                    <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3">
+                      User
+                    </th>
+                    <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3 hidden md:table-cell">
+                      Role
+                    </th>
+                    <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3 hidden lg:table-cell">
+                      Verified
+                    </th>
+                    <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3 hidden lg:table-cell">
+                      Joined
+                    </th>
+                    <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3">
+                      Status
+                    </th>
+                    <th className="text-left text-caption font-body font-semibold tracking-wider uppercase text-muted-foreground px-4 py-3">
+                      Actions
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
                   {users.map((u) => (
-                    <tr key={u.id} className="border-b border-border last:border-0 hover:bg-muted/40 transition-colors">
+                    <tr
+                      key={u.id}
+                      className="border-b border-border last:border-0 hover:bg-muted/40 transition-colors"
+                    >
                       <td className="px-4 py-3">
                         <div className="flex items-center gap-3">
                           {u.avatarUrl ? (
-                            <img src={u.avatarUrl} alt={u.name} className="w-9 h-9 rounded-full object-cover" />
+                            <img
+                              src={u.avatarUrl}
+                              alt={u.name}
+                              className="w-9 h-9 rounded-full object-cover"
+                            />
                           ) : (
                             <div className="w-9 h-9 rounded-full bg-forest-mist flex items-center justify-center text-caption font-body font-bold text-primary shrink-0">
                               {initials(u.name)}
@@ -292,7 +305,9 @@ const AdminUsers = () => {
                           )}
                           <div className="min-w-0">
                             <p className="text-small font-body font-medium truncate">{u.name}</p>
-                            <p className="text-caption font-body text-muted-foreground truncate">{u.email}</p>
+                            <p className="text-caption font-body text-muted-foreground truncate">
+                              {u.email}
+                            </p>
                           </div>
                         </div>
                       </td>
@@ -335,9 +350,13 @@ const AdminUsers = () => {
                           }`}
                         >
                           {u.isActive ? (
-                            <><UserCheck className="w-3.5 h-3.5" /> Active</>
+                            <>
+                              <UserCheck className="w-3.5 h-3.5" /> Active
+                            </>
                           ) : (
-                            <><UserX className="w-3.5 h-3.5" /> Inactive</>
+                            <>
+                              <UserX className="w-3.5 h-3.5" /> Inactive
+                            </>
                           )}
                         </button>
                       </td>
@@ -398,10 +417,34 @@ const AdminUsers = () => {
       {addOpen && (
         <Modal title="Add User" onClose={() => setAddOpen(false)}>
           <form onSubmit={submitAdd} className="space-y-4">
-            <FormField label="Full Name" type="text" value={fName} onChange={(e) => setFName(e.target.value)} required />
-            <FormField label="Email" type="email" value={fEmail} onChange={(e) => setFEmail(e.target.value)} required />
-            <FormField label="Password" type="password" value={fPassword} onChange={(e) => setFPassword(e.target.value)} required minLength={8} />
-            <FormField label="Phone (optional)" type="tel" value={fPhone} onChange={(e) => setFPhone(e.target.value)} />
+            <FormField
+              label="Full Name"
+              type="text"
+              value={fName}
+              onChange={(e) => setFName(e.target.value)}
+              required
+            />
+            <FormField
+              label="Email"
+              type="email"
+              value={fEmail}
+              onChange={(e) => setFEmail(e.target.value)}
+              required
+            />
+            <FormField
+              label="Password"
+              type="password"
+              value={fPassword}
+              onChange={(e) => setFPassword(e.target.value)}
+              required
+              minLength={8}
+            />
+            <FormField
+              label="Phone (optional)"
+              type="tel"
+              value={fPhone}
+              onChange={(e) => setFPhone(e.target.value)}
+            />
             <div className="space-y-1.5">
               <label className="label text-muted-foreground tracking-wider">Role</label>
               <select
@@ -416,11 +459,7 @@ const AdminUsers = () => {
                 ))}
               </select>
             </div>
-            <button
-              type="submit"
-              disabled={busy === "add"}
-              className="btn-primary w-full"
-            >
+            <button type="submit" disabled={busy === "add"} className="btn-primary w-full">
               {busy === "add" ? "Creating…" : "Create user"}
             </button>
           </form>
@@ -433,19 +472,22 @@ const AdminUsers = () => {
           <form onSubmit={submitEdit} className="space-y-4">
             <div className="space-y-1.5">
               <label className="label text-muted-foreground tracking-wider">Email</label>
-              <input
-                value={editing.email}
-                disabled
-                className="input"
-              />
+              <input value={editing.email} disabled className="input" />
             </div>
-            <FormField label="Full Name" type="text" value={eName} onChange={(e) => setEName(e.target.value)} required />
-            <FormField label="Phone" type="tel" value={ePhone} onChange={(e) => setEPhone(e.target.value)} />
-            <button
-              type="submit"
-              disabled={busy === editing.id}
-              className="btn-primary w-full"
-            >
+            <FormField
+              label="Full Name"
+              type="text"
+              value={eName}
+              onChange={(e) => setEName(e.target.value)}
+              required
+            />
+            <FormField
+              label="Phone"
+              type="tel"
+              value={ePhone}
+              onChange={(e) => setEPhone(e.target.value)}
+            />
+            <button type="submit" disabled={busy === editing.id} className="btn-primary w-full">
               {busy === editing.id ? "Saving…" : "Save changes"}
             </button>
           </form>

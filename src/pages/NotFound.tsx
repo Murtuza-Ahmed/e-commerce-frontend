@@ -21,17 +21,11 @@ const NotFound = () => {
           The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
-          <Link
-            to="/"
-            className="btn-primary"
-          >
+          <Link to="/" className="btn-primary">
             <ArrowLeft className="w-4 h-4" />
             Back to Home
           </Link>
-          <Link
-            to="/shop"
-            className="btn-secondary"
-          >
+          <Link to="/shop" className="btn-secondary">
             Browse the Shop
           </Link>
         </div>

@@ -38,7 +38,7 @@ export interface UploadResult {
 export interface Coupon {
   id: string;
   code: string;
-  type: 'percentage' | 'fixed';
+  type: "percentage" | "fixed";
   value: number;
   minOrder: number;
   maxUses: number;

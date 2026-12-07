@@ -102,14 +102,14 @@ export function QuickView({ product, open, onClose }: QuickViewProps) {
                     src={product.images[0]}
                     alt={product.name}
                     className="w-full h-full object-cover"
-                    style={{ objectPosition: product.imageFocus === "right" ? "80% center" : "center" }}
+                    style={{
+                      objectPosition: product.imageFocus === "right" ? "80% center" : "center",
+                    }}
                   />
                 </div>
 
                 <div className="p-6 md:p-8 flex flex-col">
-                  <p className="eyebrow mb-2">
-                    {product.brand}
-                  </p>
+                  <p className="eyebrow mb-2">{product.brand}</p>
                   <h2 className="font-display font-semibold text-display-4 mb-3">{product.name}</h2>
 
                   <div className="flex items-center gap-3 mb-4 flex-wrap">
@@ -120,7 +120,8 @@ export function QuickView({ product, open, onClose }: QuickViewProps) {
                           {formatPrice(selectedVariant.compareAtPrice)}
                         </span>
                         <span className="badge badge-sale">
-                          {discountPercent(selectedVariant.price, selectedVariant.compareAtPrice)}% OFF
+                          {discountPercent(selectedVariant.price, selectedVariant.compareAtPrice)}%
+                          OFF
                         </span>
                       </>
                     )}
@@ -153,7 +154,9 @@ export function QuickView({ product, open, onClose }: QuickViewProps) {
                       {product.details.includes && (
                         <div className="flex gap-2">
                           <dt className="font-semibold w-16 shrink-0">Includes</dt>
-                          <dd className="text-muted-foreground">{product.details.includes.join(" + ")}</dd>
+                          <dd className="text-muted-foreground">
+                            {product.details.includes.join(" + ")}
+                          </dd>
                         </div>
                       )}
                     </dl>
@@ -162,7 +165,9 @@ export function QuickView({ product, open, onClose }: QuickViewProps) {
                   {sizes.length > 0 && (
                     <div className="mb-5">
                       <div className="flex items-center justify-between mb-3">
-                        <span className="text-xs font-body font-semibold tracking-wide uppercase">Size</span>
+                        <span className="text-xs font-body font-semibold tracking-wide uppercase">
+                          Size
+                        </span>
                         <button
                           onClick={() => setShowSizeGuide(true)}
                           className="min-h-10 px-2 text-xs font-body text-primary underline underline-offset-2 flex items-center gap-1"
@@ -194,7 +199,10 @@ export function QuickView({ product, open, onClose }: QuickViewProps) {
                       >
                         <Minus className="w-4 h-4" />
                       </button>
-                      <span className="px-4 py-2.5 text-sm font-body font-medium min-w-[2.5rem] text-center" aria-live="polite">
+                      <span
+                        className="px-4 py-2.5 text-sm font-body font-medium min-w-[2.5rem] text-center"
+                        aria-live="polite"
+                      >
                         {quantity}
                       </span>
                       <button
@@ -205,28 +213,25 @@ export function QuickView({ product, open, onClose }: QuickViewProps) {
                         <Plus className="w-4 h-4" />
                       </button>
                     </div>
-                    <button
-                      onClick={handleAddToCart}
-                      className="flex-1 btn-primary"
-                    >
+                    <button onClick={handleAddToCart} className="flex-1 btn-primary">
                       Add to Cart
                     </button>
                     <button
                       onClick={() => toggleItem(product)}
                       className={`min-w-11 min-h-11 p-3 border rounded-sm transition-colors ${
-                        wishlisted ? "border-primary bg-primary/5" : "border-border hover:border-foreground"
+                        wishlisted
+                          ? "border-primary bg-primary/5"
+                          : "border-border hover:border-foreground"
                       }`}
                       aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
                     >
-                      <Heart className={`w-5 h-5 ${wishlisted ? "fill-primary text-primary" : ""}`} />
+                      <Heart
+                        className={`w-5 h-5 ${wishlisted ? "fill-primary text-primary" : ""}`}
+                      />
                     </button>
                   </div>
 
-                  <Link
-                    to={`/product/${product.slug}`}
-                    onClick={onClose}
-                    className="link mt-auto"
-                  >
+                  <Link to={`/product/${product.slug}`} onClick={onClose} className="link mt-auto">
                     View full details →
                   </Link>
                 </div>

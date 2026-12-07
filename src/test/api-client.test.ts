@@ -33,7 +33,7 @@ describe("api-client", () => {
     expect(data).toEqual({ hello: "world" });
     expect(fetchMock).toHaveBeenCalledWith(
       "https://api.example.com/api/users/me",
-      expect.objectContaining({ method: "GET" })
+      expect.objectContaining({ method: "GET" }),
     );
   });
 
@@ -51,7 +51,7 @@ describe("api-client", () => {
       expect.any(String),
       expect.objectContaining({
         headers: expect.objectContaining({ Authorization: "Bearer abc123" }),
-      })
+      }),
     );
   });
 
@@ -75,7 +75,11 @@ describe("api-client", () => {
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce({ ...first, statusText: "", text: () => Promise.resolve(first.body) })
-      .mockResolvedValueOnce({ ...second, statusText: "", text: () => Promise.resolve(second.body) });
+      .mockResolvedValueOnce({
+        ...second,
+        statusText: "",
+        text: () => Promise.resolve(second.body),
+      });
     vi.stubGlobal("fetch", fetchMock);
 
     let refreshed = false;
@@ -96,7 +100,10 @@ describe("api-client", () => {
   });
 
   it("refresh fail ho to onAuthExpired chalta hai", async () => {
-    vi.stubGlobal("fetch", mockFetch({ ok: false, status: 401, body: '{"message":"Unauthorized"}' }));
+    vi.stubGlobal(
+      "fetch",
+      mockFetch({ ok: false, status: 401, body: '{"message":"Unauthorized"}' }),
+    );
     const onAuthExpired = vi.fn();
     configureApiClient({
       getAccessToken: () => "old-token",
@@ -111,7 +118,12 @@ describe("api-client", () => {
   it("HTTP error par ApiError throw karta hai (status + message ke saath)", async () => {
     vi.stubGlobal(
       "fetch",
-      mockFetch({ ok: false, status: 404, statusText: "Not Found", body: '{"message":"Nahi mila"}' })
+      mockFetch({
+        ok: false,
+        status: 404,
+        statusText: "Not Found",
+        body: '{"message":"Nahi mila"}',
+      }),
     );
 
     await expect(api.get("/users/nope")).rejects.toMatchObject({

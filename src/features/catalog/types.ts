@@ -45,7 +45,7 @@ export interface Product {
     includes?: string[];
     care?: string[];
   };
-  status: 'active' | 'draft' | 'scheduled';
+  status: "active" | "draft" | "scheduled";
   createdAt: string;
 }
 

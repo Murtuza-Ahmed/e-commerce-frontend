@@ -18,14 +18,7 @@ import {
   resetPasswordSchema,
 } from "@/lib";
 
-type Step =
-  | "login"
-  | "signup"
-  | "verify"
-  | "forgot"
-  | "reset"
-  | "forgotEmail"
-  | "recoverEmail";
+type Step = "login" | "signup" | "verify" | "forgot" | "reset" | "forgotEmail" | "recoverEmail";
 
 function fieldErrorsOf(e: unknown): Record<string, string> | null {
   const err = e as { issues?: { path: (string | number)[]; message: string }[] };
@@ -70,10 +63,10 @@ const Auth = () => {
         <SEO title="Sign In" description="Sign in to your Al-ucaaz account." />
         <div className="max-w-md w-full text-center card-elevated px-6 py-10">
           <p className="eyebrow mb-2">Al-ucaaz</p>
-          <h1 className="font-display font-semibold text-display-4 mb-3">Sign-in is unavailable right now</h1>
-          <p className="text-sm font-body text-muted-foreground">
-            Please try again later.
-          </p>
+          <h1 className="font-display font-semibold text-display-4 mb-3">
+            Sign-in is unavailable right now
+          </h1>
+          <p className="text-sm font-body text-muted-foreground">Please try again later.</p>
         </div>
       </div>
     );
@@ -288,110 +281,173 @@ const Auth = () => {
   return (
     <div className="min-h-[70vh] flex items-center justify-center py-12">
       <SEO title={t.h} description="Sign in or create your Al-ucaaz account." />
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md mx-auto px-4">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="w-full max-w-md mx-auto px-4"
+      >
         <div className="card-elevated overflow-hidden">
           <div className="h-1.5 bg-primary" aria-hidden="true" />
           <div className="px-6 md:px-8 py-8 md:py-10">
-        <div className="text-center mb-10">
-          <p className="eyebrow mb-2">Al-ucaaz</p>
-          <h1 className="font-display font-semibold text-display-3 mb-2">{t.h}</h1>
-          <p className="text-sm font-body text-muted-foreground break-all">{t.p}</p>
-        </div>
+            <div className="text-center mb-10">
+              <p className="eyebrow mb-2">Al-ucaaz</p>
+              <h1 className="font-display font-semibold text-display-3 mb-2">{t.h}</h1>
+              <p className="text-sm font-body text-muted-foreground break-all">{t.p}</p>
+            </div>
 
-        <form onSubmit={onSubmit} className="space-y-4" noValidate>
-          {step === "signup" && (
-            <FormField label="Full Name" type="text" value={name} onChange={(e) => setName(e.target.value)}
-              placeholder="Your name" error={errors.name} autoComplete="name" />
-          )}
-          {["login", "signup", "forgot"].includes(step) && (
-            <FormField label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com" error={errors.email} autoComplete="email" />
-          )}
-          {["login", "signup"].includes(step) && (
-            <FormField label="Password" type="password" value={password} onChange={(e) => setPassword(e.target.value)}
-              placeholder="••••••••" error={errors.password}
-              autoComplete={step === "login" ? "current-password" : "new-password"} />
-          )}
-          {["verify", "reset", "recoverEmail"].includes(step) && (
-            <FormField label="6-digit OTP" type="text" inputMode="numeric" value={otp}
-              onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
-              placeholder="123456" error={errors.otp} autoComplete="one-time-code" />
-          )}
-          {step === "reset" && (
-            <>
-              <FormField label="New Password" type="password" value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)} placeholder="••••••••"
-                error={errors.newPassword} autoComplete="new-password" />
-              <FormField label="Confirm Password" type="password" value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)} placeholder="••••••••"
-                error={errors.confirmPassword} autoComplete="new-password" />
-            </>
-          )}
-          {step === "forgotEmail" && (
-            <FormField label="Phone Number" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)}
-              placeholder="03001234567" error={errors.phone} autoComplete="tel" />
-          )}
+            <form onSubmit={onSubmit} className="space-y-4" noValidate>
+              {step === "signup" && (
+                <FormField
+                  label="Full Name"
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Your name"
+                  error={errors.name}
+                  autoComplete="name"
+                />
+              )}
+              {["login", "signup", "forgot"].includes(step) && (
+                <FormField
+                  label="Email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  error={errors.email}
+                  autoComplete="email"
+                />
+              )}
+              {["login", "signup"].includes(step) && (
+                <FormField
+                  label="Password"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••"
+                  error={errors.password}
+                  autoComplete={step === "login" ? "current-password" : "new-password"}
+                />
+              )}
+              {["verify", "reset", "recoverEmail"].includes(step) && (
+                <FormField
+                  label="6-digit OTP"
+                  type="text"
+                  inputMode="numeric"
+                  value={otp}
+                  onChange={(e) => setOtp(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                  placeholder="123456"
+                  error={errors.otp}
+                  autoComplete="one-time-code"
+                />
+              )}
+              {step === "reset" && (
+                <>
+                  <FormField
+                    label="New Password"
+                    type="password"
+                    value={newPassword}
+                    onChange={(e) => setNewPassword(e.target.value)}
+                    placeholder="••••••••"
+                    error={errors.newPassword}
+                    autoComplete="new-password"
+                  />
+                  <FormField
+                    label="Confirm Password"
+                    type="password"
+                    value={confirmPassword}
+                    onChange={(e) => setConfirmPassword(e.target.value)}
+                    placeholder="••••••••"
+                    error={errors.confirmPassword}
+                    autoComplete="new-password"
+                  />
+                </>
+              )}
+              {step === "forgotEmail" && (
+                <FormField
+                  label="Phone Number"
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="03001234567"
+                  error={errors.phone}
+                  autoComplete="tel"
+                />
+              )}
 
-          {errors.form && <p className="text-sm text-destructive font-body">{errors.form}</p>}
+              {errors.form && <p className="text-sm text-destructive font-body">{errors.form}</p>}
 
-          <button type="submit" disabled={busy}
-            className="btn-primary w-full">
-            {busy ? "Please wait…" : submitLabel[step]}
-          </button>
-        </form>
-
-        {/* step links */}
-        <div className="text-center mt-6 space-y-2">
-          {step === "login" && (
-            <>
-              <button onClick={() => go("signup")} className="link-subtle block w-full">
-                Don&apos;t have an account? Sign up
+              <button type="submit" disabled={busy} className="btn-primary w-full">
+                {busy ? "Please wait…" : submitLabel[step]}
               </button>
-              <div className="flex justify-center gap-4 text-sm font-body">
-                <button onClick={() => go("forgot")} className="link-subtle">
-                  Forgot password?
-                </button>
-                <span className="text-muted-foreground/40">·</span>
-                <button onClick={() => go("forgotEmail")} className="link-subtle">
-                  Forgot email?
-                </button>
-              </div>
-            </>
-          )}
-          {step === "signup" && (
-            <button onClick={() => go("login")} className="link-subtle">
-              Already have an account? Sign in
-            </button>
-          )}
-          {step === "verify" && (
-            <button disabled={cooldown > 0 || busy} onClick={() => handleResend("email_verification")}
-              className="link-subtle disabled:opacity-50">
-              {cooldown > 0 ? `Resend OTP in ${cooldown}s` : "Resend OTP"}
-            </button>
-          )}
-          {step === "reset" && (
-            <button disabled={cooldown > 0 || busy} onClick={() => handleResend("password_reset")}
-              className="link-subtle disabled:opacity-50">
-              {cooldown > 0 ? `Resend OTP in ${cooldown}s` : "Resend OTP"}
-            </button>
-          )}
-          {["forgot", "forgotEmail", "recoverEmail"].includes(step) && (
-            <button onClick={() => go("login")} className="link-subtle">
-              Back to sign in
-            </button>
-          )}
-        </div>
+            </form>
 
-        {step === "recoverEmail" && maskedEmail && (
-          <div className="mt-6 p-4 bg-muted rounded-sm text-center">
-            <p className="text-xs font-body text-muted-foreground mb-1">Your account email is</p>
-            <p className="text-lg font-body font-semibold">{maskedEmail}</p>
-            <Link to="/auth" onClick={() => { setEmail(""); go("login"); }}
-              className="link mt-2 inline-block">
-              Sign in
-            </Link>
-          </div>
-        )}
+            {/* step links */}
+            <div className="text-center mt-6 space-y-2">
+              {step === "login" && (
+                <>
+                  <button onClick={() => go("signup")} className="link-subtle block w-full">
+                    Don&apos;t have an account? Sign up
+                  </button>
+                  <div className="flex justify-center gap-4 text-sm font-body">
+                    <button onClick={() => go("forgot")} className="link-subtle">
+                      Forgot password?
+                    </button>
+                    <span className="text-muted-foreground/40">·</span>
+                    <button onClick={() => go("forgotEmail")} className="link-subtle">
+                      Forgot email?
+                    </button>
+                  </div>
+                </>
+              )}
+              {step === "signup" && (
+                <button onClick={() => go("login")} className="link-subtle">
+                  Already have an account? Sign in
+                </button>
+              )}
+              {step === "verify" && (
+                <button
+                  disabled={cooldown > 0 || busy}
+                  onClick={() => handleResend("email_verification")}
+                  className="link-subtle disabled:opacity-50"
+                >
+                  {cooldown > 0 ? `Resend OTP in ${cooldown}s` : "Resend OTP"}
+                </button>
+              )}
+              {step === "reset" && (
+                <button
+                  disabled={cooldown > 0 || busy}
+                  onClick={() => handleResend("password_reset")}
+                  className="link-subtle disabled:opacity-50"
+                >
+                  {cooldown > 0 ? `Resend OTP in ${cooldown}s` : "Resend OTP"}
+                </button>
+              )}
+              {["forgot", "forgotEmail", "recoverEmail"].includes(step) && (
+                <button onClick={() => go("login")} className="link-subtle">
+                  Back to sign in
+                </button>
+              )}
+            </div>
+
+            {step === "recoverEmail" && maskedEmail && (
+              <div className="mt-6 p-4 bg-muted rounded-sm text-center">
+                <p className="text-xs font-body text-muted-foreground mb-1">
+                  Your account email is
+                </p>
+                <p className="text-lg font-body font-semibold">{maskedEmail}</p>
+                <Link
+                  to="/auth"
+                  onClick={() => {
+                    setEmail("");
+                    go("login");
+                  }}
+                  className="link mt-2 inline-block"
+                >
+                  Sign in
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       </motion.div>

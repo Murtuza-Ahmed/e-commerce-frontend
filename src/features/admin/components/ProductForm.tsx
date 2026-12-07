@@ -64,7 +64,7 @@ export function ProductForm({
   onCancel,
 }: ProductFormProps) {
   const [values, setValues] = useState<ProductFormValues>(() =>
-    initialData ? productToFormValues(initialData) : emptyProductFormValues()
+    initialData ? productToFormValues(initialData) : emptyProductFormValues(),
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const slugTouched = useRef(Boolean(initialData));
@@ -147,7 +147,9 @@ export function ProductForm({
       />
 
       <div className="space-y-1.5">
-        <label className={labelCls} htmlFor="product-description">Description</label>
+        <label className={labelCls} htmlFor="product-description">
+          Description
+        </label>
         <textarea
           id="product-description"
           value={values.description}
@@ -160,7 +162,9 @@ export function ProductForm({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="space-y-1.5">
-          <label className={labelCls} htmlFor="product-category">Category</label>
+          <label className={labelCls} htmlFor="product-category">
+            Category
+          </label>
           <select
             id="product-category"
             value={values.categorySlug}
@@ -177,7 +181,9 @@ export function ProductForm({
           {errors.categorySlug && <p className="error-text">{errors.categorySlug}</p>}
         </div>
         <div className="space-y-1.5">
-          <label className={labelCls} htmlFor="product-status">Status</label>
+          <label className={labelCls} htmlFor="product-status">
+            Status
+          </label>
           <select
             id="product-status"
             value={values.status}
@@ -243,7 +249,9 @@ export function ProductForm({
         {values.variants.map((variant, i) => (
           <div key={i} className="grid grid-cols-2 sm:grid-cols-5 gap-3 items-end">
             <div className="space-y-1.5">
-              <label className={labelCls} htmlFor={`variant-size-${i}`}>Size</label>
+              <label className={labelCls} htmlFor={`variant-size-${i}`}>
+                Size
+              </label>
               <select
                 id={`variant-size-${i}`}
                 value={variant.size}

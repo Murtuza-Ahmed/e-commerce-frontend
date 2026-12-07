@@ -62,7 +62,11 @@ export async function updateRole(id: string, input: UpdateRoleParams): Promise<R
 
 /** Backend `{ permissions: string[] }` mangta hai — permission NAMES ke sath, ids nahi. */
 export async function setRolePermissions(id: string, permissionKeys: string[]): Promise<Role> {
-  return normalizeRole(await api.put<BackendRole>(`/rbac/roles/${id}/permissions`, { body: { permissions: permissionKeys } }));
+  return normalizeRole(
+    await api.put<BackendRole>(`/rbac/roles/${id}/permissions`, {
+      body: { permissions: permissionKeys },
+    }),
+  );
 }
 
 export async function deleteRole(id: string): Promise<void> {
