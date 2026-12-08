@@ -2,7 +2,7 @@ import { Toaster as Sonner } from "@/components/ui";
 import { TooltipProvider } from "@/components/ui";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { createQueryClient } from "@/lib";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router";
 import { HelmetProvider } from "react-helmet-async";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { Layout } from "@/components/layout";
@@ -24,6 +24,20 @@ function PageLoader() {
   );
 }
 
+// React Router v7 keeps the scroll position across navigations
+// (startTransition renders without the v6 height-collapse that used to
+// clamp scroll to the top). Restore the v6 landing behavior: every
+// route change starts at the top of the page.
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
+
 const App = () => {
   const initialize = useAuthStore((s) => s.initialize);
 
@@ -40,6 +54,7 @@ const App = () => {
             <Analytics />
             <SpeedInsights />
             <BrowserRouter>
+              <ScrollToTop />
               <Suspense fallback={<PageLoader />}>
                 <Routes>
                   {/* Customer routes (src/routes: storefrontRoutes) */}

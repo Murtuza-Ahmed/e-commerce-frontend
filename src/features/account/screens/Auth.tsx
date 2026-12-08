@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useAuthStore, isStaff } from "../store/auth";
-import { useLocation, useNavigate, Link } from "react-router-dom";
+import { useLocation, useNavigate, Link } from "react-router";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { SEO } from "@/components/SEO";

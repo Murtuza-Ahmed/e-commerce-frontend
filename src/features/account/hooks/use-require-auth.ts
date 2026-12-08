@@ -1,4 +1,4 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router";
 import { useAuthStore } from "../store/auth";
 
 /** Login se pehle cart me add karne ki koshish — login ke baad Auth page ise pura karta hai. */

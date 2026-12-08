@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { useCartStore } from "../store/cart";
 import { Minus, Plus, X, ArrowRight, ShoppingBag, Truck } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";

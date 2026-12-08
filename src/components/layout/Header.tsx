@@ -1,4 +1,4 @@
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router";
 import { ShoppingBag, Heart, Search, Menu, X, User } from "lucide-react";
 import { useCartStore } from "@/features/cart";
 import { useWishlistStore } from "@/features/cart";
