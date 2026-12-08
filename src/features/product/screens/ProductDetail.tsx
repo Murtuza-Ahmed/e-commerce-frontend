@@ -1,4 +1,4 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "react-router";
 import { useState } from "react";
 import { useProductBySlug, useProducts } from "@/features/catalog";
 import { useCartStore } from "@/features/cart";

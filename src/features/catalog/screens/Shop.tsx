@@ -1,5 +1,5 @@
 import { useState, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { useCategories, useProducts } from "../hooks/use-catalog";
 import { ProductGrid } from "@/features/product";
 import {

@@ -1,4 +1,4 @@
-import { Navigate, useLocation } from "react-router-dom";
+import { Navigate, useLocation } from "react-router";
 import { useAuthStore, isStaff, isSuperAdmin } from "../store/auth";
 import { ProductGridSkeleton } from "@/components/ui";
 

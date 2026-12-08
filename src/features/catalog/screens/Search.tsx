@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router";
 import { useProducts } from "../hooks/use-catalog";
 import { ProductGrid } from "@/features/product";
 import { Search as SearchIcon, SearchX, X } from "lucide-react";

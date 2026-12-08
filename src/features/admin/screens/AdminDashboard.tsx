@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { SEO } from "@/components/SEO";
 import { PageHeaderSkeleton } from "@/components/ui";
 import { ApiError } from "@/lib";

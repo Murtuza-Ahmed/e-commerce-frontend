@@ -1,4 +1,4 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link } from "react-router";
 import { useCategoryBySlug, useProductsByCategory } from "../hooks/use-catalog";
 import { ProductGrid } from "@/features/product";
 import { ChevronRight, SearchX } from "lucide-react";

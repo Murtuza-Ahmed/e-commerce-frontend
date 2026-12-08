@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { useAuthStore } from "../store/auth";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link } from "react-router";
 import { User, Lock, Mail, LogOut, Camera, Trash2, Package, Heart } from "lucide-react";
 import { toast } from "sonner";
 import { SEO } from "@/components/SEO";

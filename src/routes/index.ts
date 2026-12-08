@@ -12,7 +12,7 @@
  * Storefront route add/change karte waqt wahan bhi update karen.
  */
 import { createElement } from "react";
-import type { RouteObject } from "react-router-dom";
+import type { RouteObject } from "react-router";
 import { ProtectedRoute, SuperAdminRoute } from "@/features/account";
 import {
   AdminAuditLogs,

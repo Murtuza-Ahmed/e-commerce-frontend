@@ -1,4 +1,4 @@
-import { Link, Outlet, useLocation } from "react-router-dom";
+import { Link, Outlet, useLocation } from "react-router";
 import { ArrowLeft } from "lucide-react";
 import { useAuthStore, isSuperAdmin } from "@/features/account";
 import { adminMobileLabels, adminNavGroups } from "../admin-menu";

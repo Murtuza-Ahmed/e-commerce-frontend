@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "react-router";
 import { Heart, ShoppingBag, Truck } from "lucide-react";
 import { Product } from "@/features/catalog";
 import { useWishlistStore } from "@/features/cart";
