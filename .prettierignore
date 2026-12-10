@@ -1,0 +1,16 @@
+# Generated / vendored output
+node_modules
+dist
+dist-ssr
+package-lock.json
+bun.lockb
+public
+*.tsbuildinfo
+
+# Frozen homepage: byte-identical across structure phases
+src/pages/Index.tsx
+
+# Dummy data: values and file bytes stay identical until the real API lands
+src/features/catalog/data/products.ts
+src/features/cart/data/orders.ts
+src/features/product/data/sizeGuide.ts

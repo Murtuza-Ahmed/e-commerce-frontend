@@ -7,34 +7,27 @@
  * Toasters client-only hain, is liye yahan skip kiye gaye hain.
  */
 import { renderToString } from "react-dom/server";
-import { StaticRouter } from "react-router-dom/server";
-import { Routes, Route } from "react-router-dom";
+import { StaticRouter } from "react-router";
+import { Routes, Route } from "react-router";
 import { HelmetProvider } from "react-helmet-async";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { TooltipProvider } from "@/components/ui/tooltip";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { createQueryClient } from "@/lib";
+import { TooltipProvider } from "@/components/ui";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
-import { Layout } from "@/components/layout/Layout";
+import { Layout } from "@/components/layout";
 
 import Index from "./pages/Index";
-import Shop from "./pages/Shop";
-import ProductDetail from "./pages/ProductDetail";
-import Cart from "./pages/Cart";
-import Wishlist from "./pages/Wishlist";
-import Auth from "./pages/Auth";
-import Checkout from "./pages/Checkout";
-import Search from "./pages/Search";
-import Category from "./pages/Category";
+import Shop from "./features/catalog/screens/Shop";
+import ProductDetail from "./features/product/screens/ProductDetail";
+import Cart from "./features/cart/screens/Cart";
+import Wishlist from "./features/cart/screens/Wishlist";
+import Auth from "./features/account/screens/Auth";
+import Checkout from "./features/checkout/screens/Checkout";
+import Search from "./features/catalog/screens/Search";
+import Category from "./features/catalog/screens/Category";
 import NotFound from "./pages/NotFound";
 
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      staleTime: 5 * 60 * 1000,
-      retry: 2,
-      refetchOnWindowFocus: false,
-    },
-  },
-});
+const queryClient = createQueryClient();
 
 export interface RenderedRoute {
   html: string;
@@ -75,7 +68,7 @@ export function renderRoute(url: string): RenderedRoute {
           </TooltipProvider>
         </QueryClientProvider>
       </HelmetProvider>
-    </ErrorBoundary>
+    </ErrorBoundary>,
   );
 
   const helmet = helmetContext.helmet as {

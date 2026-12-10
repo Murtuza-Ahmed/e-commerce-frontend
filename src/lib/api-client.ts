@@ -8,9 +8,7 @@
  * - JSON errors `ApiError` me wrap hote hain (status + backend message)
  */
 
-function getApiBaseUrl(): string {
-  return ((import.meta.env.VITE_API_URL as string | undefined) ?? "").replace(/\/$/, "");
-}
+import { getApiBaseUrl } from "./env";
 
 export function isApiEnabled(): boolean {
   return getApiBaseUrl().length > 0;
@@ -57,6 +55,18 @@ export function configureApiClient(h: AuthHooks): void {
   hooks = h;
 }
 
+/** Backend error payload ki shakal — `message` string ya string[] ho sakta hai. */
+interface ApiErrorPayload {
+  message?: unknown;
+  code?: string;
+}
+
+function errorMessageOf(data: unknown, fallback: string): string {
+  const payload = (data ?? {}) as ApiErrorPayload;
+  const rawMessage = payload.message ?? fallback;
+  return Array.isArray(rawMessage) ? rawMessage.join(", ") : String(rawMessage);
+}
+
 function parseBody(text: string): unknown {
   if (!text) return null;
   try {
@@ -80,7 +90,10 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   const apiUrl = getApiBaseUrl();
 
   if (!apiUrl) {
-    throw new ApiError(0, "Backend connect nahi hai — VITE_API_URL set karen");
+    // Customer-facing message only; the missing VITE_API_URL detail stays
+    // in the console (Phase 1 audit L-5).
+    console.error("[api] Request failed: API is not configured (VITE_API_URL is missing)");
+    throw new ApiError(0, "Service is unavailable right now — please try again later");
   }
 
   const controller = new AbortController();
@@ -112,10 +125,8 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
     const data = parseBody(await res.text());
 
     if (!res.ok) {
-      const payload = (data ?? {}) as { message?: unknown; code?: string };
-      const rawMessage = payload.message ?? res.statusText;
-      const message = Array.isArray(rawMessage) ? rawMessage.join(", ") : String(rawMessage);
-      throw new ApiError(res.status, message, payload.code, data);
+      const payload = (data ?? {}) as ApiErrorPayload;
+      throw new ApiError(res.status, errorMessageOf(data, res.statusText), payload.code, data);
     }
 
     return data as T;
@@ -135,10 +146,13 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
 export async function uploadFile<T>(
   path: string,
   form: FormData,
-  method: "POST" | "PATCH" = "POST"
+  method: "POST" | "PATCH" = "POST",
 ): Promise<T> {
   const apiUrl = getApiBaseUrl();
-  if (!apiUrl) throw new ApiError(0, "Backend connect nahi hai — VITE_API_URL set karen");
+  if (!apiUrl) {
+    console.error("[api] Upload failed: API is not configured (VITE_API_URL is missing)");
+    throw new ApiError(0, "Upload is unavailable right now — please try again later");
+  }
 
   const attempt = async (token: string | null): Promise<Response> => {
     const controller = new AbortController();
@@ -175,9 +189,7 @@ export async function uploadFile<T>(
 
   const data = parseBody(await res.text());
   if (!res.ok) {
-    const payload = (data ?? {}) as { message?: unknown };
-    const raw = payload.message ?? res.statusText;
-    throw new ApiError(res.status, Array.isArray(raw) ? raw.join(", ") : String(raw), undefined, data);
+    throw new ApiError(res.status, errorMessageOf(data, res.statusText), undefined, data);
   }
   return data as T;
 }

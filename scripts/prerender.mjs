@@ -14,13 +14,16 @@ const dist = path.join(root, "dist");
 const distSsr = path.join(root, "dist-ssr");
 
 // --- Route list (sitemap generator wali parsing) ---
-const src = readFileSync(path.join(root, "src/data/products.ts"), "utf8");
+const src = readFileSync(path.join(root, "src/features/catalog/data/products.ts"), "utf8");
 function slugsBetween(startMarker, endMarker) {
-  const section = src.split(startMarker)[1]?.split(endMarker)[0] ?? "";
+  const rest = src.split(startMarker)[1] ?? "";
+  const section = endMarker ? rest.split(endMarker)[0] : rest;
   return [...section.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
 }
 const categorySlugs = slugsBetween("export const categories", "export const products");
-const productSlugs = slugsBetween("export const products", "export const dummyOrders");
+// dummyOrders S2c me features/cart/data/orders.ts me chala gaya —
+// products array ab file ke aakhir tak hai, end marker nahi chahiye.
+const productSlugs = slugsBetween("export const products");
 
 const routes = [
   "/",
@@ -57,7 +60,7 @@ const cleanHead = headMatch[1]
   .replace(/<title>[\s\S]*?<\/title>/, "")
   .replace(
     /<meta\s+(?:name|property)="(?:description|author|theme-color|og:[^"]*|twitter:[^"]*)"[^>]*\/?>/g,
-    ""
+    "",
   )
   .trim();
 
@@ -71,14 +74,12 @@ for (const route of routes) {
 
     let page = template.replace(
       /<head>[\s\S]*?<\/head>/,
-      `<head>\n${cleanHead}\n${helmetHead}\n</head>`
+      `<head>\n${cleanHead}\n${helmetHead}\n</head>`,
     );
     page = page.replace('<div id="root"></div>', `<div id="root">${html}</div>`);
 
     const outPath =
-      route === "/"
-        ? path.join(dist, "index.html")
-        : path.join(dist, route, "index.html");
+      route === "/" ? path.join(dist, "index.html") : path.join(dist, route, "index.html");
     mkdirSync(path.dirname(outPath), { recursive: true });
     writeFileSync(outPath, page);
     done++;

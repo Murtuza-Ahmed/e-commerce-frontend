@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils";
+import { cn } from "@/lib";
 import { forwardRef, InputHTMLAttributes, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 
@@ -13,22 +13,12 @@ export const FormField = forwardRef<HTMLInputElement, FormFieldProps>(
     const isPassword = type === "password";
     return (
       <div className={cn("space-y-1.5", className)}>
-        {label && (
-          <label className="text-xs font-body font-semibold tracking-wide uppercase block">
-            {label}
-          </label>
-        )}
+        {label && <label className="label">{label}</label>}
         <div className="relative">
           <input
             ref={ref}
             type={isPassword && showPassword ? "text" : type}
-            className={cn(
-              "w-full px-4 py-3 bg-background border rounded-sm text-sm font-body focus:outline-none focus:ring-2 transition-colors",
-              isPassword && "pr-11",
-              error
-                ? "border-destructive focus:ring-destructive/30"
-                : "border-border focus:ring-primary/30"
-            )}
+            className={cn("input", isPassword && "pr-11", error && "input-error")}
             {...props}
           />
           {isPassword && (
@@ -44,12 +34,10 @@ export const FormField = forwardRef<HTMLInputElement, FormFieldProps>(
             </button>
           )}
         </div>
-        {error && (
-          <p className="text-xs font-body text-destructive">{error}</p>
-        )}
+        {error && <p className="error-text">{error}</p>}
       </div>
     );
-  }
+  },
 );
 
 FormField.displayName = "FormField";

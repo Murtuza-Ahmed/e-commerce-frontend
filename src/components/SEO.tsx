@@ -10,16 +10,24 @@ interface SEOProps {
   schema?: Record<string, unknown>;
 }
 
-const DEFAULT_DESC = "Premium curated fashion — luxury clothing, accessories & footwear for the modern connoisseur.";
+const DEFAULT_DESC =
+  "Premium night suits & pajama sets from Al-ucaaz — soft cotton jersey, relaxed fits, sizes S–XXL.";
 
-export function SEO({ title, description = DEFAULT_DESC, image, url, type = "website", schema }: SEOProps) {
-  const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} — Premium Fashion`;
+export function SEO({
+  title,
+  description = DEFAULT_DESC,
+  image,
+  url,
+  type = "website",
+  schema,
+}: SEOProps) {
+  const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} — Premium Night Suits`;
   // Har page ko automatic canonical + og:url milta hai (duplicate-content se bachao).
   // SSR/prerender me window nahi hota, wahan prerender-entry path set karta hai.
   const pagePath =
     typeof window !== "undefined"
       ? window.location.pathname
-      : (globalThis as { __PRERENDER_PATH__?: string }).__PRERENDER_PATH__ ?? "/";
+      : ((globalThis as { __PRERENDER_PATH__?: string }).__PRERENDER_PATH__ ?? "/");
   const canonicalUrl = url ?? `${SITE_URL}${pagePath}`;
   const ogImage = image ?? DEFAULT_OG_IMAGE;
 
@@ -38,9 +46,7 @@ export function SEO({ title, description = DEFAULT_DESC, image, url, type = "web
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={ogImage} />
       <link rel="canonical" href={canonicalUrl} />
-      {schema && (
-        <script type="application/ld+json">{JSON.stringify(schema)}</script>
-      )}
+      {schema && <script type="application/ld+json">{JSON.stringify(schema)}</script>}
     </Helmet>
   );
 }
