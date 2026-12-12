@@ -6,7 +6,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync } from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, "..");
@@ -43,7 +43,7 @@ if (!existsSync(bundlePath)) {
   console.error(`SSR bundle nahi mila: ${bundlePath}\nPehle "npm run build:ssr" chalao.`);
   process.exit(1);
 }
-const { renderRoute } = await import(bundlePath);
+const { renderRoute } = await import(pathToFileURL(bundlePath).href);
 
 // --- Template (client build ka index.html) ---
 const templatePath = path.join(dist, "index.html");
