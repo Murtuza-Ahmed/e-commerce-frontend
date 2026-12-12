@@ -1,6 +1,5 @@
 import { Component, ErrorInfo, ReactNode } from "react";
 import { AlertTriangle } from "lucide-react";
-import * as Sentry from "@sentry/react";
 
 interface Props {
   children: ReactNode;
@@ -24,11 +23,6 @@ export class ErrorBoundary extends Component<Props, State> {
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     console.error("[ErrorBoundary]", error, errorInfo);
-    // Sentry sirf production me init hota hai (src/instrument.ts);
-    // init na ho to ye call khamoshi se no-op hai, prerender bhi safe hai.
-    Sentry.captureException(error, {
-      contexts: { react: { componentStack: errorInfo.componentStack ?? undefined } },
-    });
   }
 
   render() {
