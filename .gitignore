@@ -28,3 +28,6 @@ dist-ssr
 
 # Readme
 README.txt
+
+# TypeScript
+*.tsbuildinfo
