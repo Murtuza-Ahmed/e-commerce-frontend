@@ -38,6 +38,38 @@ export function normalizeUser(raw: BackendUser): User {
   return { ...raw, role: raw.role };
 }
 
+/**
+ * Backend pagination flat bhejta hai: { data, total, page, limit }
+ * (meta/totalPages nahi). Frontend contract { data, meta } hai, is liye
+ * boundary par convert karte hain. Agar kabhi meta shape aa jaye to
+ * wo bhi handle ho jata hai; missing/invalid fields par safe defaults.
+ */
+export interface BackendPaginated<T> {
+  data?: T[];
+  total?: number;
+  page?: number;
+  limit?: number;
+  meta?: { page?: number; limit?: number; total?: number; totalPages?: number };
+}
+
+function safeNumber(value: unknown, fallback: number): number {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : fallback;
+}
+
+export function normalizePaginated<T>(raw: BackendPaginated<T>): Paginated<T> {
+  const data = Array.isArray(raw?.data) ? raw.data : [];
+  const total = safeNumber(raw?.meta?.total ?? raw?.total, data.length);
+  const page = safeNumber(raw?.meta?.page ?? raw?.page, 1) || 1;
+  const limit = safeNumber(raw?.meta?.limit ?? raw?.limit, data.length);
+  const totalPages =
+    raw?.meta?.totalPages !== undefined
+      ? safeNumber(raw.meta.totalPages, 0)
+      : limit > 0
+        ? Math.ceil(total / limit)
+        : 0;
+  return { data, meta: { page, limit, total, totalPages } };
+}
+
 async function roleIdByName(name: UserRole): Promise<string> {
   const cached = roleIds.get(name);
   if (cached) return cached;
@@ -97,8 +129,9 @@ export async function listUsers(params: ListUsersParams = {}): Promise<Paginated
   if (params.limit) q.set("limit", String(params.limit));
   if (params.search) q.set("search", params.search);
   const suffix = q.toString() ? `?${q.toString()}` : "";
-  const res = await api.get<Paginated<BackendUser>>(`/users${suffix}`);
-  return { ...res, data: res.data.map(normalizeUser) };
+  const res = await api.get<BackendPaginated<BackendUser>>(`/users${suffix}`);
+  const paginated = normalizePaginated(res);
+  return { ...paginated, data: paginated.data.map(normalizeUser) };
 }
 
 export async function getUser(id: string): Promise<User> {
